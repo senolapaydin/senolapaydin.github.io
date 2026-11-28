@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
 <title>Transcranial Doppler Explorer</title>
-<!-- Transcranial Doppler Explorer 0.15.9 · © 2026 Senol Apaydin, MD · built with the help of AI · Licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · provided without warranty · teaching model, not for clinical decisions. The embedded background MRI (ICBM 2009c T2 template) stays under its own McGill copyright notice, given in the footer. -->
+<!-- Transcranial Doppler Explorer 0.15.11 · © 2026 Senol Apaydin, MD · built with the help of AI · Licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · provided without warranty · teaching model, not for clinical decisions. The embedded background MRI (ICBM 2009c T2 template) stays under its own McGill copyright notice, given in the footer. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -318,7 +318,7 @@ footer{margin:28px max(20px,env(safe-area-inset-left,0px)) 0}
 
 <div class="app">
   <header class="bar">
-    <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#0a0d0f"/><path d="M5 17 L9 17 L11 9 L14 21 L16 13 L18 17 L23 17" fill="none" stroke="#5ec6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TCD Explorer</b><span class="ver">0.15.9 beta</span></div>
+    <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#0a0d0f"/><path d="M5 17 L9 17 L11 9 L14 21 L16 13 L18 17 L23 17" fill="none" stroke="#5ec6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TCD Explorer</b><span class="ver">0.15.11 beta</span></div>
     <nav class="path" aria-label="Learning path"><button type="button" data-mode="protocol"><span class="n">1</span>Protocol<span class="pc" id="pcProto"></span></button><span class="sep" aria-hidden="true"></span><button type="button" data-mode="identify"><span class="n">2</span>Identify<span class="pc" id="pcId"></span></button><span class="sep" aria-hidden="true"></span><button type="button" data-mode="cases"><span class="n">3</span>Cases<span class="pc" id="pcCases"></span></button></nav>
     <div class="bar-r"><button type="button" class="sandbox" data-mode="explore">Explore</button><button type="button" id="helpBtn" class="help-btn" aria-label="How to use"><i>i</i><span class="ht">How to use</span></button></div>
   </header>
@@ -420,9 +420,9 @@ footer{margin:28px max(20px,env(safe-area-inset-left,0px)) 0}
   </main>
 
   <footer>
-    <p>© 2026 · <b>Created by Senol Apaydin, MD</b>, built with the help of AI · Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · Version 0.15.9 (beta) · 13 November 2026 · Provided without warranty.</p>
+    <p>© 2026 · <b>Created by Senol Apaydin, MD</b>, built with the help of AI · Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · Version 0.15.11 (beta) · 28 November 2026 · Provided without warranty.</p>
     <details class="news"><summary>What’s new</summary><ul>
-      <li><b>0.15.9</b> · Sweep, jump to max velocity, CO₂ and bubble test, bone window and contrast are folded under <i>Tools and tests</i> below the view; it opens by itself for the shunt and ICA occlusion. 0.15.8: the Condition menu is highlighted in amber.</li>
+      <li><b>0.15.11</b> · Gate on the basilar tip (temporal window): a note explains why it shows grey in Flow colour (it runs up through the plane, about 90° to the beam) and where to measure the basilar instead. 0.15.10: Play sweep keeps one spectrum scale, so the trace no longer breaks into blocks.</li>
     </ul></details>
     <p>Teaching model, not for clinical decisions. Vessel geometry is a simplified schematic; real depths vary with head size, age and anatomical variants. TCD velocities are mean flow velocities without angle correction; only the TCCS view adds an angle-corrected reading. The modelled values in variants and pathology are illustrative. The TCCS image is a schematic B-mode and colour Doppler built from the same model, not a recorded scan.</p>
     <p>Optional background MRI (temporal view, off by default): T2-weighted ICBM 2009c nonlinear symmetric template (Fonov et al., NeuroImage 2011), an oblique slice through the midbrain tilted 10° like the mesencephalic plane, aligned to the vessel model by the midbrain and the basal cisterns. Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University; used with the permission granted by the copyright holders. The other views stay schematic.</p>
@@ -1568,7 +1568,8 @@ function renderCard(){pathUI();grdUI();
     else if(!S.anat){head='Which vessel is this?';body=`<p class="muted">Anatomy is hidden. Use window, depth (${S.depth} mm), direction and velocity, then check the table below. Switch <i>Anatomy</i> on, in the bar above the view, to see the answer.</p>`;}
     else{head=g.map(e=>label(e.v)).join(' + ');const e=g[0],dirTxt=e.c>0.15?'toward the probe':e.c<-0.15?'away from the probe':'almost across the beam';
       const al=Math.round(Math.min(1,Math.abs(e.c)/(W().CB[cKey(e.v)]||1))*100);
-      body=`<p>Flow ${dirTxt}${g.length>1?', mixed with a second vessel in the sample volume':''}. Beam alignment ${al} % of the best this window allows for this vessel${al<92?': tilt until the velocity is highest':''}.</p>`;}
+      body=`<p>Flow ${dirTxt}${g.length>1?', mixed with a second vessel in the sample volume':''}.${e.v.perp?'':` Beam alignment ${al} % of the best this window allows for this vessel${al<92?': tilt until the velocity is highest':''}.`}</p>`;
+      if(g.some(x=>x.v.k==='BAtip'))body+=`<p class="muted">The basilar artery runs up through this plane, almost at right angles to the beam, so <i>Flow colour</i> shows its tip grey (≈ 90°) and the Doppler shift is small. From the temporal window only the tip is seen, in the midline at about 75 mm and over a short stretch (Widder &amp; Hamann 2018, ch. 10.4.1, p. 127). Measure the basilar from the foraminal window, at 70–110 mm (Tab. 9.5, p. 115).</p>`;}
     const nb=S.anat&&g.length?normBox(g[0]):'';
     card.innerHTML=`<h2>${head}</h2>${body}${nb}${condBox()}<details class="disc" data-k="ref"${S.openRef?' open':''}><summary>Reference values · ${W().name}</summary>${idTable()}</details><details class="disc" data-k="pearl"${S.openPearl?' open':''}><summary>Clinical pearl</summary><div class="pearl">${PEARL[S.wnd]}</div></details>`;wireCond();
     card.querySelectorAll('details.disc').forEach(d=>d.ontoggle=()=>{if(d.dataset.k==='ref')S.openRef=d.open;else S.openPearl=d.open;});
@@ -1815,9 +1816,10 @@ function applyWindow(reset){
   if(reset){setGate(w.start[0],w.start[1]);renderCard();}
 }
 function scaleFor(){const A=AGES[S.age];let top=0;for(const v of W().V){const md=MD(v);if(v.perp||v.f*md.f<0.5||md.wf<0.3||md.f>1.8)continue;const r=refOf(v)*md.f,pi=piOf(v),sh=shOf(v);top=Math.max(top,(sh.abs?r*sh.P:r*(1-pi*sh.M)+pi*r)*1.25);}
-  if(RD&&!RD.none)top=Math.max(top,RD.pk*1.15);
+  if(RD&&!RD.none&&!SWP)top=Math.max(top,RD.pk*1.15);
   const span=top>260?350:top>190?250:top>140?200:top>100?150:top>75?125:100;
-  BFRAC=RD&&RD.osc?0.5:RD&&RD.dir==='away'?0.3:0.69;BASEY=ST+Math.round((SB-ST)*BFRAC);VMAX=BFRAC>0.5?span:span*BFRAC/(1-BFRAC);VMIN=-VMAX*(1-BFRAC)/BFRAC;}
+  /* 0.15.10: during a sweep one fixed scale with the baseline in the middle, so the trace is not cut into blocks of different scales */
+  BFRAC=SWP?0.5:RD&&RD.osc?0.5:RD&&RD.dir==='away'?0.3:0.69;BASEY=ST+Math.round((SB-ST)*BFRAC);VMAX=BFRAC>0.5?span:span*BFRAC/(1-BFRAC);VMIN=-VMAX*(1-BFRAC)/BFRAC;}
 function setGate(d,a){const w=W();S.depth=clamp(Math.round(d),w.depth[0],w.depth[1]);S.aim=clamp(Math.round(a),w.aim[0],w.aim[1]);
   $('depth').value=S.depth;$('aim').value=S.aim;$('depthOut').textContent=S.depth+' mm';$('aimOut').textContent=Math.abs(S.aim)+'° '+w.aimLbl(S.aim);
   if(!viewDrag)curView().keep();
@@ -1825,12 +1827,12 @@ function setGate(d,a){const w=W();S.depth=clamp(Math.round(d),w.depth[0],w.depth
 function refresh(){mmLabels();readouts();scaleFor();prefill();drawScreen();drawSkull();drawFan(S.t,true);if(S.mode!=='identify')renderCard();}
 /* ---------- gate helpers: play sweep, jump to max velocity ---------- */
 const locked=quizOpen;
-let SWP=null,MXP=null;
-function stopSweep(){if(SWP){clearInterval(SWP);SWP=null;}$('sweepPlay').textContent='Play sweep';$('sweepPlay').setAttribute('aria-pressed','false');}
+var SWP=null,MXP=null; // var: scaleFor reads SWP and may run before this line
+function stopSweep(){if(SWP){clearInterval(SWP);SWP=null;scaleFor();prefillSoon();}$('sweepPlay').textContent='Play sweep';$('sweepPlay').setAttribute('aria-pressed','false');}
 function stopMax(){if(MXP){clearInterval(MXP);MXP=null;}}
 const stopGate=()=>{stopSweep();stopMax();};
 $('sweepPlay').onclick=()=>{if(SWP){stopSweep();$('gateMsg').textContent='Sweep stopped.';return;}if(locked()){$('gateMsg').textContent='Answer the question first.';return;}
-  stopMax();const w=W(),[d0,d1]=w.depth,back=S.depth;let d=d0;setGate(d,S.aim);$('sweepPlay').textContent='Stop sweep';$('sweepPlay').setAttribute('aria-pressed','true');$('gateMsg').textContent='Sweeping from '+d0+' to '+d1+' mm at '+Math.abs(S.aim)+'° '+w.aimLbl(S.aim)+'…';
+  stopMax();const w=W(),[d0,d1]=w.depth,back=S.depth;let d=d0;SWP=-1;setGate(d,S.aim);prefill();drawScreen();$('sweepPlay').textContent='Stop sweep';$('sweepPlay').setAttribute('aria-pressed','true');$('gateMsg').textContent='Sweeping from '+d0+' to '+d1+' mm at '+Math.abs(S.aim)+'° '+w.aimLbl(S.aim)+'…';
   SWP=setInterval(()=>{d+=1;if(d>d1){stopSweep();setGate(back,S.aim);sweep();$('gateMsg').textContent='Sweep done. Its depth profile is under “Exam report and depth profile”, tab Depth profile.';return;}setGate(d,S.aim);},70);};
 // highest mean velocity of the same vessel within ±8 mm and ±12° of the gate
 function findMax(){const w=W(),g=atGate();if(!g.length)return null;const keyOf=e=>e.v.grp?e.v.k+e.v.side:'#'+e.v.idx,k0=keyOf(g[0]);let best=null;
