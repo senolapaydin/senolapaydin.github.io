@@ -7,7 +7,7 @@ Each tool runs in the browser, with nothing to install.
 
 | Tool | Folder | Status |
 |---|---|---|
-| Stroke Territory Explorer | [`stroke-explorer/`](stroke-explorer/) | Beta |
+| Stroke Territory Explorer | [`stroke-explorer/`](stroke-explorer/) | 1.0 |
 | Willis Flow Explorer | – | In development |
 | Transcranial Doppler Explorer | [`transcranial-doppler-explorer/`](transcranial-doppler-explorer/) | Beta |
 | EMG Sound Trainer | – | In development |
