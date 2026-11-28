@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <!--
-  Stroke Territory Explorer · Version 0.9.49 (beta) · 10 November 2026
+  Stroke Territory Explorer · Version 1.0 · 28 November 2026
   © 2026 Senol Apaydin, MD, built with the help of AI.
   Licensed under the GNU General Public License v3.0 (https://www.gnu.org/licenses/gpl-3.0.html).
   Additional terms under section 7 of the GPL-3.0, for the author's own contributions (code and texts):
@@ -333,7 +333,7 @@ footer a{color:var(--accent)}
         <span class="ctl-label" id="sideLbl">Lesion side</span>
         <div class="seg" role="group" aria-labelledby="sideLbl">
           <button type="button" id="sideR" data-side="R">Right</button>
-          <button type="button" id="sideL" data-side="L">Left · dominant</button>
+          <button type="button" id="sideL" data-side="L" title="Left is shown as language-dominant, as in most people; ask about handedness">Left · dominant</button>
         </div>
       </div>
       <div class="ctl">
@@ -351,7 +351,7 @@ footer a{color:var(--accent)}
   <main class="grid">
     <section class="mra-pane" aria-label="Artery selector">
       <figure class="film">
-        <figcaption><span>MRA · Circle of Willis</span><span class="seq">schematic MIP</span></figcaption>
+        <figcaption><span>MRA · Circle of Willis</span><span class="seq" title="Maximum intensity projection: drawn like an MRA viewed from above (schematic)">schematic MIP</span></figcaption>
         <svg id="mra" viewBox="0 0 320 304" role="group" aria-label="Circle of Willis, inferior view"></svg>
       </figure>
       <p class="hint">Tap a vessel to occlude it. Patient's right is on your left, as on a scan. On the MRI, tap any point to line up all three planes there.</p>
@@ -374,7 +374,7 @@ footer a{color:var(--accent)}
       <div class="viewers" id="viewers"></div>
       <p class="swipe">Swipe for coronal and sagittal →</p>
       <p class="readout" id="readout"></p>
-      <p class="asp-note" id="aspNote" hidden><b>ASPECTS is scored on non-contrast CT; this page shows its regions on an MRI template.</b> It divides the MCA territory into ten regions on two axial levels: at the basal ganglia the caudate head (C), lentiform nucleus (L), internal capsule (IC, only genu and posterior limb), insular ribbon (I) and the cortex M1–M3; at the level of the lateral ventricles above them M4–M6. One point is subtracted for each region with early ischaemic change; 10 is normal. The score applies to ICA and MCA strokes, not to the ACA or the posterior circulation. Dependence and death rise sharply at 7 or less; for thrombectomy within 6 hours, 6 or more stands for a small-to-moderate core. On DWI the score differed from CT by no more than 2 points in one series. The regions are derived from the anatomical atlas of the same toolkit and divided geometrically, so their borders are approximate. Regions that lie at least one third in the occluded territory are marked in amber.</p>
+      <p class="asp-note" id="aspNote" hidden><b>ASPECTS is scored on non-contrast CT; this page shows its regions on an MRI template.</b> It divides the MCA territory into ten regions on two axial levels: at the basal ganglia the caudate head (C), lentiform nucleus (L), internal capsule (IC, only genu and posterior limb), insular ribbon (I) and the cortex M1–M3; at the level of the lateral ventricles above them M4–M6. M1–M6 are cortical regions, not segments of the MCA. One point is subtracted for each region with early ischaemic change; 10 is normal. The score applies to ICA and MCA strokes, not to the ACA or the posterior circulation. Dependence and death rise sharply at 7 or less. Lower scores mean a larger core; since 2023, trials have shown benefit from thrombectomy even with scores of 3–5 in selected patients. On DWI the score differed from CT by no more than 2 points in one series. The regions are derived from the anatomical atlas of the same toolkit and divided geometrically, so their borders are approximate. Regions that lie at least one third in the occluded territory are marked in amber.</p>
       <div class="legend" id="legend" hidden></div>
       <p class="hint vary">The territories are a population map built from the DWI lesions of 1,298 stroke patients. In an individual patient a territory can be larger or smaller, especially at the borders between territories.</p>
     </section>
@@ -383,10 +383,10 @@ footer a{color:var(--accent)}
   </main>
 
   <footer>
-    <p>© 2026 · <b>Created by Senol Apaydin, MD</b>, built with the help of AI · Licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a> · provided without warranty · Version 0.9.49 (beta) · 10 November 2026</p>
+    <p>© 2026 · <b>Created by Senol Apaydin, MD</b>, built with the help of AI · Licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a> · provided without warranty · Version 1.0 · 28 November 2026</p>
     <p class="terms">Additional terms under section 7 of the GPL-3.0 for the author’s own code and texts: keep the attribution “Created by Senol Apaydin, MD”; mark modified versions clearly as modified and do not present them as the original or as made or reviewed by the author; do not use the author’s name to promote or endorse modified versions or derived products without written permission.</p>
     <details class="news"><summary>What’s new</summary><ul>
-      <li><b>0.9.49</b> · <i>Get it on your device</i> points to the website; the ASPECTS help text is clearer; unused code removed. No change to texts on the cards or to the maps.</li>
+      <li><b>1.0</b> · First final version, after a source check of every card text and several clinical reviews. New since the last beta: series frequencies show the year of the series; the artery of Percheron figures come from a newer series; notes on the vertebral artery in medial medullary infarction and on hearing loss heralding an AICA infarct.</li>
     </ul></details>
     <p>Territory map: <a href="https://www.nitrc.org/projects/arterialatlas" target="_blank" rel="noopener">Digital 3D Brain MRI Arterial Territories Atlas</a> (Liu et al., Johns Hopkins University), CC BY-SA 4.0. Anatomy: the JHU single-subject b0 template shipped with the atlas authors' <a href="https://github.com/Chin-Fu-Liu/Acute-stroke_Detection_Segmentation" target="_blank" rel="noopener">stroke segmentation toolkit</a> (GPL-3.0). The atlas is a population map built from the DWI lesions of 1,298 patients with acute stroke, so it shows where each territory usually lies; individual territories vary, most at the borders. Small perforator territories (medial lenticulostriate, anterior thalamoperforators) rest mainly on prior anatomical knowledge, because few patients had isolated lesions there. Territories marked “derived” are subdivisions made for this page from the atlas labels. The atlas simplifies boundaries, partly as straight lines; real boundaries vary between individuals. The atlas divides thalamus, midbrain and pons by horizontal planes that lie 6–10 mm too low on this template; here these borders follow the template’s landmarks: pons up to the top of the fourth ventricle (z −43), midbrain up to below the third ventricle (z −27). Slice positions are millimetres in the atlas template, not MNI coordinates. ASPECTS regions are derived for this page from the lobe atlas shipped with the same toolkit (GPL-3.0) and divided geometrically; the insular region is the insular ribbon only, without the claustrum and extreme capsule. Because CC BY-SA 4.0 material may be used in GPL-3.0 works, this page as a whole is offered under GPL-3.0.</p>
     <p>Educational model. Real territories vary between people and with collateral flow. Not for clinical decisions.</p>
@@ -439,15 +439,17 @@ footer a{color:var(--accent)}
    22 rostral paramedian midbrain · 24 anterior thalamus · 25 posterior thalamus · 26 lateral upper pons · 27 dorsal lower midbrain */
 const VESSELS = [
  {id:'ica', g:'A', chip:'ICA', name:'Internal carotid artery', seg:'ICA terminus', syn:'Carotid T occlusion', combo:'Combines the MCA and ACA syndromes, plus the anterior choroidal territory.',
-  supplies:['MCA and ACA territories','Anterior choroidal territory','Eye and retina, through the ophthalmic artery, which arises before the terminus'],
+  supplies:['MCA and ACA territories','Anterior choroidal territory'],
   def:['{C} face, arm and leg weakness','{C} hemisensory loss','{C} homonymous hemianopia','Gaze deviation to the {I}','Drowsiness with large infarcts; malignant swelling can follow'],
   dom:['Global aphasia'], nondom:['Neglect of the {C} side','Unawareness of the deficit (anosognosia)'],
-  pearl:'The ophthalmic artery is the first major branch of the ICA, so it arises before the terminus. Earlier episodes of transient {I} monocular blindness (amaurosis fugax) point to the carotid as the source. Limb-shaking TIAs, often provoked by standing up or neck extension, are usually haemodynamic from severe carotid disease and can be mistaken for focal seizures.',
+  pearl:'A carotid-T occlusion usually causes a large infarct of both the MCA and ACA territories; death or severe disability often results. The ophthalmic artery arises before the terminus, so the eye is not part of this territory.',
+  neck:{text:['Emboli from atherosclerosis of the ICA in the neck can reach the eye through the ophthalmic artery and cause transient {I} monocular blindness (amaurosis fugax).','Limb-shaking TIAs, often provoked by standing up or neck extension, are usually haemodynamic from severe stenosis or occlusion and can be mistaken for focal seizures.','The result depends on the circle of Willis: from no lasting deficit to an infarct of the border zones, of the MCA territory (most often) or occasionally of the whole carotid territory.'],
+   go:[['bz','ACA–MCA border zone'],['bzInt','Internal border zone'],['mca','MCA territory'],['ica','Whole carotid territory (as carotid T)']]},
   codes:[1,2,3,4,5,6,7,8,12], atlas:['atlas','ACA, MCA, both lenticulostriate and anterior choroidal labels']},
  {id:'mca', g:'A', chip:'MCA · M1', name:'Middle cerebral artery', seg:'M1', syn:'Complete MCA syndrome',
   supplies:['Lateral frontal, parietal and temporal cortex','Insula','Basal ganglia and internal capsule, through the lenticulostriates'],
-  def:['{C} face and arm weakness, worse than the leg','{C} sensory loss in the same pattern','{C} homonymous hemianopia','Gaze deviation to the {I}'],
-  dom:['Global aphasia: non-fluent with poor comprehension','Ideomotor apraxia'], nondom:['{C} hemispatial neglect','Anosognosia','Constructional apraxia','Apraxia of eyelid opening, which can look like drowsiness'],
+  def:['{C} face and arm weakness, worse than the leg','{C} hemisensory loss','{C} homonymous hemianopia','Gaze deviation to the {I}'],
+  dom:['Global aphasia','Ideomotor apraxia'], nondom:['{C} hemispatial neglect','Anosognosia','Constructional apraxia','Apraxia of eyelid opening, which can look like drowsiness'],
   pearl:'Face and arm worse than leg separates MCA from ACA. A proximal M1 clot also cuts off the lenticulostriates, so the leg can be weak too.',
   codes:[3,4,5,6,7,8], atlas:['atlas','all MCA labels plus the lateral lenticulostriates']},
  {id:'mcaSup', g:'A', chip:'M2 superior', name:'MCA superior division', seg:'M2', syn:null,
@@ -455,13 +457,13 @@ const VESSELS = [
   def:['{C} face and arm weakness; leg relatively spared','{C} face and arm sensory loss','Gaze deviation to the {I}','{C} inferior quadrantanopia if the parietal lobe is involved'],
   dom:['Broca (non-fluent) aphasia; comprehension relatively preserved','Ideomotor apraxia'], nondom:['{C} hemispatial neglect','Anosognosia','Asomatognosia: not recognizing the {C} limbs as one\'s own'],
   pearl:'Halting, effortful speech with good comprehension plus a weak {C} hand points to the superior division.',
-  codes:[4,5], atlas:['derived','MCA frontal and parietal labels. The atlas divides the MCA by lobe, not by M2 division, so the inferior parietal lobule is included here.']},
+  codes:[4,5], atlas:['derived','MCA frontal and parietal labels. The atlas divides the MCA by lobe, not by M2 division, so the inferior parietal lobule is included here. The MCA divides into two trunks in about 70 % of people and into three in about a quarter; the division shown is schematic.']},
  {id:'mcaInf', g:'A', chip:'M2 inferior', name:'MCA inferior division', seg:'M2', syn:null,
   supplies:['Lateral temporal lobe including Wernicke area','Inferior parietal lobule (supramarginal and angular gyri)','Optic radiation (Meyer loop)'],
   def:['{C} superior quadrantanopia or hemianopia','Little or no weakness'],
-  dom:['Wernicke (fluent) aphasia with poor comprehension','Gerstmann features: agraphia, acalculia, finger agnosia, left–right confusion'], nondom:['Constructional apraxia','Acute confusion or agitation'],
+  dom:['Wernicke (fluent) aphasia with poor comprehension','Gerstmann features: agraphia, acalculia, finger agnosia, left–right confusion'], nondom:['{C} hemispatial neglect','Constructional apraxia','Acute confusion or agitation'],
   pearl:'Fluent, empty speech without weakness is easily mistaken for delirium.',
-  codes:[6,7], atlas:['derived','MCA temporal and occipital labels; the inferior parietal lobule sits in the parietal label and is not shown here.']},
+  codes:[6,7], atlas:['derived','MCA temporal and occipital labels; the inferior parietal lobule sits in the parietal label and is not shown here. The MCA divides into two trunks in about 70 % of people and into three in about a quarter; the division shown is schematic.']},
  {id:'lsa', g:'A', chip:'Lenticulostriates', name:'Lenticulostriate arteries', seg:'M1 perforators', syn:'Lacunar syndromes',
   supplies:['Putamen and lateral globus pallidus','Body of the caudate','Genu and posterior limb of the internal capsule','Corona radiata'],
   def:['Pure motor hemiparesis: {C} face, arm and leg about equally','Ataxic hemiparesis of the {C} side','Dysarthria with a clumsy {C} hand','Sensorimotor stroke: {C} weakness and sensory loss of face, arm and leg, without cortical signs','No aphasia, neglect or field cut'],
@@ -472,7 +474,7 @@ const VESSELS = [
   supplies:['Head of the caudate (anterior and inferior part)','Anterior limb of the internal capsule (anterior and inferior part)'],
   def:['{C} hemiparesis of face, arm and leg','Dysarthria, common','Behaviour change: abulia, agitation, slowness of thought','Occasionally {C} choreoathetosis'],
   dom:['Slight aphasia'], nondom:['Restlessness and hyperactivity','{C} visual neglect'],
-  pearl:'Often not a single artery: only about a quarter of people have one Heubner artery; the rest have two to four parallel recurrent arteries.',
+  pearl:'Usually a single artery (about three quarters of people); about a fifth have two, a few three or four, and it is rarely absent.',
   codes:[2], atlas:['derived','lower front part of the atlas lateral lenticulostriate label (up to z −17): lower caudate head, lower anterior limb of the internal capsule and front of the putamen']},
  {id:'acha', focusZ:-21, g:'A', chip:'Ant. choroidal', name:'Anterior choroidal artery', seg:'Supraclinoid ICA', syn:'Anterior choroidal syndrome',
   supplies:['Posterior limb of the internal capsule (posterior part)','Optic tract and lateral geniculate body','Medial temporal lobe, including the uncus','Medial globus pallidus'],
@@ -490,11 +492,11 @@ const VESSELS = [
   supplies:['Cortex and white matter where ACA and MCA branches meet','Somatotopic zone for the shoulder and hip'],
   def:['{C} weakness of the shoulder, proximal arm and thigh; face and foot spared','Weakness may later be limited to the hand and forearm','Cortical sensory loss in the {C} fingers'],
   dom:['Transcortical aphasia with repetition preserved'], nondom:[],
-  pearl:'Usually from low perfusion, typically carotid occlusion or critical stenosis combined with hypotension or low cardiac output; microemboli often contribute. After cardiac arrest, border-zone infarcts are not very common; hypoperfusion with hypoxaemia causes laminar necrosis instead.',
+  pearl:'Caused by low perfusion, emboli, or both: a carotid occlusion or critical stenosis, a fall in blood pressure or cardiac output, and small emboli that are poorly washed out add up. After cardiac arrest, border-zone infarcts are not very common; hypoperfusion with hypoxaemia causes laminar necrosis instead.',
   codes:[], atlas:['derived','3 mm on each side of the boundary between the ACA and the MCA frontal and parietal labels']},
  {id:'bzBoth', g:'B', chip:'ACA–MCA both', name:'ACA–MCA border zones, both sides', seg:'Anterior cortical watershed, bilateral', syn:'Man in a barrel', bz:true, bzType:2, bil:true, nochip:true,
   supplies:['Cortex and white matter where ACA and MCA branches meet, on both sides','Somatotopic zone for the shoulders and upper arms'],
-  def:['Weakness of both shoulders and upper arms; face, hands and legs relatively spared','The pattern is called “man in a barrel”','Transcortical aphasia possible when the left border zone is involved'],
+  def:['Weakness of both arms, mainly the shoulders and upper arms; face and feet spared','The pattern is called “man in a barrel”','Transcortical aphasia possible when the left border zone is involved'],
   dom:[], nondom:[],
   pearl:'Bilateral border-zone infarction points to global hypoperfusion: cardiac arrest, profound hypotension, or bilateral severe carotid disease combined with a fall in blood pressure.',
   codes:[], atlas:['derived','3 mm on each side of the boundary between the ACA and the MCA frontal and parietal labels, on both sides']},
@@ -523,29 +525,35 @@ const VESSELS = [
   pearl:'Occlusion of the PCA before its thalamogeniculate branches adds {C} hemisensory loss to the hemianopia; hemisensory loss with hemianopia and no paralysis is virtually diagnostic of the PCA territory. Rarely, occlusion at the PCA origin also infarcts the cerebral peduncle and adds {C} hemiplegia; at the bedside this is not easily told apart from an MCA or anterior choroidal infarct, but CT or MRI separates them. Bilateral PCA infarction causes cortical blindness, sometimes with denial of the blindness (Anton syndrome).',
   codes:[9,10,14], atlas:['atlas','PCA temporal and occipital labels, plus the lateral midbrain (derived)']},
  {id:'tuber', focusZ:-11, g:'P', chip:'Tuberothalamic', name:'Tuberothalamic (polar) artery', seg:'Middle third of the posterior communicating artery', syn:'Anterior (polar) thalamic infarct',
-  supplies:['Anteromedial and anterolateral thalamic nuclei','Mamillothalamic tract','Reticular nucleus and parts of the ventral lateral and dorsomedial nuclei; not the anterior nucleus'],
+  supplies:['Anteromedial and anterolateral thalamic nuclei','Mamillothalamic tract','Anterior nuclei, reticular nucleus, ventral anterior and rostral ventral lateral nuclei, ventral pole of the dorsomedial nucleus'],
   def:['Abulia: slowness, little spontaneous activity or speech, long delays in answering','Anterograde memory loss: new information is not retained','Facial asymmetry and transient minor {C} motor signs'],
   dom:['Aphasia with preserved repetition (thalamic aphasia)'], nondom:['{C} visual neglect'],
   pearl:'Arises from the posterior communicating artery, so it belongs to the carotid side of the circle of Willis. At times it is absent; its territory is then supplied by the paramedian (thalamic–subthalamic) arteries. Motor and sensory findings are slight; neuropsychological change is the main finding.',
-  codes:[24], atlas:['derived','anterior quarter of the atlas thalamic label (posterior choroidal and thalamoperforator label). The division of the thalamus into four territories is schematic; the borders vary between people']},
+  codes:[24], atlas:['derived','anterior quarter of the atlas thalamic label (posterior choroidal and thalamoperforator label). The division of the thalamus into four territories is schematic; variant territories (anteromedian, central, posterolateral) exist, and the borders vary between people']},
  {id:'thal', g:'P', chip:'Thalamogeniculate', name:'Thalamogeniculate arteries', seg:'P2 perforators', syn:'Dejerine–Roussy (thalamic pain)',
   supplies:['Ventral posterolateral and posteromedial nuclei','Inferolateral thalamus'],
-  def:['Pure sensory stroke: {C} face, arm and leg','{C} hemiataxia','At times {C} hemichorea; the hand may take a fisted posture','Delayed burning pain on the {C} side'],
+  def:['Pure sensory stroke: {C} face, arm and leg','{C} hemiataxia','At times {C} hemichorea; the hand may take a fisted posture','Slight, often transient {C} hemiparesis','Delayed burning pain on the {C} side'],
   dom:[], nondom:[],
-  pearl:'Pain may develop months after the infarct and is almost never present at onset; many patients never have pain.',
-  codes:[11], atlas:['derived','middle half of the atlas thalamic label (posterior choroidal and thalamoperforator label), more than 7 mm from the midline; the anterior and posterior quarters go to the tuberothalamic and posterior choroidal cards. The division of the thalamus into four territories is schematic; the borders vary between people']},
+  pearl:'Pain may develop months after the infarct and is rarely present at onset; many patients never have pain.',
+  codes:[11], atlas:['derived','middle half of the atlas thalamic label (posterior choroidal and thalamoperforator label), more than 7 mm from the midline; the anterior and posterior quarters go to the tuberothalamic and posterior choroidal cards. The division of the thalamus into four territories is schematic; variant territories (anteromedian, central, posterolateral) exist, and the borders vary between people']},
  {id:'perch', g:'P', chip:'Percheron', name:'Artery of Percheron', seg:'Single trunk from one P1', bil:true, syn:'Bilateral paramedian thalamic infarct',
   supplies:['Both paramedian thalami','Rostral midbrain (variable)'],
-  def:['Drowsiness, hypersomnolence or coma','Vertical gaze palsy','Memory impairment and confusion','Bilateral oculomotor palsies may occur'],
+  def:['Drowsiness, hypersomnolence or coma','Vertical gaze palsy','Memory impairment and confusion','Third-nerve palsy, at times bilateral'],
   dom:[], nondom:[],
   pearl:'The paramedian thalamic arteries of both sides can arise from a single artery or a common pedicle, so one occlusion causes bilateral paramedian infarcts.',
-  codes:[23,22], focusZ:-21, atlas:['derived','medial 7 mm of the middle half of the atlas thalamic label on both sides, plus the rostral half of the paramedian midbrain. The division of the thalamus into four territories is schematic; the borders vary between people']},
+  codes:[23,22], focusZ:-21, atlas:['derived','medial 7 mm of the middle half of the atlas thalamic label on both sides, plus the rostral half of the paramedian midbrain. The division of the thalamus into four territories is schematic; variant territories (anteromedian, central, posterolateral) exist, and the borders vary between people']},
+ {id:'thpar', g:'P', chip:'Paramedian thal.', name:'Paramedian thalamic artery', seg:'P1 (thalamic–subthalamic artery)', syn:'Paramedian thalamic infarct, one side',
+  supplies:['Paramedian (inferomedial) thalamus: intralaminar and dorsomedial nuclei','Rostral interstitial nucleus of the MLF at the junction with the midbrain (vertical gaze)'],
+  def:['Drowsiness or hypersomnolence at onset','Vertical gaze palsy, even with a one-sided lesion','Memory impairment, often improving within months','At times {I} third-nerve palsy, when the midbrain is involved','At times a mild {C} sensory or motor deficit'],
+  dom:[], nondom:[],
+  pearl:'A one-sided lesion is enough for a vertical gaze palsy, because it interrupts the fibres for vertical eye movements that cross at the junction of thalamus and midbrain. When both paramedian thalami are infarcted, think of an artery of Percheron.',
+  codes:[23], focusZ:-21, atlas:['derived','medial 7 mm of the middle half of the atlas thalamic label, one side. The division of the thalamus into four territories is schematic; variant territories (anteromedian, central, posterolateral) exist, and the borders vary between people']},
  {id:'pchor', g:'P', chip:'Post. choroidal', name:'Posterior choroidal arteries', seg:'P2 (medial and lateral branches)', syn:'Posterior thalamic (pulvinar) infarct',
   supplies:['Pulvinar and posterior thalamus','Part of the lateral geniculate body (reciprocal to the anterior choroidal part)'],
   def:['{C} sectoranopia: a wedge-shaped defect on each side of the horizontal meridian','Alternatively {C} upper or lower quadrantanopia','{C} hemisensory loss and slight hemiparesis when the infarct reaches the ventral posterior nuclei','Amnesia and transient aphasia have been described'],
   dom:[], nondom:[],
   pearl:'The lateral geniculate body has two arterial supplies with mirror-image field defects: posterior choroidal infarcts cut a horizontal wedge along the meridian, anterior choroidal infarcts take the upper and lower sectors and spare the meridian. Isolated posterior choroidal infarcts are rarely reported: 3 of 40 thalamic infarcts in the Lausanne series.',
-  codes:[25], atlas:['derived','posterior quarter of the atlas thalamic label. The division of the thalamus into four territories is schematic; the borders vary between people']},
+  codes:[25], atlas:['derived','posterior quarter of the atlas thalamic label. The division of the thalamus into four territories is schematic; variant territories (anteromedian, central, posterolateral) exist, and the borders vary between people']},
  {id:'p1', focusZ:-33, g:'P', chip:'P1 perforators', name:'P1 midbrain perforators', seg:'P1', syn:'Weber syndrome',
   supplies:['Cerebral peduncle (corticospinal and corticobulbar fibres)','Oculomotor fascicles','Red nucleus'],
   def:['{I} oculomotor palsy','{C} hemiparesis including the face'],
@@ -580,7 +588,7 @@ const VESSELS = [
   supplies:['Lateral caudal pons: facial nucleus, vestibular and cochlear nuclei, spinal trigeminal tract','Middle cerebellar peduncle','Anterior inferior cerebellum and flocculus','Inner ear, via the labyrinthine artery in most people'],
   def:['{I} facial paralysis (lower motor neuron)','{I} hearing loss and tinnitus','Vertigo, nausea and nystagmus','{I} facial pain and temperature loss','{I} limb ataxia','{I} Horner syndrome (rare)','At times {C} loss of pain and temperature on the body'],
   dom:[], nondom:[],
-  pearl:'Facial paralysis and hearing loss separate AICA from lateral medullary (PICA) syndrome. The AICA territory varies in size and is reciprocal to the PICA territory: the larger one, the smaller the other.',
+  pearl:'Hearing loss separates AICA from lateral medullary (PICA) syndrome; facial weakness occurs in both but is usually mild in lateral medullary infarcts. Deafness or vertigo can herald an AICA infarct, before other brainstem or cerebellar signs appear. The AICA territory varies in size and is reciprocal to the PICA territory: the larger one, the smaller the other.',
   codes:[20,16], atlas:['derived','the atlas merges AICA and PICA in one inferior cerebellar label; shown here is its part within 18 mm of the lateral pons and away from the midline (middle cerebellar peduncle, flocculus, anterior inferior surface), plus the lateral pons. The lateral pons is supplied by lateral pontine branches of the basilar artery together with the AICA; at mid-pontine level mainly by the basilar artery']},
  {id:'pica', focusZ:-73, g:'P', chip:'VA / PICA', name:'Vertebral artery / PICA', seg:'Intracranial vertebral artery and its PICA branch', syn:'Wallenberg (lateral medullary) syndrome',
   supplies:['Dorsolateral medulla (lateral medullary tegmentum), mainly through penetrating branches of the intracranial vertebral artery','Posterior inferior cerebellum and inferior vermis'],
@@ -590,20 +598,20 @@ const VESSELS = [
   codes:[21,18], atlas:['derived','rest of the atlas inferior cerebellar label, including the tonsils and inferior vermis, plus the dorsolateral medulla (dorsal 55 % of the lateral medulla)']},
  {id:'asa', g:'P', chip:'Anterior spinal', name:'Anterior spinal artery', seg:'Vertebral paramedian branches', syn:'Medial medullary (Dejerine) syndrome',
   supplies:['Pyramid','Medial lemniscus','Hypoglossal nucleus and fascicles'],
-  def:['{I} tongue weakness; tongue deviates to the {I}','{C} arm and leg weakness, face spared','{C} loss of vibration and position sense'],
+  def:['{I} tongue weakness; tongue deviates to the {I}','{C} arm and leg weakness, face usually spared','{C} loss of vibration and position sense'],
   dom:[], nondom:[],
-  pearl:'Classically the tongue points toward the lesion and the limbs are weak on the opposite side. In the largest MRI series, however, tongue deviation was found in only 14 %, more often away from the lesion; most infarcts were in the rostral medulla. Weakness that spares the face can mimic a cervical cord lesion.',
+  pearl:'Classically the tongue points toward the lesion and the limbs are weak on the opposite side. In the largest MRI series, however, tongue deviation was found in only 14 %, more often away from the lesion; most infarcts were in the rostral medulla. Weakness that spares the face can mimic a cervical cord lesion. Occlusion of the paramedian branches of either the anterior spinal artery or the vertebral artery causes this syndrome.',
   codes:[17], atlas:['derived','paramedian medulla cut from the atlas basilar label, wedge-shaped, broad at the ventral surface and narrow toward the tegmentum, sharply bounded at the midline. The ventrolateral strip at the olive, fed by anterolateral branches of the vertebral and anterior spinal arteries, is drawn with this group']}
 ];
 const V = Object.fromEntries(VESSELS.map(v=>[v.id,v]));
 const GROUPS = {A:'Anterior circulation', P:'Posterior circulation', B:'Border zones'};
 
-const CODE_V = {1:'aca',2:'heubner',3:'lsa',4:'mcaSup',5:'mcaSup',6:'mcaInf',7:'mcaInf',8:'mca',9:'pca',10:'pca',11:'thal',12:'acha',13:'p1',14:'pca',15:'pontPar',16:'aica',17:'asa',18:'pica',19:'sca',20:'aica',21:'pica',22:'p1',23:'perch',24:'tuber',25:'pchor',26:'sca',27:'sca'};
+const CODE_V = {1:'aca',2:'heubner',3:'lsa',4:'mcaSup',5:'mcaSup',6:'mcaInf',7:'mcaInf',8:'mca',9:'pca',10:'pca',11:'thal',12:'acha',13:'p1',14:'pca',15:'pontPar',16:'aica',17:'asa',18:'pica',19:'sca',20:'aica',21:'pica',22:'p1',23:'thpar',24:'tuber',25:'pchor',26:'sca',27:'sca'};
 const CODE_NAME = {1:'ACA territory',2:'Lower caudate head and anterior limb (Heubner)',3:'Lateral lenticulostriate territory',4:'MCA, frontal',5:'MCA, parietal',6:'MCA, temporal',7:'MCA, occipital',8:'MCA, insula',9:'PCA, temporal',10:'PCA, occipital',11:'Lateral thalamus',12:'Anterior choroidal territory',13:'Paramedian midbrain',22:'Paramedian midbrain, rostral',26:'Lateral upper pons',27:'Dorsal lower midbrain (tectum)',14:'Lateral midbrain',15:'Paramedian pons',16:'Lateral pons',17:'Medial and anterolateral medulla',18:'Dorsolateral medulla',19:'Superior cerebellum',20:'Anterior inferior cerebellum',21:'Posterior inferior cerebellum',23:'Paramedian thalamus',24:'Anterior thalamus',25:'Posterior thalamus (pulvinar)'};
-const FAM = {aca:'aca',mca:'mca',mcaSup:'mca',mcaInf:'mca',ica:'mca',lsa:'deep',heubner:'deep',acha:'acha',bz:'bz',bzBoth:'bz',bzPost:'bz',bzPostU:'bz',pontPar:'bas',bzInt:'bz',pca:'pca',thal:'thal',tuber:'thal',pchor:'thal',perch:'thal',p1:'thal',tob:'thal',bas:'bas',sca:'sca',aica:'aica',pica:'pica',asa:'asa'};
+const FAM = {aca:'aca',mca:'mca',mcaSup:'mca',mcaInf:'mca',ica:'mca',lsa:'deep',heubner:'deep',acha:'acha',bz:'bz',bzBoth:'bz',bzPost:'bz',bzPostU:'bz',pontPar:'bas',bzInt:'bz',pca:'pca',thal:'thal',tuber:'thal',pchor:'thal',perch:'thal',thpar:'thal',p1:'thal',tob:'thal',bas:'bas',sca:'sca',aica:'aica',pica:'pica',asa:'asa'};
 const FAM_RGB = {aca:[125,147,255],mca:[240,181,82],pca:[82,203,169],acha:[255,127,174],deep:[193,145,255],thal:[255,224,102],bas:[255,107,107],sca:[116,192,252],aica:[169,227,75],pica:[255,159,104],asa:[230,227,166]};
 const LEGEND = [['aca','ACA'],['mca','MCA'],['pca','PCA'],['acha','Anterior choroidal'],['deep','Lenticulostriate · Heubner'],['thal','Thalamic and midbrain perforators'],['bas','Basilar perforators'],['sca','SCA'],['aica','AICA'],['pica','Vertebral · PICA'],['asa','Anterior spinal']];
-const DOWN = {ica:['aca','heubner','mca','mcaSup','mcaInf','lsa','acha'], mca:['mcaSup','mcaInf','lsa'], tob:['pca','thal','pchor','perch','p1']};
+const DOWN = {ica:['aca','heubner','mca','mcaSup','mcaInf','lsa','acha'], mca:['mcaSup','mcaInf','lsa'], tob:['pca','thal','pchor','perch','thpar','p1']};
 const LES = [96,220,236], EDGE = [235,253,255];
 
 /* ---------- state ---------- */
@@ -625,6 +633,7 @@ const MRA_PAIR = [
  {v:'thal', d:'M104,178 C102,170 104,164 100,158', w:1.2, lab:[107,153,'TG','start']},
  {v:'tuber', d:'M129,143 C133,142 136,142 140,141', w:1.2, lab:[142,145,'TT','start']},
  {v:'pchor', d:'M90,191 C86,184 86,178 82,172', w:1.2, lab:[80,168,'PCh','end']},
+ {v:'thpar', d:'M144,167 C144,170 144,173 143,176', w:1.2, lab:[141,183,'PTh','end']},
  {v:'pontPar', d:'M160,203 C156,203 152,202 148,199', w:1.2, lab:[145,206,'PP']},
  {v:'sca', d:'M160,182 C148,184 132,188 116,196 C108,200 102,206 98,212', w:2.2, lab:[95,220,'SCA']},
  {v:'aica', d:'M160,214 C148,216 134,220 122,226 C114,230 108,236 104,242', w:2, lab:[100,252,'AICA']},
@@ -817,6 +826,7 @@ const PROFILE = {
  tuber:[['abulia','0'],['memory','0',.7],['confusion','0',.3],['aph_tc','0',.7,'dom'],['neglect','C',.7,'nondom']],
  pchor:[[['hemianopia','quadrant_sup','quadrant_inf'],'C'],['sens_hemi','C',.5],['memory','0',.3]],
  perch:[['drowsy','0'],['vert_gaze','0'],['memory','0',.7],['confusion','0',.5]],
+ thpar:[['drowsy','0'],['vert_gaze','0'],['memory','0',.7],['cn3','I',.4],[['sens_hemi','hemi_equal','hemi_fa'],'C',.4]],
  p1:[['cn3','I'],[['hemi_fa','hemi_equal'],'C']],
  tob:[['drowsy','0'],['vert_gaze','0'],[['cortical_blind','hemianopia'],'0'],['memory','0',.5],['confusion','0',.5],['limb_ataxia','0',.3]],
  bas:[['quadri','0'],['anarthria','0'],['horiz_gaze','0',.7],['dysphagia','0',.5]],
@@ -830,7 +840,7 @@ const PROFILE = {
 /* Hallmark signs: a syndrome that is defined by a specific sign (e.g. the oculomotor palsy of Weber syndrome)
    is scored at 60 % when none of its hallmark findings is among the user's findings. */
 const KEY = {p1:['cn3'], asa:['tongue'], aica:['facial_lmn','hearing'], pica:['sens_face_pt','horner','dysphagia'],
- bas:['quadri','anarthria'], perch:['drowsy','vert_gaze'], tob:['drowsy','vert_gaze','cortical_blind'],
+ bas:['quadri','anarthria'], perch:['drowsy','vert_gaze'], thpar:['drowsy','vert_gaze'], tob:['drowsy','vert_gaze','cortical_blind'],
  heubner:['abulia','confusion'], pontPar:['gaze_dev','facial_lmn'], bzPost:['balint','cortical_blind'], tuber:['abulia','memory'], bzPostU:['quadrant_inf','hemianopia']};
 const KEY_FACTOR = 0.6;
 /* Syndrome presets: one click fills the findings that the reference texts list for the syndrome (left-sided lesion unless named). */
@@ -850,6 +860,7 @@ const SYN_PRESETS = [
  {g:'Thalamus', items:[
   {name:'Tuberothalamic', f:(S,C)=>Object.assign({abulia:true, memory:true}, S==='L'?{aph_tc:true}:{neglect:[C]})},
   {name:'Dejerine–Roussy', f:(S,C)=>({sens_hemi:[C], thal_pain:[C], limb_ataxia:[C]})},
+  {name:'Paramedian thalamus', f:(S,C)=>({drowsy:true, vert_gaze:true, memory:true, sens_hemi:[C]})},
   {name:'Percheron', bil:true, f:()=>({drowsy:true, vert_gaze:true, memory:true})}]},
  {g:'Brainstem', items:[
   {name:'Weber', f:(S,C)=>({cn3:[S], hemi_equal:[C]})},
@@ -955,7 +966,7 @@ function builderHTML(){
     h += `<div class="bhint" role="note"><b>Isolated Horner syndrome</b>A brainstem infarct is unlikely. Think of carotid dissection, especially with head, neck or face pain: the sympathetic fibres run in the wall of the internal carotid artery. <span class="cite">Micieli 2020, p. 144; Caplan 2016, p. 228</span></div>`;
   }
   if(sel.length && sel.every(([id])=>id==='vertigo')){
-    h += `<div class="bhint" role="note"><b>Isolated vertigo</b>Vertigo alone does not localize. Look for central signs: HINTS (a normal head impulse test, direction-changing nystagmus or skew deviation), gait ataxia and other brainstem signs. Hearing loss with vertigo can herald an AICA infarct. <span class="cite">Caplan 2016, p. 73</span></div>`;
+    h += `<div class="bhint" role="note"><b>Isolated vertigo</b>Vertigo alone does not localize. Look for central signs: HINTS (a normal head impulse test, direction-changing nystagmus or skew deviation), gait ataxia and other brainstem signs. Hearing loss with vertigo can herald an AICA infarct. Posterior circulation strokes are missed about three times as often as anterior ones, and a low NIHSS does not exclude them. <span class="cite">Caplan 2016, p. 73; Hoyer 2021, pp. 3, 5</span></div>`;
   }
   if(sel.some(([id])=>id==='facial_lmn')){
     h += `<div class="bhint" role="note"><b>Peripheral or central facial palsy?</b>In stroke, peripheral (forehead involved) points to the facial nucleus or fascicle in the caudal pons, on the same side as the lesion; central (forehead spared) points to a lesion above the mid pons, on the opposite side. <span class="cite">Micieli 2020, p. 86</span></div>`;
@@ -1323,6 +1334,17 @@ const REFS = {
  tatu96:['Tatu 1996','Tatu L, Moulin T, Bogousslavsky J, Duvernoy H. Arterial territories of human brain: brainstem and cerebellum. Neurology 1996;47:1125–1135.'],
  tatu98:['Tatu 1998','Tatu L, Moulin T, Bogousslavsky J, Duvernoy H. Arterial territories of the human brain: cerebral hemispheres. Neurology 1998;50:1699–1708.'],
  hup94:['Hupperts 1994','Hupperts RMM, Lodder J, Heuts-van Raak EPM, Kessels F. Infarcts in the anterior choroidal artery territory: anatomical distribution, clinical syndromes, presumed pathogenesis and early outcome. Brain 1994;117:825–834.'],
+ hoyer21:['Hoyer 2021','Hoyer C, Szabo K. Pitfalls in the diagnosis of posterior circulation stroke in the emergency setting. Front Neurol 2021;12:682827.'],
+ alfauzi21:['Al Fauzi 2021','Al Fauzi A, Aji YK, Gunawan R, Suroto NS. Neuroangiography patterns and anomalies of middle cerebral artery: a systematic review. Surg Neurol Int 2021;12:235.'],
+ osi24:['Osiowski 2024','Osiowski A, Stolarz K, Osiowski M, Klepinowski T, Taterra D. The prevalence and anatomy of recurrent artery of Heubner: a meta analysis with neurosurgical considerations. Acta Neurochir 2024;166:431.'],
+ moore23:['Moore 2023','Moore MJ, Hearne L, Demeyere N, Mattingley JB. Comprehensive voxel-wise, tract-based, and network lesion mapping reveals unique architectures of right and left visuospatial neglect. Brain Struct Funct 2023;228:2067–2087.'],
+ dogariu23:['Dogariu 2023','Dogariu OA, Dogariu I, Vasile CM, et al. Diagnosis and treatment of watershed strokes: a narrative review. J Med Life 2023;16:842–850.'],
+ rauch23:['Rauch 2023','Rauch M, Schüre JR, Lieschke F, et al. Topographic mapping of isolated thalamic infarcts using vascular and novel probabilistic functional thalamic landmarks. Clin Neuroradiol 2023;33:435–444.'],
+ rauch24:['Rauch 2024','Rauch M, Berkefeld J, Klonowski M, Hattingen E, Weidauer S. Thalamo-mesencephalic branches of the posterior cerebral artery: a 3D rotational angiography study. Clin Neuroradiol 2024;34:693–701.'],
+ zhang22:['Zhang 2022','Zhang B, Wang X, Gang C, Wang J. Acute Percheron infarction: a precision learning. BMC Neurol 2022;22:207.'],
+ bet21:['Betancur 2021','Betancur DFA, Tarragó MGL, Torres ILS, Fregni F, Caumo W. Central post-stroke pain: an integrative review of somatotopic damage, clinical symptoms, and neurophysiological measures. Front Neurol 2021;12:678198.'],
+ almufti24:['Al-Mufti 2024','Al-Mufti F, Marden FA, Burkhardt JK, et al. Endovascular therapy for anterior circulation emergent large vessel occlusion stroke in patients with large ischemic cores: a report of the SNIS Standards and Guidelines Committee. J NeuroIntervent Surg 2024;16:870–877.'],
+ schaller21:['Schaller-Paule 2021','Schaller-Paule MA, Oeckel AM, Schüre JR, et al. Isolated thalamic stroke – analysis of clinical characteristics and asymmetry of lesion distribution in a retrospective cohort study. Neurol Res Pract 2021;3:49 (Table 1).'],
  ama90:['Amarenco 1990','Amarenco P, Hauw JJ. Cerebellar infarction in the territory of the anterior and inferior cerebellar artery. A clinicopathological study of 20 cases. Brain 1990;113:139–155.'],
  barber00:['Barber 2000','Barber PA, Demchuk AM, Zhang J, Buchan AM. Validity and reliability of a quantitative computed tomography score in predicting outcome of hyperacute stroke before thrombolytic therapy. Lancet 2000;355:1670–1674.'],
  pex01:['Pexman 2001','Pexman JHW, Barber PA, Hill MD, et al. Use of the Alberta Stroke Program Early CT Score (ASPECTS) for assessing CT scans in patients with acute stroke. AJNR Am J Neuroradiol 2001;22:1534–1542.'],
@@ -1331,33 +1353,34 @@ const REFS = {
 };
 /* Sources per card: [reference, pages]. Not shown on the page (since 0.9.38); kept here and in the project document “Quellen pro Karte” to answer questions. Statement-by-statement mapping: project document “Referenzpruefung”. */
 const SRC = {
- ica:[['mic','pp. 19, 26, 63, 70–72'],['cap','pp. 69, 225, 237'],['hei98','pp. 343, 347']],
+ ica:[['mic','pp. 19, 26, 63, 70–72'],['cap','pp. 20, 69, 218–220, 225, 233, 237, 372'],['hei98','pp. 343, 347']],
  mca:[['mic','pp. 66–71'],['cap','pp. 29, 235, 237'],['hei98','pp. 343, 347']],
- mcaSup:[['mic','pp. 66–68'],['cap','p. 29']],
- mcaInf:[['mic','pp. 68–71'],['cap','pp. 29, 235']],
+ mcaSup:[['mic','pp. 66–68'],['cap','p. 29'],['alfauzi21','p. 8']],
+ mcaInf:[['mic','pp. 68–71'],['cap','pp. 29, 235'],['moore23','pp. 2074, 2079–2081'],['alfauzi21','p. 8']],
  lsa:[['mic','pp. 69, 82–85'],['cap','pp. 37, 289, 291'],['tatu98','pp. 1701–1702']],
- heubner:[['mic','pp. 73–74'],['cap','pp. 37, 241–242'],['kum99','pp. 100, 103, 106'],['tatu98','pp. 1700–1701, 1705']],
+ heubner:[['osi24','p. 6'],['mic','pp. 73–74'],['cap','pp. 37, 241–242'],['kum99','pp. 100, 103, 106'],['tatu98','pp. 1700–1701, 1705']],
  acha:[['mic','p. 74'],['cap','pp. 30, 243, 298'],['hup94','pp. 825–826, 829, 832']],
  aca:[['mic','pp. 71–72'],['cap','pp. 240–242'],['kang08','pp. 2386, 2388'],['tatu98','pp. 1705–1706']],
- bz:[['cap','pp. 372–373'],['mangla11','pp. 1203–1205']],
+ bz:[['cap','pp. 372–373'],['dogariu23','p. 844'],['mangla11','pp. 1201, 1203–1205']],
  bzBoth:[['cap','pp. 372–373']],
  bzPostU:[['belden99','pp. 1313–1314, 1317'],['cap','pp. 40, 273, 372'],['mangla11','pp. 1202, 1204, 1207']],
  bzPost:[['mic','pp. 81–82'],['cap','pp. 278, 372–373'],['belden99','p. 1313']],
- bzInt:[['cap','pp. 29, 40, 372'],['mangla11','pp. 1205–1207']],
+ bzInt:[['cap','pp. 29, 40, 372'],['dogariu23','p. 844'],['mangla11','pp. 1205–1207']],
  pca:[['mic','pp. 80–81'],['cap','pp. 275–277'],['cals02','pp. 855, 857–859'],['tatu96','pp. 1126, 1133–1134']],
- tuber:[['bog86','pp. 437, 439'],['cap','pp. 295–296'],['mic','p. 104'],['bog88','p. 840']],
- thal:[['mic','pp. 84, 104'],['cap','pp. 276, 296'],['bog88','pp. 838–839, 842–843']],
- perch:[['laz10','pp. 1284, 1286–1288; online table 2'],['mic','p. 104'],['bog88','pp. 840–841']],
- pchor:[['cap','p. 298'],['bog88','pp. 838, 840, 842']],
+ tuber:[['bog86','pp. 437, 439'],['schaller21','p. 3'],['rauch23','p. 437'],['cap','pp. 295–296'],['mic','p. 104'],['bog88','p. 840']],
+ thal:[['mic','pp. 84, 104'],['cap','pp. 276, 296'],['schaller21','p. 3'],['rauch23','pp. 437–438, 442'],['bet21','p. 2'],['bog88','pp. 838–839, 842–843']],
+ perch:[['laz10','pp. 1284, 1286–1288; online table 2'],['cap','pp. 272, 296'],['zhang22','pp. 3–5'],['rauch24','p. 698'],['rauch23','p. 437'],['mic','p. 104'],['bog88','pp. 840–841']],
+ thpar:[['schaller21','p. 3'],['cap','p. 296'],['mic','p. 96'],['rauch24','p. 698'],['rauch23','p. 437'],['bog88','pp. 840, 844']],
+ pchor:[['cap','p. 298'],['schaller21','p. 3'],['rauch23','p. 437'],['bog88','pp. 838, 840, 842']],
  p1:[['mic','pp. 96, 101'],['kimkim05','pp. 1227–1228, 1231'],['tatu96','p. 1131']],
- tob:[['mic','p. 79'],['cap','pp. 271–273']],
- bas:[['mic','pp. 76–78, 84, 90'],['cap','pp. 267–270, 273'],['sav87','p. 199']],
- pontPar:[['mic','pp. 67, 84–85, 90'],['cap','p. 273'],['sav87','p. 199']],
- sca:[['mic','pp. 52, 75'],['cap','pp. 264, 271, 608'],['tatu96','pp. 1126–1127, 1132–1133']],
- aica:[['mic','pp. 75, 88, 93'],['cap','p. 73'],['lee09','pp. 3745–3747'],['ama90','p. 139'],['sav87','p. 199'],['tatu96','pp. 1127, 1131–1133']],
+ tob:[['mic','pp. 79, 81'],['cap','pp. 271–273, 277']],
+ bas:[['mic','pp. 76–78, 84, 90, 195'],['cap','pp. 267–270, 273'],['sav87','p. 199']],
+ pontPar:[['mic','pp. 67, 84–85, 90'],['cap','p. 273'],['sav87','pp. 199, 207']],
+ sca:[['mic','pp. 52, 75'],['hoyer21','pp. 3, 5–6'],['cap','pp. 264, 271, 596'],['tatu96','pp. 1126–1127, 1132–1133']],
+ aica:[['mic','pp. 75, 88, 93'],['cap','p. 73'],['lee09','pp. 3745–3747'],['ama90','p. 139'],['sav87','pp. 199, 201'],['tatu96','pp. 1127, 1131–1133'],['kim03','pp. 1867, 1870']],
  pica:[['mic','pp. 75, 88'],['cap','pp. 260–263'],['kim03','pp. 1866–1868'],['tatu96','p. 1127']],
- asa:[['mic','p. 90'],['kimhan09','pp. 3221, 3223–3224'],['sav87','p. 199']],
- aspects:[['mic','pp. 123–124, 186'],['barber00','p. 1670'],['pex01','p. 1534'],['barber05','p. 1528']],
+ asa:[['mic','p. 90'],['cap','p. 262'],['kimhan09','pp. 3221, 3223–3224'],['sav87','p. 199']],
+ aspects:[['mic','pp. 123–124, 186'],['almufti24','p. 870'],['barber00','p. 1670'],['pex01','p. 1534'],['barber05','p. 1528']],
 };
 /* How often signs occurred in a large published series (text, reference). */
 const FREQ = {
@@ -1366,11 +1389,11 @@ const FREQ = {
  bzPostU:['18 unilateral posterior border-zone infarcts: hemiparesis 10, homonymous hemianopia 9, sensory loss 5, dysarthria 4, neglect 2 (both right-sided). An embolic source was found in 10 (heart 6, carotid 3, aorta 1); none had systemic hypotension.','belden99'],
  acha:['77 small deep infarcts: pure motor 45 %, sensorimotor 27 %, ataxic hemiparesis or dysarthria–clumsy hand 14 %, cortical syndrome 13 %; hemianopia in only 3 of the 10 with a cortical syndrome, often transient.','hup94'],
  heubner:['Caudate infarcts (Heubner and lenticulostriate territories), 22 one-sided: weakness 73 %, dysarthria 45 %, abulia 41 %, confusion 36 %, memory problems 36 %; aphasia in 5 of 11 left-sided.','kum99'],
- aca:['100 patients: weakness 91 %, leg worse than arm in 58 %; apathy 43 %, incontinence 30 %, grasp reflex 25 %, sensory loss 25 % of those testable, aphasia 18 %, alien hand 10 %.','kang08'],
+ aca:['100 patients: weakness 91 %, leg worse than arm in 58 (64 % of those with weakness); apathy 43 %, incontinence 30 %, grasp reflex 25 %, sensory loss 25 % of those testable, aphasia 18 %, alien hand 10 %.','kang08'],
  pca:['117 superficial PCA infarcts: visual field defect 96 % (hemianopia 67 %, upper quadrantanopia 17 %, lower 5 %); memory impairment 27 % and dyslexia 21 % of left-sided; visual neglect 17 % of right-sided; weakness 19 %, sensory loss 14 %.','cals02'],
- tuber:['8 cases (3 own, 5 published): memory impairment 7 of 8; language disorder with preserved repetition in 5 of 6 left-sided; neglect in both right-sided; mild weakness 86 %, mild sensory change 43 %.','bog86'],
+ tuber:['8 cases (3 own, 5 published): memory impairment 7 of 8; language disorder with preserved repetition in 5 of 6 left-sided; neglect in both right-sided; mild weakness 7 of 8, mild sensory change 3 of 8.','bog86'],
  thal:['18 inferolateral infarcts: hemisensory loss 94 %, hemiataxia 56 %, slight hemiparesis 39 %, delayed pain 17 %.','bog88'],
- perch:['Online clinical table, 23 patients: altered consciousness in 19 of the 21 with a recorded mental status (obtunded, stuporous, fluctuating or comatose 62 %, confused 29 %); vertical gaze palsy or fixed upward gaze 26 %, third-nerve palsy 22 %, limb or facial weakness 26 %, ataxia 22 %; memory impairment recorded in 1.','laz10'],
+ perch:['23 patients: altered consciousness 96 % (hypersomnia 48 %, coma 30 %, drowsiness 17 %), vertical gaze palsy 35 %, third-nerve palsy 30 %, memory impairment 30 %, speech or language disturbance 26 %, disorientation 22 %, ataxia 22 %, hemiplegia 9 %.','zhang22'],
  p1:['40 pure midbrain infarcts: anteromedial (paramedian) infarcts caused oculomotor disturbance (89 %) and ataxia (89 %) but no definite limb weakness; when the infarct also reached the anterolateral midbrain, definite hemiparesis occurred in 4 of 6.','kimkim05'],
  aica:['82 consecutive patients: prolonged vertigo 98 %, limb dysmetria 67 %, hearing loss 63 %, gait ataxia 63 %, facial sensory loss 28 %, facial weakness 21 %, Horner 4 %. The complete classic syndrome occurred in 2 %.','lee09'],
  pica:['130 consecutive pure lateral medullary infarcts: dizziness 92 %, gait ataxia 92 %, Horner 88 %, body pain and temperature loss 85 %, dysphagia 65 %, hoarseness 63 %, limb ataxia 55 %, face involved on the lesion side 40 % and on the opposite side 38 %, hiccups 25 %, dysarthria 22 %.','kim03'],
@@ -1395,6 +1418,7 @@ function cardBody(v, side, from){
   }
   if(!v.bil) h += `<button type="button" class="linkbtn" data-flip="1">Show the ${other}-sided version</button>`;
   if(v.id==='tob') h += `<button type="button" class="linkbtn" data-tobsca="1">${state.tobSca ? 'Hide the SCA territories' : 'Include both SCA territories'}</button>`;
+  if(v.neck){ h += `<h3>Occlusion in the neck</h3><ul class="supplies">${v.neck.text.map(t=>`<li>${esc(sided(t, side))}</li>`).join('')}</ul><p class="atlas-note" style="margin-bottom:6px">Possible patterns, tap to show:</p><div class="gorow" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${v.neck.go.map(([id,l])=>`<button type="button" class="chip" data-go="${id}"${id===v.id?' aria-pressed="true"':''}>${esc(l)}</button>`).join('')}</div>`; }
   const notes = variantNotes(v.id);
   if(v.id==='tob' && state.tobSca) notes.push('Both SCA territories are shown as well: superior cerebellum, dentate nucleus and dorsolateral upper pons. Expect limb and gait ataxia and dysarthria in addition.');
   if(notes.length) h += `<h3>With this variant</h3><ul class="supplies">${notes.map(n=>`<li>${esc(sided(n, side))}</li>`).join('')}</ul>`;
@@ -1405,7 +1429,7 @@ function cardBody(v, side, from){
     h += `<h3>ASPECTS</h3><p class="atlas-note"><em>derived</em>About ${a.score} of 10 on this map${a.lost.length ? `: ${esc(a.lost.join(', '))} lie in the territory` : ''}. A region counts when at least a third of it is in the territory. ASPECTS is scored on non-contrast CT; here it is shown on MRI.</p>`;
     h += `<button type="button" class="linkbtn" data-aspon="1">${state.aspects ? 'Hide the ASPECTS regions' : 'Show the ASPECTS regions'}</button>`;
   }
-  if(FREQ[v.id]) h += `<h3>In a published series</h3><p class="atlas-note">${esc(FREQ[v.id][0])} <span class="cite">${esc(refShort(FREQ[v.id][1]))}</span></p>`;
+  if(FREQ[v.id]) h += `<h3>In a published series${(refShort(FREQ[v.id][1]).match(/\d{4}/)||[''])[0] ? ` (${(refShort(FREQ[v.id][1]).match(/\d{4}/)||[''])[0]})` : ''}</h3><p class="atlas-note">${esc(FREQ[v.id][0])} <span class="cite">${esc(refShort(FREQ[v.id][1]))}</span></p>`;
   h += `<div class="sharebox"><button type="button" class="btn" data-share="1">Copy link to this view</button><p class="msg" id="shareMsg"></p></div>`;
   return h;
 }
@@ -1571,6 +1595,7 @@ document.getElementById('card').addEventListener('input', e=>{
 document.getElementById('card').addEventListener('click', e=>{
   const b = e.target.closest('button'); if(!b) return;
   if(b.dataset.aspon){ document.getElementById('aspBtn').click(); return; }
+  if(b.dataset.go){ if(b.dataset.go!==state.v) choose(b.dataset.go, state.side, null); return; }
   if(b.dataset.tobsca){ state.tobSca = !state.tobSca; render(false); }
   if(b.dataset.flip){ state.side = state.side==='L'?'R':'L'; state.from=null; render(true); }
   else if(b.dataset.next) newCase();
