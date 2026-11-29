@@ -8,7 +8,7 @@ Each tool runs in the browser, with nothing to install.
 | Tool | Folder | Status |
 |---|---|---|
 | Stroke Territory Explorer | [`stroke-explorer/`](stroke-explorer/) | 1.0 |
-| Willis Flow Explorer | – | In development |
+| Willis Flow Explorer | [`willis-flow-explorer/`](willis-flow-explorer/) | Beta |
 | Transcranial Doppler Explorer | [`transcranial-doppler-explorer/`](transcranial-doppler-explorer/) | Beta |
 | EMG Sound Trainer | – | In development |
 
@@ -16,6 +16,7 @@ Each tool runs in the browser, with nothing to install.
 
 Created by Senol Apaydin, MD, built with the help of AI.
 The start page and the Stroke Territory Explorer are licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
+The Willis Flow Explorer is licensed under CC BY-NC-ND 4.0 (see [its LICENSE](willis-flow-explorer/LICENSE)).
 The Transcranial Doppler Explorer is licensed under CC BY-NC-ND 4.0 (see [its LICENSE](transcranial-doppler-explorer/LICENSE)); its optional background MRI is the ICBM 2009c template (McGill), under its own notice.
 Every tool states its own licence in its footer; the preview images of tools in development are covered by the licence of that tool, not by this repository's LICENSE.
 
