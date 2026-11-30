@@ -11,6 +11,7 @@ Each tool runs in the browser, with nothing to install.
 | Willis Flow Explorer | [`willis-flow-explorer/`](willis-flow-explorer/) | Beta |
 | Transcranial Doppler Explorer | [`transcranial-doppler-explorer/`](transcranial-doppler-explorer/) | Beta |
 | EMG Sound Trainer | – | In development |
+| Vertigo Explorer | – | In development |
 
 ## Licence
 
