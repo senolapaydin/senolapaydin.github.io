@@ -12,11 +12,13 @@ Each tool runs in the browser, with nothing to install.
 | Transcranial Doppler Explorer | – | In development |
 | EMG Sound Trainer | – | In development |
 | Vertigo Explorer | – | In development |
+| TARDOC Neuro | – | In development |
 
 ## Licence
 
 Created by Senol Apaydin, MD, built with the help of AI.
-The start page and the Stroke Territory Explorer are licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
+The start page (index.html) is licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/).
+The Stroke Territory Explorer is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
 The Willis Flow Explorer is licensed under CC BY-NC-ND 4.0 (see [its LICENSE](willis-flow-explorer/LICENSE)).
 Every tool states its own licence in its footer; the preview images of tools in development are covered by the licence of that tool, not by this repository's LICENSE.
 
