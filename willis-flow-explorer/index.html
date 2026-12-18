@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Willis Flow Explorer</title>
-<!-- Willis Flow Explorer · 0.33 · Beta · © 2026 · Created by Senol Apaydin, MD, built with the help of AI. Licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/): you may share it unchanged, with credit to the author, for non-commercial purposes; adapted versions and commercial use need the author's permission. Teaching model, not for clinical decisions; provided without warranty. -->
+<!-- Willis Flow Explorer · 0.34 · Beta · © 2026 · Created by Senol Apaydin, MD, built with the help of AI. Licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/): you may share it unchanged, with credit to the author, for non-commercial purposes; adapted versions and commercial use need the author's permission. Teaching model, not for clinical decisions; provided without warranty. -->
 <script>/* run resize work in the next frame, so a layout change made by the handler cannot loop back into the same observer delivery */(()=>{const RO=window.ResizeObserver;if(!RO)return;window.ResizeObserver=class extends RO{constructor(cb){let f=0,last=null;super((en,o)=>{last=en;if(f)return;f=requestAnimationFrame(()=>{f=0;cb(last,o);});});}};})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,6 +118,14 @@ details.more>summary{cursor:pointer;padding:10px 0 2px;font:600 10.5px var(--f-m
 .scnbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-grid;grid-template-columns:auto auto auto;align-items:baseline;gap:9px;padding:8px 13px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font:600 14px var(--f-body);max-width:100%}
 .scnbtn.sec{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
 .scnbtn:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+/* 0.34: Scenario stands out in amber as Condition does in the Transcranial Doppler Explorer (#f2c14e); filled when a disease or custom setup is active.
+   Light page: label and text darker for contrast, same hue; dark page: as in the TCD Explorer */
+:root{--amb:#f2c14e;--amb-lbl:#8a6300;--amb-txt:var(--ink);--amb-on-ink:#1a1405}
+:root[data-theme="dark"]{--amb-lbl:#f2c14e;--amb-txt:#ffe3a3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--amb-lbl:#f2c14e;--amb-txt:#ffe3a3}}
+#scnLbl{color:var(--amb-lbl)}
+#mScn{background:rgba(242,193,78,.12);color:var(--amb-txt);box-shadow:inset 0 0 0 1.5px var(--amb)}
+#mScn.on{background:var(--amb);color:var(--amb-on-ink);box-shadow:none}
 .sc-cat{font:500 10px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;opacity:.72}.sc-cat:empty{display:none}
 .sc-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc-ar{font-size:11px;opacity:.8}
 .scnpop{min-width:250px;max-height:min(70vh,560px);overflow:auto}
@@ -275,7 +283,7 @@ footer ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:3px;
 </style>
 
 <div class="app">
-  <div class="topbar"><p class="eyebrow">Neurovascular imaging · teaching model</p><span class="tbr"><span class="draft">0.33 · Beta</span><button type="button" id="helpBtn" class="help-btn" aria-haspopup="dialog" aria-label="How to use"><i>i</i><span class="ht">How to use</span></button></span></div>
+  <div class="topbar"><p class="eyebrow">Neurovascular imaging · teaching model</p><span class="tbr"><span class="draft">0.34 · Beta</span><button type="button" id="helpBtn" class="help-btn" aria-haspopup="dialog" aria-label="How to use"><i>i</i><span class="ht">How to use</span></button></span></div>
   <header class="top">
     <div class="brand">
       <h1>Willis Flow Explorer</h1>
@@ -394,7 +402,7 @@ footer ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:3px;
   </div>
 
   <footer>
-    <p>© 2026 · <b>Created by Senol Apaydin, MD</b>, built with the help of AI · Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · 0.33 · Beta · 12 December 2026 · Teaching model, not for clinical decisions; provided without warranty.</p>
+    <p>© 2026 · <b>Created by Senol Apaydin, MD</b>, built with the help of AI · Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · 0.34 · Beta · 18 December 2026 · Teaching model, not for clinical decisions; provided without warranty.</p>
     <details class="about" id="about"><summary>About the model and sources</summary><div class="aboutin">
     <p>Mean (steady) flow in a network of 78 segments (arteries, collateral links and the aortic arch), calibrated to the normal flow distribution measured with 4D flow MRI. The cerebral territories follow Zarrinkoob 2015; the cerebellar and brainstem beds were set so that the posterior circulation matches the 4D flow shares of Malm 2021 and the vertebral flow volume comes close to the duplex norms of Scheel et al. 2000. Vessel resistance follows Poiseuille, stenoses lose pressure after Young and Tsai, and each branch point loses pressure as calculated by Chnafa et al. 2017 (after Mynard and Valen-Sendstad 2015) from flow split, cross-sections and branch angles; bends carry no extra loss. Autoregulation keeps each territory's flow constant by widening its arterioles up to 2 times or narrowing them to 0.6 times the resting conductance (model choice). The reserve counts as exhausted when this limit is reached; in carotid occlusion an exhausted reserve goes with a higher stroke risk (Markus and Cullinane 2001; Grubb et al. 1998).</p>
     <p>Reduced flow is graded relative to the normal flow of each territory, in three steps that join several lines of evidence (model mapping). 60–80 % of normal: oligaemia, usually tolerated. 30–60 %: penumbra range, where function fails but the tissue can recover if flow returns in time. Below 30 %: infarct-core range. Baron 2001 summarises a threshold for function of about 40 % of normal in animal studies and, in human MRI studies, a penumbra threshold of about 50 % of normal; penumbra that went on to infarction had a relative flow below 0.59 (Røhl et al. 2001), which sets the upper line at 60 %. The 30 % line is the CT perfusion threshold for the infarct core (relative flow below 31 % of the other side, Campbell et al. 2011). The lower the flow, the shorter the time until the tissue is lost (Heiss 2011; Heiss and Zaro Weber 2017), and the thresholds vary widely between human studies (Bandera et al. 2006). Below 80 % a territory is shown as reduced (display threshold, model choice). The model gives the mean of each territory; in a patient the shortfall is uneven.</p>
@@ -2011,7 +2019,7 @@ function card(){const sc=curScn();const p=S.compare?{t:'Normal circle for compar
   h+=`</tbody></table></div><p class="muted" style="margin-top:8px">PSV ≈ is the model's mean velocity (flow ÷ cross-section) times a fixed factor: 2.5 in the head, 3 in ICA and VA, 4 in the CCA, 4.5 in ECA and subclavian; TCD mean ≈ 1.55 ×. The factors are a model choice; amber values lie outside the normal range. «vs normal» compares with the normal circle (≈ within 5 %; small vessels in mL/min; point at a value to see the normal flow). Norms: peak systolic velocity, age ${S.age==='o'?'60–85 (intracranial 60–69)':AGES[S.age].n}, after Scheel et al. 2000 (extracranial) and Shambal et al. 2003 (intracranial). For a stenosis (marked sten.) the value is the expected peak in the stenosis, not a model value: cervical carotid after Arning et al. 2010 by NASCET grade, intracranial arteries after Baumgartner et al. 1999 (< 50 % or ≥ 50 %).</p></details>`;
   $('card').innerHTML=h;$('more').addEventListener('toggle',ev=>{moreOpen=ev.target.open;});const eb=$('evBox');if(eb)eb.addEventListener('toggle',ev=>{evOpen=ev.target.open;});}
 function sync(){const sc=curScn();
-  document.querySelectorAll('#pScn [data-p]').forEach(b=>b.setAttribute('aria-pressed',!S.custom&&b.dataset.p===S.scn));$('scnName').textContent=sc?sc.n:'Custom setup';$('scnCat').textContent=sc&&sc.g!=='base'?(GROUPS.find(g=>g[0]===sc.g)||[0,''])[1]:'';
+  document.querySelectorAll('#pScn [data-p]').forEach(b=>b.setAttribute('aria-pressed',!S.custom&&b.dataset.p===S.scn));$('scnName').textContent=sc?sc.n:'Custom setup';$('mScn').classList.toggle('on',!sc||sc.g!=='base');$('scnCat').textContent=sc&&sc.g!=='base'?(GROUPS.find(g=>g[0]===sc.g)||[0,''])[1]:'';
   if(sc&&sc.dial){$('oDial').textContent=sc.dial.fmt(S.dial);$('sDial').value=S.dial;markDial();}if(sc&&sc.modes)document.querySelectorAll('#dialMode [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));$('dial').classList.toggle('off',!sc);
   {const sd=SCN[S.scn];$('dial').hidden=!(S.custom||(sd&&(sd.dial||sd.modes)));const L=[];for(const id in S.les){const v=S.les[id];if(v>0&&EB[id])L.push(`<b>${EB[id].label} ${v>=0.995?'occluded':Math.round(v*100)+' %'}</b>`);}
    if(S.map!==90)L.push(`<b>mean BP ${S.map} mmHg</b>`);
