@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
 <title>Transcranial Doppler Explorer</title>
-<!-- Transcranial Doppler Explorer 0.27.2 (beta) · © 2026 Senol Apaydin, MD · built with the help of AI · Licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · provided without warranty · teaching model, not for clinical decisions. The embedded background MRI (ICBM 2009c T2 template) stays under its own McGill copyright notice, given in the footer. -->
+<!-- Transcranial Doppler Explorer 0.30.4 (in development) · © 2026 Senol Apaydin, MD · built with the help of AI · Licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · provided without warranty · teaching model, not for clinical decisions. The embedded background MRI (ICBM 2009c T2 template) stays under its own McGill copyright notice, given in the footer. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -129,7 +129,8 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .muted{color:var(--muted);font-size:13.5px}
 .tag{display:inline-block;font:500 10px/1.6 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;border-radius:4px;padding:0 6px;border:1px solid currentColor;margin-right:6px}
 .tag.tw{color:#d43d2f}.tag.aw{color:#2f68d4}.tag.bi{color:var(--muted)}
-:root:not([data-theme="light"]) .tag.tw{color:#ff7a6c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.tw{color:#ff7a6c}}
+:root[data-theme="dark"] .tag.tw{color:#ff7a6c}
 .idt{width:100%;border-collapse:collapse;font-size:13px}
 .idt th{font:500 10px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:4px 4px;border-bottom:1px solid var(--line)}
 .idt td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -160,7 +161,7 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fb strong{display:block;font:700 15px var(--f-display);margin-bottom:2px}
 .fb.ok strong{color:var(--good)}.fb.no strong{color:var(--bad)}.fb.half strong{color:#b7791f}
 .cuffMsg{margin:8px 0 0;font-weight:600}
-.bubwrap{display:inline-flex;gap:4px;align-items:center}#bubMode{padding-right:6px}
+.bubwrap{display:inline-flex;gap:4px;align-items:center}
 .pearl .seg button{padding-left:8px;padding-right:8px}
 .pearl{margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:8px;font-size:14px}
 .pearl b{font:600 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);display:block;margin-bottom:4px}
@@ -258,7 +259,7 @@ body{margin:0;padding-left:0;padding-right:0}
 .more summary::-webkit-details-marker{display:none}.more summary::after{content:'▾';font-size:11px;color:#8c9aa1}.more[open] summary::after{content:'▴'}
 .more-body{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .more[open]{flex-basis:100%;margin-left:0}
-/* 0.15.9: sweep, max velocity, CO2 and bubble tests, bone window and contrast folded under «Tools and tests» */
+/* 0.15.9: sweep, max velocity, breath-holding test, bone window and contrast folded under «Tools and tests» */
 .more.tools{margin-left:0}.more-body .knob{width:180px}
 .bone{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#11171a;border:1px solid #1f282d;border-radius:12px;padding:6px 10px}
 .bone .ctl-label{color:#8c9aa1}
@@ -294,6 +295,7 @@ details.disc[data-k=steps] .steps{margin-top:10px}
 @media (max-width:760px){.dev-top{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:8px;padding:2px 2px 4px}
   .dt-grp{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:12px;align-items:center;min-width:0;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.dt-grp::-webkit-scrollbar{display:none}
   .dt-pat{flex-wrap:wrap;overflow-x:visible;align-items:flex-end;gap:8px 12px}.dev-top .dt-pat .ctl{flex-direction:column;align-items:flex-start;gap:4px}
+  .dt-probe{flex-wrap:wrap;overflow-x:visible;gap:8px 12px}.dev-top .dt-probe>.ctl:first-child{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:4px;min-width:0}.dt-probe .seg-wnd{display:flex;min-width:0}.dev-top .dt-probe .seg-wnd button{flex:1 1 auto;padding-left:4px;padding-right:4px}
   .dt-probe>.ctl:first-child{margin-left:0}.dev-top:has(#condCtl[hidden]) .dt-probe{order:-1}.dev-top:has(#condCtl[hidden]) .dt-probe>.ctl{order:0}
   .dev-top .ctl{flex:none;flex-direction:row;align-items:center;gap:6px}.dev-top .seg button{padding:6px 9px;font-size:12.5px}.dev-top select{max-width:180px}}
 .norm{margin:12px 0 4px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:12px}
@@ -318,7 +320,7 @@ footer{margin:28px max(20px,env(safe-area-inset-left,0px)) 0}
 
 <div class="app">
   <header class="bar">
-    <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#0a0d0f"/><path d="M5 17 L9 17 L11 9 L14 21 L16 13 L18 17 L23 17" fill="none" stroke="#5ec6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TCD Explorer</b><span class="ver">0.27.2 beta</span></div>
+    <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#0a0d0f"/><path d="M5 17 L9 17 L11 9 L14 21 L16 13 L18 17 L23 17" fill="none" stroke="#5ec6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TCD Explorer</b><span class="ver">0.30.4 in development</span></div>
     <nav class="path" aria-label="Learning path"><button type="button" data-mode="protocol"><span class="n">1</span>Protocol<span class="pc" id="pcProto"></span></button><span class="sep" aria-hidden="true"></span><button type="button" data-mode="identify"><span class="n">2</span>Identify<span class="pc" id="pcId"></span></button><span class="sep" aria-hidden="true"></span><button type="button" data-mode="cases"><span class="n">3</span>Cases<span class="pc" id="pcCases"></span></button></nav>
     <div class="bar-r"><button type="button" class="sandbox" data-mode="explore">Explore</button><button type="button" id="helpBtn" class="help-btn" aria-label="How to use"><i>i</i><span class="ht">How to use</span></button></div>
   </header>
@@ -329,7 +331,7 @@ footer{margin:28px max(20px,env(safe-area-inset-left,0px)) 0}
       <div class="dev-top">
         <div class="dt-grp dt-pat" role="group" aria-label="Patient">
           <div class="ctl" id="condCtl"><label class="ctl-label" for="condSel">Condition</label>
-            <select id="condSel"><option value="normal">Normal</option><optgroup label="Normal variants"><option value="hypoA1">Hypoplastic A1</option><option value="fetal">Fetal-type PCA</option><option value="hypoVA">Vertebral hypoplasia</option></optgroup><optgroup label="Intracranial stenosis"><option value="mcaSten">MCA (M1) stenosis</option><option value="acaSten">ACA (A1) stenosis</option><option value="pcaSten">PCA (P1) stenosis</option><option value="siphSten">Siphon stenosis</option><option value="vaSten">Vertebral (V4) stenosis</option><option value="baSten">Basilar stenosis</option></optgroup><optgroup label="Occlusion"><option value="icaOcc">ICA occlusion</option><option value="mcaOcc">Acute M1 occlusion</option><option value="tandem">Tandem / carotid-T occlusion</option><option value="postRec">After M1 recanalisation</option><option value="vaOcc">Vertebral (V4) occlusion</option><option value="baOcc">Basilar occlusion</option></optgroup><optgroup label="Neck and arm vessels"><option value="icaSten">ICA stenosis (neck)</option><option value="sstl">Subclavian steal</option><option value="hypPost">Hyperperfusion after carotid surgery</option></optgroup><optgroup label="Other vessel disease"><option value="avm">AV malformation</option><option value="moya">Moyamoya</option><option value="vasc">Vasculitis</option><option value="rls">Right-to-left shunt (PFO)</option></optgroup><optgroup label="Intracranial pressure"><option value="icp">Raised ICP / circulatory arrest</option></optgroup><optgroup label="After subarachnoid haemorrhage"><option value="vaso">Vasospasm</option><option value="hyper">Hyperaemia</option></optgroup></select></div>
+            <select id="condSel"><option value="normal">Normal</option><optgroup label="Normal variant"><option value="hypoVA">Vertebral hypoplasia</option></optgroup><optgroup label="Intracranial stenosis"><option value="mcaSten">MCA (M1) stenosis</option><option value="acaSten">ACA (A1) stenosis</option><option value="pcaSten">PCA (P1) stenosis</option><option value="vaSten">Vertebral (V4) stenosis</option><option value="baSten">Basilar stenosis</option></optgroup><optgroup label="Occlusion"><option value="icaOcc">ICA occlusion</option><option value="mcaOcc">Acute M1 occlusion</option><option value="tandem">Tandem / carotid-T occlusion</option><option value="postRec">After M1 recanalisation</option><option value="vaOcc">Vertebral (V4) occlusion</option><option value="baOcc">Basilar occlusion</option></optgroup><optgroup label="Neck and arm vessels"><option value="icaSten">ICA stenosis (neck)</option><option value="sstl">Subclavian steal</option><option value="hypPost">Hyperperfusion after carotid surgery</option></optgroup><optgroup label="After subarachnoid haemorrhage"><option value="vaso">Vasospasm</option><option value="hyper">Hyperaemia</option></optgroup></select></div>
           <div class="ctl" id="lesCtl" hidden><span class="ctl-label" id="lesLbl">Lesion side</span>
             <div class="seg" role="group" aria-labelledby="lesLbl"><button type="button" data-les="R">Right</button><button type="button" data-les="L">Left</button></div></div>
           <div class="ctl" id="grdCtl" hidden><span class="ctl-label" id="grdLbl">Grade</span>
@@ -366,7 +368,7 @@ footer{margin:28px max(20px,env(safe-area-inset-left,0px)) 0}
         <div class="knob" id="corrKnob" hidden><button type="button" class="kb" data-for="corr" data-d="-1" aria-label="Turn the correction line one way">−</button><span class="kv"><label for="corr">Corr.</label><output id="corrOut" for="corr">0°</output></span><button type="button" class="kb" data-for="corr" data-d="1" aria-label="Turn the correction line the other way">+</button><input type="range" id="corr" min="-80" max="80" step="1" value="0" tabindex="-1" aria-hidden="true"></div>
       </div>
       <div class="gate-row gate-bar"><details class="more tools" id="moreCtl"><summary>Tools and tests</summary><div class="more-body">
-        <button type="button" class="chip" id="sweepPlay" aria-pressed="false">Play sweep</button><button type="button" class="chip" id="maxBtn">Jump to max velocity</button><button type="button" class="chip" id="vmrBtn" aria-pressed="false" title="Vasomotor reactivity">CO₂ test</button><select id="vmrMode" class="chip" aria-label="CO₂ test mode"><option value="hva">Hyperventilation–apnoea (short)</option><option value="bh">Breath-holding 30 s</option></select><span class="bubwrap"><button type="button" class="chip" id="bubBtn" aria-pressed="false" title="Saline contrast test for a right-to-left shunt">Bubble test</button><select id="bubMode" class="chip" aria-label="Bubble test mode"><option value="vm">With Valsalva</option><option value="rest">At rest</option></select></span>
+        <button type="button" class="chip" id="sweepPlay" aria-pressed="false">Play sweep</button><button type="button" class="chip" id="maxBtn">Jump to max velocity</button><button type="button" class="chip" id="vmrBtn" aria-pressed="false" title="Vasomotor reactivity: breath-holding for 30 s">Breath-holding test</button>
         <div class="bone"><span class="ctl-label">Spectrum</span><div class="gate-row"><label class="ctl-label" for="wfSel">Wall filter</label><select id="wfSel" class="chip" aria-label="Wall filter"><option value="50">50 Hz</option><option value="100">100 Hz</option><option value="200">200 Hz</option><option value="400">400 Hz</option></select><button type="button" class="chip" id="spAuto" aria-pressed="true" title="Scale and baseline set automatically within the depth limit">Auto scale</button><span class="bubwrap" id="spManCtl" hidden><button type="button" class="chip" id="scDn" aria-label="Lower scale">−</button><span class="ctl-label" id="scOut">±150</span><button type="button" class="chip" id="scUp" aria-label="Higher scale">+</button><button type="button" class="chip" id="bsUp" aria-label="Move the baseline up">Base ▲</button><button type="button" class="chip" id="bsDn" aria-label="Move the baseline down">Base ▼</button></span></div><p class="hint" id="spHint" style="margin:4px 0 0"></p></div>
         <div class="bone"><span class="ctl-label">Bone window</span><div class="gate-row"><div class="seg" role="group" aria-label="Bone window quality"><button type="button" data-win="good">Good</button><button type="button" data-win="poor">Poor</button><button type="button" data-win="none">None</button></div><button type="button" class="chip" id="cntBtn" aria-pressed="false" title="Ultrasound contrast agent (echo enhancer) for a poor bone window">Contrast</button></div></div>
       </div></details></div>
@@ -386,7 +388,7 @@ footer{margin:28px max(20px,env(safe-area-inset-left,0px)) 0}
         <div class="val"><span>PI</span><b id="vPI">–</b></div>
       </div>
       <p class="corr-line" id="corrLine" hidden aria-live="polite"></p>
-      <p class="hint" id="scrHint" hidden>Top: power M-mode, every depth along the beam at once (red toward the probe, blue away); the yellow band is the sample volume. Click or drag in the M-mode to set the depth. With <i>Anatomy</i> on, the vessels along the beam are labelled at the right edge. Bottom: the spectrum at the gate, not angle-corrected, as in TCD without a B-mode image. Under <i>Tools and tests</i>: the wall filter (high-pass; usually 50–200 Hz, 50 Hz or less for circulatory arrest) and a manual scale with baseline shift; Doppler shifts above half the pulse repetition frequency alias and appear on the other side. Vm is the time-averaged maximum velocity, the mean of the spectral envelope over one heartbeat; PI = (PSV − EDV) / Vm (Gosling &amp; King 1974). Some published thresholds use the intensity-weighted mean of all velocities in the spectrum, which is lower than Vm.</p>
+      <p class="hint" id="scrHint" hidden>Top: power M-mode, every depth along the beam at once (red toward the probe, blue away); the yellow band is the sample volume. Click or drag in the M-mode to set the depth. With <i>Anatomy</i> on, the vessels along the beam are labelled at the right edge. Bottom: the spectrum at the gate, not angle-corrected, as in TCD without a B-mode image. Under <i>Tools and tests</i>: the wall filter (high-pass; usually 50–200 Hz; a high setting can hide slow backflow) and a manual scale with baseline shift; Doppler shifts above half the pulse repetition frequency alias and appear on the other side. Vm is the time-averaged maximum velocity, the mean of the spectral envelope over one heartbeat; PI = (PSV − EDV) / Vm (Gosling &amp; King 1974). Some published thresholds use the intensity-weighted mean of all velocities in the spectrum, which is lower than Vm.</p>
 
         </div>
       </div>
@@ -421,9 +423,9 @@ footer{margin:28px max(20px,env(safe-area-inset-left,0px)) 0}
   </main>
 
   <footer>
-    <p>© 2026 · <b>Created by Senol Apaydin, MD</b>, built with the help of AI · Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · Version 0.27.2 (beta) · 12 December 2026 · Provided without warranty.</p>
+    <p>© 2026 · <b>Created by Senol Apaydin, MD</b>, built with the help of AI · Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · Version 0.30.4 (in development) · 1 January 2027 · Provided without warranty.</p>
     <details class="news"><summary>What’s new</summary><ul>
-      <li><b>0.27.2</b> · Beta. Blind TCD versus angle-corrected stenosis criteria at the A1 and V4 (cards and report); vasospasm graded by the mean only (peak bar without zones); steal waveform types marked as extracranial findings. <b>0.27.1</b> · Microembolic signals: sentence on their sound removed (no source). <b>0.27</b> · All intracranial stenoses (MCA, ACA, PCA, vertebral, basilar) graded after Baumgartner et al. 1999 (&lt; 50 % / ≥ 50 %), one scale for all. TIBI grades worded as in Demchuk et al. 2001 (grade 4: mean above 80 cm/s and more than 30 % above the other side); breath-holding index normal 1.30 ± 0.60 (Markus &amp; Harrison 1992); microembolic signals without the duration «under 300 ms». <b>0.26</b> · Rebuilt on original papers: normal values (Shambal 2003; Scheel 2000, now with the ICA and ECA PI by age), depths (Alexandrov 2007), vasospasm with a grey zone of 120–199 cm/s (Vora 1999), hyperperfusion after carotid surgery as a doubling (Dalman 1999, Ogasawara 2005), bubble test after the consensus of Jauss &amp; Zanette 2000 (Valsalva from 5 s for 10 s, four categories), subclavian steal in five waveform types with the cuff test (Kliewer 2000), PCA stenosis after Baumgartner 1999, cautious wording for the PI in raised ICP, MCA/ICA index with the threshold 3. All notes, coach texts and the help rewritten and shortened; no page references in the tool. <b>0.18–0.25</b> · Normal values as angle-corrected peak velocities by age; exam report with findings and comparison of examinations; TCCS view; wall filter and scale; CO₂ and breath-holding tests; recanalisation and occlusion-site conditions; vasospasm course over days; coach tips for the bone window and for telling ICA from ECA.</li>
+      <li><b>0.30.4</b> · Basilar occlusion: one waveform (no flow at the end of diastole), now also in the PICAs; the choice «To and fro» is removed. Newer sources for basilar and vertebral occlusion and for to-and-fro flow in the report (Lee et al. 2023, Takekawa et al. 2022, Onkar et al. 2022, Psychogios et al. 2020).</li>
     </ul></details>
     <p>Teaching model, not for clinical decisions. Transcranial Doppler only; extracranial duplex (B-mode, plaque, carotid bifurcation, vertebral origin, subclavian) is not covered. Vessel geometry is a simplified schematic; real depths vary with head size, age and anatomical variants. Normal values are angle-corrected peak systolic velocities from colour duplex (Shambal et al. 2003; Scheel et al. 2000); the model treats them as true velocities, so blind TCD, which has no angle correction, reads lower when the beam is not parallel to the vessel. The mean velocity (Vm) is derived from the peak and the pulsatility index. Only the TCCS view adds an angle-corrected reading. The modelled values in variants and pathology are illustrative. The TCCS image is a schematic B-mode and colour Doppler built from the same model, not a recorded scan.</p>
     <p>Optional background MRI (temporal view, off by default): T2-weighted ICBM 2009c nonlinear symmetric template (Fonov et al., NeuroImage 2011), an oblique slice through the midbrain tilted 10° like the mesencephalic plane, aligned to the vessel model by the midbrain and the basal cisterns. Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University; used with the permission granted by the copyright holders. The other views stay schematic.</p>
@@ -431,24 +433,27 @@ footer{margin:28px max(20px,env(safe-area-inset-left,0px)) 0}
       <li>Shambal S, Grehl H, Zierz S, Lindner A. Fortschr Neurol Psychiatr 2003;71:271–277: normal intracranial peak velocities by age (colour duplex, angle-corrected).</li>
       <li>Scheel P, Ruge C, Schöning M. Ultrasound Med Biol 2000;26:1261–1266: extracranial ICA and external carotid, peak velocities and PI by age.</li>
       <li>Martin PJ, Evans DH, Naylor AR. Stroke 1994;25:390–396: normal MCA pulsatility index by age.</li>
-      <li>Alexandrov AV et al. Practice standards for transcranial Doppler ultrasound, part I. J Neuroimaging 2007;17:11–18: depths and flow directions by window.</li>
+      <li>Alexandrov AV et al. Practice standards for transcranial Doppler ultrasound, part I. J Neuroimaging 2007;17:11–18: depths and flow directions by window, temporal artery tap, examination technique.</li>
       <li>Ringelstein EB, Kahlscheuer B, Niggemeyer E, Otis SM. Ultrasound Med Biol 1990;16:745–761: carotid siphon mean velocity.</li>
       <li>Baumgartner RW et al. <a href="https://www.ahajournals.org/doi/10.1161/01.STR.30.1.87" target="_blank" rel="noopener">Assessment of ≥ 50 % and &lt; 50 % intracranial stenoses by transcranial color-coded duplex sonography</a>. Stroke 1999;30:87–92: colour-duplex criteria for &lt; 50 % and ≥ 50 % intracranial stenoses, widely used in Switzerland; grading of all intracranial stenoses (ACA, MCA, PCA, vertebral, basilar).</li>
       <li>Gosling RG, King DH. Arterial assessment by Doppler-shift ultrasound. Proc R Soc Med 1974;67:447–449: pulsatility index, PI = (PSV − EDV) / mean.</li>
-      <li>Lindegaard KF et al. Acta Neurochir 1989;100:12–24: MCA/ICA (Lindegaard) index. The tool computes it with peak velocities.</li>
-      <li>Widder B, Hamann GF (eds.). Duplexsonographie der hirnversorgenden Arterien. 7th ed. Springer 2018: hyperventilation–apnoea test.</li>
-      <li>Arning C et al. Ultraschall Med 2010;31:251–257: grading of extracranial ICA stenoses (DEGUM criteria, NASCET).</li>
+      <li>Lindegaard KF et al. Acta Neurochir 1989;100:12–24: MCA/ICA (Lindegaard) index; ICA velocity lower with MCA spasm. The tool computes the index with peak velocities.</li>
+      <li>ACR–AIUM–SPR–SRU practice parameter for the performance of transcranial Doppler ultrasound, 2023 (AIUM version: <a href="https://doi.org/10.1002/jum.16234" target="_blank" rel="noopener">J Ultrasound Med 2023</a>): index below 3, 3 to 6 and above 6, with mean velocities.</li>
+      <li>Arning C et al. Ultraschall Med 2010;31:251–257: grading of extracranial ICA stenoses (DEGUM criteria, NASCET). von Reutern GM et al. Stroke 2012;43:916–921: lower poststenotic velocity as a sign of a high-grade stenosis.</li>
+      <li>Feldmann E et al. (SONIA). Neurology 2007;68:2099–2106: predictive values of TCD for intracranial stenoses.</li>
       <li>Demchuk AM et al. Stroke 2001;32:89–93: TIBI flow grades. Burgin WS et al. Stroke 2000;31:1128–1132: TIBI and recanalisation.</li>
+      <li>Kneihsl M et al. <a href="https://doi.org/10.1136/jnis-2022-019213" target="_blank" rel="noopener">J Neurointerv Surg 2023;15:983–988</a>: increased MCA flow after thrombectomy, TCD against perfusion MRI.</li>
       <li>Krabbe-Hartkamp MJ et al. Radiology 1998;207:103–111: variants of the circle of Willis.</li>
-      <li>Vora YY et al. Neurosurgery 1999;44:1237–1248; Lysakowski C et al. Stroke 2001;32:2292–2298; Soustiel JF et al. Acta Neurochir 2002;144:137–144; Connolly F et al. J Neurosurg 2018;129:1136–1142; Frontera JA et al. Stroke 2009;40:1963–1968: vasospasm after SAH.</li>
+      <li>Swiss Society of Clinical Neurophysiology (SSCN/SGKN), Academy, courses in neurosonology, slides (not published): Inauen C 2024, hyperperfusion, vasospasm and stenosis; Wagner B 2024, circle of Willis; Wegener S 2024, reserve capacity and collaterals (after Schneider et al. 2015); Thalhammer C 2023, subclavian steal. In the texts cited as «SSCN course».</li>
+      <li>Vora YY et al. Neurosurgery 1999;44:1237–1248; Lysakowski C et al. Stroke 2001;32:2292–2298; Soustiel JF et al. Acta Neurochir 2002;144:137–144; Connolly F et al. <a href="https://doi.org/10.3171/2017.5.JNS17232" target="_blank" rel="noopener">J Neurosurg 2018;129:1136–1142</a>; Frontera JA et al. Stroke 2009;40:1963–1968: vasospasm after SAH. Mascia L et al. <a href="https://doi.org/10.1007/s00134-003-1780-5" target="_blank" rel="noopener">Intensive Care Med 2003;29:1088–1094</a>: 160 cm/s and clinical vasospasm. Grosset DG et al. <a href="https://doi.org/10.3171/jns.1993.78.2.0183" target="_blank" rel="noopener">J Neurosurg 1993;78:183–187</a>: rise in 24 hours. Soustiel JF et al. <a href="https://doi.org/10.1161/hs0102.100484" target="_blank" rel="noopener">Stroke 2002;33:72–77</a>: basilar vasospasm and its index. Wozniak MA et al. <a href="https://doi.org/10.1111/jon19966287" target="_blank" rel="noopener">J Neuroimaging 1996;6:87–93</a>: values for ACA and PCA. Klingelhöfer J et al. <a href="https://doi.org/10.3171/jns.1991.75.5.0752" target="_blank" rel="noopener">J Neurosurg 1991;75:752–758</a>: vasospasm at raised ICP.</li>
       <li>Dalman JE et al. Eur J Vasc Endovasc Surg 1999;18:222–227; Ogasawara K et al. AJNR 2005;26:252–257: hyperperfusion after carotid endarterectomy.</li>
-      <li>Kliewer MA et al. AJR 2000;174:815–819: vertebral waveform types in subclavian steal and the cuff test. Bornstein NM et al. Can J Neurol Sci 1988;15:417–419; Harper C et al. J Vasc Surg 2008;48:859–864: basilar flow in subclavian steal.</li>
-      <li>Koga M et al. AJNR 2002;23:568–571: basilar occlusion. De Salles AA, Manchola I. J Neurosurg 1994;80:624–630: CO₂ reactivity in AV malformations.</li>
-      <li>Markus HS, Harrison MJ. Stroke 1992;23:668–673: breath-holding index.</li>
-      <li>Jauss M, Zanette E. Cerebrovasc Dis 2000;10:490–496: consensus on the bubble test for a right-to-left shunt.</li>
-      <li>Bellner J et al. Surg Neurol 2004;62:45–51: PI and intracranial pressure.</li>
-      <li>Ringelstein EB et al. (International Consensus Group on Microembolus Detection). <a href="https://doi.org/10.1161/01.str.29.3.725" target="_blank" rel="noopener">Consensus on microembolus detection by TCD</a>. Stroke 1998;29:725–729: microembolic signals.</li>
-      <li>Swiss Academy of Medical Sciences (SAMW). Feststellung des Todes im Hinblick auf Organtransplantationen und Vorbereitung der Organentnahme. Medical-ethical guidelines, 2017: Doppler criteria of cerebral circulatory arrest in Switzerland.</li>
+      <li>Kliewer MA et al. AJR 2000;174:815–819: cuff test in subclavian steal. Bornstein NM et al. Can J Neurol Sci 1988;15:417–419; Harper C et al. J Vasc Surg 2008;48:859–864: basilar flow in subclavian steal.</li>
+      <li>Saito K et al. <a href="https://doi.org/10.1161/01.STR.0000125857.63427.59" target="_blank" rel="noopener">Stroke 2004;35:1068–1072</a>; Psychogios K et al. <a href="https://doi.org/10.3390/medicina56120711" target="_blank" rel="noopener">Medicina 2020;56:711</a>: vertebral occlusion before and beyond the PICA, duplex.</li>
+      <li>Lee SJ et al. <a href="https://doi.org/10.1111/jon.13131" target="_blank" rel="noopener">J Neuroimaging 2023;33:852–859</a>; Takekawa H et al. <a href="https://doi.org/10.1007/s10396-022-01259-7" target="_blank" rel="noopener">J Med Ultrason 2022;49:675–687</a>: neck vertebral Doppler in vertebral and basilar stenosis or occlusion.</li>
+      <li>Onkar PM et al. <a href="https://doi.org/10.4103/ijves.ijves_98_21" target="_blank" rel="noopener">Indian J Vasc Endovasc Surg 2022;9:191–195</a>: vertebral artery findings, case series.</li>
+      <li>Demchuk AM et al. <a href="https://doi.org/10.1161/01.str.31.1.140" target="_blank" rel="noopener">Stroke 2000;31:140–146</a>: TCD findings by site of occlusion. El-Mitwalli A et al. <a href="https://doi.org/10.1161/hs0102.101892" target="_blank" rel="noopener">Stroke 2002;33:99–102</a>: tandem ICA/MCA occlusion.</li>
+      <li>Marinoni M et al. <a href="https://doi.org/10.1016/s0301-5629%2897%2900077-x" target="_blank" rel="noopener">Ultrasound Med Biol 1997;23:1275–1277</a>: inadequate acoustic windows.</li>
+      <li>Markus HS, Harrison MJ. Stroke 1992;23:668–673: breath-holding index. Vernieri F et al. Stroke 1999;30:593–598: cut-off 0.69 in patients with carotid occlusion.</li>
       <li>Fonov V et al. Unbiased average age-appropriate atlases for pediatric studies. NeuroImage 2011;54:313–327; Fonov V et al. NeuroImage 2009;47 Suppl 1:S102: ICBM 2009c nonlinear symmetric template, McConnell Brain Imaging Centre (background MRI).</li>
     </ol></details>
   </footer>
@@ -524,23 +529,15 @@ const SH={
   damp:mkShape([[0,0],[.06,.02],[.16,.5],[.24,.9],[.3,1],[.38,.9],[.5,.68],[.7,.38],[1,0]]),
   spike:mkShape([[0,0],[.06,0],[.1,.85],[.12,1],[.15,.45],[.19,.06],[.24,0],[1,0]])};
 {const sp=SH.spike;let M=0;for(let k=0;k<1000;k++){sp.L[k]=Math.max(0,sp.L[k]);M+=sp.L[k]/1000;}sp.M=M;}
-// subclavian steal, vertebral waveform types after Kliewer et al. 2000: a mid-systolic notch that deepens with the steal; diastole stays antegrade in types 1-4
-SH.st1=mkShape([[0,0],[.06,.04],[.1,.92],[.12,1],[.16,.8],[.2,.62],[.25,.78],[.3,.9],[.36,.82],[.45,.62],[.62,.38],[.8,.18],[1,0]]); // type 1: nadir above end-diastole, second peak rounded
-SH.st2=mkShape([[0,0],[.06,.04],[.1,.92],[.12,1],[.16,.45],[.2,.02],[.25,.3],[.31,.6],[.37,.6],[.46,.48],[.62,.32],[.8,.15],[1,0]]); // type 2: nadir at end-diastole, smaller broader second peak
+// subclavian steal, vertebral waveform types I-V (SSCN course, Thalhammer 2023): I normal, II early systolic deceleration («bunny»), III backward part smaller, IV backward part larger than the forward part, V reversed
+SH.st2=mkShape([[0,0],[.06,.04],[.1,.92],[.12,1],[.16,.45],[.2,.02],[.25,.3],[.31,.6],[.37,.6],[.46,.48],[.62,.32],[.8,.15],[1,0]]); // type II
 SH.sdec=SH.st2;
 // absolute shapes (multiples of the vessel's normal mean velocity) for flow that runs backward within each beat
 function mkAbs(pts,o){const s=mkShape(pts);let P=-9,N=9;for(let k=0;k<1000;k++){P=Math.max(P,s.L[k]);N=Math.min(N,s.L[k]);}return Object.assign(s,{abs:true,P,N},o||{});}
-// oscillating flow in cerebral circulatory arrest: forward in systole, backward in early diastole, equal areas (SAMW 2017)
-SH.osc=mkAbs([[0,0],[.06,0],[.1,.85],[.13,1],[.17,.55],[.21,0],[.26,-.5],[.31,-.6],[.38,-.4],[.5,-.15],[.65,-.04],[.8,0],[1,0]],{osc:true});
-{const s=SH.osc;let p=0,n=0;for(let k=0;k<1000;k++){if(s.L[k]>0)p+=s.L[k];else n-=s.L[k];}for(let k=0;k<1000;k++)if(s.L[k]<0)s.L[k]*=p/n;s.N*=p/n;s.M=0;}
-// early systolic spikes below 50 cm/s, no flow for the rest of the cycle (SAMW 2017)
-SH.spk=mkAbs([[0,0],[.06,0],[.1,.85],[.12,1],[.15,.45],[.19,.06],[.22,0],[.5,0],[1,0]],{spk:true});
-{const s=SH.spk;let M=0;for(let k=0;k<1000;k++){s.L[k]=Math.max(0,s.L[k]);M+=s.L[k]/1000;}s.M=M;s.N=0;}
-// steal type 3: notch down to zero flow; type 4: brief reversal in mid-systole, mostly antegrade (to-and-fro flow); both after Kliewer et al. 2000
-SH.st3=mkAbs([[0,.42],[.06,.4],[.1,1.45],[.12,1.6],[.16,.7],[.2,0],[.25,.4],[.31,.85],[.37,.85],[.47,.68],[.65,.52],[.85,.45],[1,.42]]);
-{const s=SH.st3;let M=0;for(let k=0;k<1000;k++){s.L[k]=Math.max(0,s.L[k]);M+=s.L[k]/1000;}s.M=M;s.N=0;}
+// type III: brief reversal in systole, mostly antegrade; type IV: the backward part is larger (both to-and-fro flow)
 SH.st4=mkAbs([[0,.36],[.06,.34],[.1,1.2],[.12,1.3],[.155,.3],[.19,-.55],[.22,-.62],[.26,-.1],[.31,.6],[.37,.75],[.47,.62],[.65,.47],[.85,.38],[1,.36]],{osc:true});
 SH.pend=SH.st4;
+SH.st5=mkAbs([[0,.16],[.06,.16],[.1,.72],[.12,.8],[.15,.1],[.19,-.8],[.24,-1.15],[.31,-1],[.38,-.72],[.47,-.4],[.58,-.1],[.7,.08],[.85,.16],[1,.16]],{osc:true});
 const PER=60/72; // cardiac period at 72 beats per minute
 const ph=t=>Math.floor((((t/PER)%1)+1)%1*1000)%1000;
 const shapeAt=t=>SH.int.L[ph(t)];
@@ -549,85 +546,48 @@ const MD=v=>NOMOD?NOM:(v.M||NOM);
 const shOf=v=>SH[MD(v).sh||v.sh||'int'],piOf=v=>MD(v).pi||basePi(v),basePi=v=>PIFIX[v.ref]||(v.pi||PI_NORM)*piNorm()/PI_NORM;
 // minimal flow (TIBI 1): spikes of variable height from beat to beat
 const beatVar=t=>{const k=Math.floor(t/PER),x=Math.sin(k*12.9898+3.1)*43758.5453;return 0.45+0.55*(x-Math.floor(x));};
-const wave=(v,vm,t)=>{const k=(VMR?vmrF(v,t):1)*(BT?bubF(t):1),sh=shOf(v);if(sh.abs){const w=vm*k*sh.L[ph(t)];return sh.spk?w*beatVar(t):w;}const pi=piOf(v),w=k*(vm*(1-pi*sh.M)+pi*vm*sh.L[ph(t)]);return sh===SH.spike?w*beatVar(t):w;};
+const wave=(v,vm,t)=>{const k=(VMR?vmrF(v,t):1),sh=shOf(v);if(sh.abs)return vm*k*sh.L[ph(t)];const pi=piOf(v),w=k*(vm*(1-pi*sh.M)+pi*vm*sh.L[ph(t)]);return sh===SH.spike?w*beatVar(t):w;};
 const edvOf=(v,vm)=>{const sh=shOf(v);if(sh.abs)return vm*sh.L[960];const pi=piOf(v);return vm*(1-pi*sh.M);};
 const piTxt=r=>r.pi==null||!isFinite(r.pi)?'—':r.pi.toFixed(2);
 
 
-/* ---------- vasomotor reactivity: hyperventilation-apnoea test (after Widder & Hamann 2018), time-shortened ----------
-   baseline 4 s, hyperventilation 12 s, breath-holding 14 s, recovery 16 s. The velocity follows the CO2 with a lag (model), so it is measured 5-10 s after the breath-holding.
-   Second mode: breath-holding for 30 s with the breath-holding index
-   (rise in % / apnoea time in s; normal 1.30 +/- 0.60, Markus & Harrison 1992). Reserve per side: [fall with hyperventilation, rise after apnoea]; thresholds are model values. */
-const VTH={base:4,hv:16,ap:30,end:46,mode:'hva'},VTB={base:4,hv:4,ap:34,end:48,mode:'bh'};let VT=VTH;
+/* ---------- vasomotor reactivity: breath-holding test ----------
+   baseline 4 s, breath-holding 30 s, recovery 14 s. The velocity follows the CO2 with a lag (model), so it is measured 5-10 s after the breath-holding.
+   Breath-holding index = rise in % / apnoea time in s; normal 1.30 +/- 0.60 (Markus & Harrison 1992). RESV: rise per side by reserve (model values). */
+const VT={base:4,ap:34,end:48};
 let VMR=null;
-function vmrCurve(){const dt=.05,n=Math.ceil(VT.end/dt)+1,x=new Float32Array(n),bh=VT.mode==='bh';let y=0;
-  for(let i=0;i<n;i++){const t=i*dt;let tg=0;if(!bh&&t>=VT.base&&t<VT.hv)tg=-1;else if(t>=VT.hv&&t<VT.ap)tg=bh?1.1*(t-VT.hv)/(VT.ap-VT.hv):-1+2.6*(t-VT.hv)/(VT.ap-VT.hv);else if(t>=VT.ap)tg=t<VT.ap+6?1.1:1.1*Math.exp(-(t-VT.ap-6)/8);y+=(tg-y)*dt/4;x[i]=y;}return x;}
-const RESV={1:[.30,.38],2:[.18,.06],3:[-.08,-.08],4:[.05,.03]}; // normal, reduced, exhausted (inverse reaction), abolished (AVM feeders)
-function reserveOf(sd){const c=S.cond;if(!c)return 1;if(c.id==='icaOcc'&&sd===c.aff)return c.g||3;if(c.id==='icaSten'&&c.g===3&&sd===c.aff)return 2;if(c.id==='avm'&&sd===c.aff)return c.g===1?2:4;return 1;}
+function vmrCurve(){const dt=.05,n=Math.ceil(VT.end/dt)+1,x=new Float32Array(n);let y=0;
+  for(let i=0;i<n;i++){const t=i*dt;let tg=0;if(t>=VT.base&&t<VT.ap)tg=1.1*(t-VT.base)/(VT.ap-VT.base);else if(t>=VT.ap)tg=t<VT.ap+6?1.1:1.1*Math.exp(-(t-VT.ap-6)/8);y+=(tg-y)*dt/4;x[i]=y;}return x;}
+const RESV={1:.38,2:.06,3:-.08}; // normal, reduced, exhausted (inverse reaction)
+function reserveOf(sd){const c=S.cond;if(!c)return 1;if(c.id==='icaOcc'&&sd===c.aff)return c.g||3;if(c.id==='icaSten'&&c.g===3&&sd===c.aff)return 2;return 1;}
 function vmrF(v,t){const u=t-VMR.t0;if(u<0||u>=VT.end||v.k==='ECA'||v.k==='OA')return 1;
   const x=VMR.x[Math.min(VMR.x.length-1,Math.floor(u/.05))],sd=v.side==='R'||v.side==='L'?v.side:v.side==='E'?S.side:null,ab=RESV[sd?reserveOf(sd):1];
-  return 1+(x<0?x*ab[0]:x*ab[1]);}
-function vmrUI(){const b=$('vmrBtn'),on=!!(VMR&&VMR.run);b.textContent=on?'Stop CO₂ test':'CO₂ test';b.setAttribute('aria-pressed',String(on));}
+  return 1+x*ab;}
+function vmrUI(){const b=$('vmrBtn'),on=!!(VMR&&VMR.run);b.textContent=on?'Stop the test':'Breath-holding test';b.setAttribute('aria-pressed',String(on));}
 function vmrStop(){if(!VMR)return;clearInterval(VMR.tm);VMR=null;vmrUI();}
-function vmrStart(){if(VMR&&VMR.run){vmrStop();$('gateMsg').textContent='CO₂ test stopped.';return;}if(locked()){$('gateMsg').textContent='Answer the question first.';return;}
-  stopGate();vmrStop();VT=$('vmrMode').value==='bh'?VTB:VTH;VMR={t0:S.t,x:vmrCurve(),s:[],run:true,mode:VT.mode};VMR.tm=setInterval(vmrTick,250);vmrUI();vmrTick();}
+function vmrStart(){if(VMR&&VMR.run){vmrStop();$('gateMsg').textContent='Breath-holding test stopped.';return;}if(locked()){$('gateMsg').textContent='Answer the question first.';return;}
+  stopGate();vmrStop();VMR={t0:S.t,x:vmrCurve(),s:[],run:true};VMR.tm=setInterval(vmrTick,250);vmrUI();vmrTick();}
 function vmrTick(){if(!VMR)return;const u=S.t-VMR.t0;readouts();if(!RD.none)VMR.s.push([u,RD.vm]);
-  if(u<VT.end){const ph=u<VT.base?'baseline, breathe normally':u<VT.hv?'hyperventilate: one breath per heartbeat':u<VT.ap?(VT.mode==='bh'?'hold the breath, at least 30 s':'hold the breath as long as possible'):'breathe normally: the peak comes 5–10 s after the breath-holding';
-    $('gateMsg').textContent=`${VT.mode==='bh'?'Breath-holding test (30 s)':'CO₂ test (shortened)'} · ${ph} · ${Math.ceil(VT.end-u)} s`;return;}
+  if(u<VT.end){const ph=u<VT.base?'baseline, breathe normally':u<VT.ap?'hold the breath for 30 s':'breathe normally: the peak comes 5–10 s after the breath-holding';
+    $('gateMsg').textContent=`Breath-holding test (30 s) · ${ph} · ${Math.ceil(VT.end-u)} s`;return;}
   clearInterval(VMR.tm);VMR.run=false;vmrUI();
   const at=(a,b)=>{const L=VMR.s.filter(q=>q[0]>=a&&q[0]<b).map(q=>q[1]);return L.length?L.reduce((x,y)=>x+y,0)/L.length:null;};
-  const base=at(1.5,VT.base),hv=VT.mode==='bh'?base:at(VT.hv-2,VT.hv),ap=at(VT.ap+5,VT.ap+10);
-  if(VT.mode==='bh'&&base&&ap!=null){const da=(ap-base)/base*100,bhi=da/(VT.ap-VT.hv),vb=bhi>=0.7?'within the normal range':bhi>0?'below the normal range (under 0.7 = mean − 1 SD, derived): reduced reserve':'no rise or a fall: exhausted reserve';
-    VMR.res={base,ap,da,bhi};REP.F.co2={mode:'bh',side:S.side,wnd:S.wnd,v:aName(actualKey()),base,ap,da,bhi,vd:S.mode==='cases'?null:vb};saveRep();renderReport();
-    $('gateMsg').textContent=`Breath-holding test: baseline ${Math.round(base)} cm/s · 5–10 s after 30 s of breath-holding ${Math.round(ap)} (${da>0?'+':''}${Math.round(da)} %) · breath-holding index ${bhi.toFixed(1)}`+(S.mode==='cases'?'.':` (normal 1.30 ± 0.60, Markus & Harrison 1992) → ${vb}.`);return;}
-  if(!base||hv==null||ap==null){$('gateMsg').textContent='CO₂ test: no steady signal at the gate. Keep the gate on one vessel for the whole test.';return;}
-  const dh=(hv-base)/base*100,da=(ap-base)/base*100,pc=x=>(x>0?'+':'')+Math.round(x)+' %';
-  const vd=dh<=-15&&da>=15?'normal vasomotor reserve':dh<=-10?'reduced reserve: the fall with hyperventilation is kept, the rise after breath-holding is small':(dh>0?'exhausted reserve: inverse reaction, faster with hyperventilation and slower after breath-holding':'reactivity abolished: hardly any change with hyperventilation or breath-holding');
-  VMR.res={base,hv,ap,dh,da};REP.F.co2={side:S.side,wnd:S.wnd,v:aName(actualKey()),base,hv,ap,dh,da,vd:S.mode==='cases'?null:vd};saveRep();renderReport();
-  $('gateMsg').textContent=`CO₂ test: baseline ${Math.round(base)} cm/s · hyperventilation ${Math.round(hv)} (${pc(dh)}) · after breath-holding ${Math.round(ap)} (${pc(da)})`+(S.mode==='cases'?'.':` → ${vd} (hyperventilation–apnoea test after Widder & Hamann 2018; thresholds in this tool are model values).`);}
+  const base=at(1.5,VT.base),ap=at(VT.ap+5,VT.ap+10);
+  if(base&&ap!=null){const da=(ap-base)/base*100,bhi=da/(VT.ap-VT.base),vb=bhi>=0.69?'not reduced':bhi>0?'below 0.69 (cut-off found in patients with carotid occlusion, Vernieri et al. 1999): reduced reserve':'no rise or a fall: exhausted reserve';
+    VMR.res={base,ap,da,bhi};repSwitch();REP.F.co2={mode:'bh',side:S.side,wnd:S.wnd,v:aName(actualKey()),base,ap,da,bhi,vd:S.mode==='cases'?null:vb};saveRep();renderReport();
+    $('gateMsg').textContent=`Breath-holding test: baseline ${Math.round(base)} cm/s · 5–10 s after 30 s of breath-holding ${Math.round(ap)} (${da>0?'+':''}${Math.round(da)} %) · breath-holding index ${bhi.toFixed(2)}`+(S.mode==='cases'?'.':` (normal 1.30 ± 0.60, Markus & Harrison 1992) → ${vb}.`);return;}
+  $('gateMsg').textContent='Breath-holding test: no steady signal at the gate. Keep the gate on one vessel for the whole test.';}
 // trend of the mean velocity during and after the test, drawn into the spectrum like a machine's trend window
 function drawTrend(){if(!VMR||VMR.s.length<2)return;const w=NARROW?250:230,h=NARROW?100:80,x0=LX+8,y0=ST+(NARROW?36:28);
   const b0=VMR.s.filter(q=>q[0]<VT.base).map(q=>q[1]),b=b0.length?b0.reduce((x,y)=>x+y,0)/b0.length:VMR.s[0][1];if(!b)return;
   const px=u=>x0+6+(w-12)*Math.min(1,u/VT.end),py=r=>y0+h-8-(h-26)*clamp((r-.5),0,1);
   cx.save();cx.fillStyle='rgba(0,0,0,.75)';cx.fillRect(x0,y0,w,h);
-  cx.fillStyle='rgba(96,160,255,.16)';cx.fillRect(px(VT.base),y0+18,px(VT.hv)-px(VT.base),h-26);
-  cx.fillStyle='rgba(242,193,78,.16)';cx.fillRect(px(VT.hv),y0+18,px(VT.ap)-px(VT.hv),h-26);
+  cx.fillStyle='rgba(242,193,78,.16)';cx.fillRect(px(VT.base),y0+18,px(VT.ap)-px(VT.base),h-26);
   cx.strokeStyle='rgba(201,211,215,.5)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(x0+6,py(1)+.5);cx.lineTo(x0+w-6,py(1)+.5);cx.stroke();cx.setLineDash([]);
   cx.strokeStyle='#f2c14e';cx.lineWidth=NARROW?2:1.5;cx.beginPath();VMR.s.forEach((q,i)=>{const X=px(q[0]),Y=py(q[1]/b);i?cx.lineTo(X,Y):cx.moveTo(X,Y);});cx.stroke();
-  cx.font=Math.round(FS*.8)+'px "JetBrains Mono",ui-monospace,monospace';cx.textAlign='left';cx.fillStyle=MON;cx.fillText('CO₂ test · mean, % of baseline',x0+6,y0+9);
-  cx.fillStyle='#8fb4ff';if(VT.hv>VT.base)cx.fillText('HV',px(VT.base)+3,y0+h-16);cx.fillStyle=AMB;cx.fillText('apnoea',px(VT.hv)+3,y0+h-16);cx.restore();}
+  cx.font=Math.round(FS*.8)+'px "JetBrains Mono",ui-monospace,monospace';cx.textAlign='left';cx.fillStyle=MON;cx.fillText('Mean, % of baseline',x0+6,y0+9);
+  cx.fillStyle=AMB;cx.fillText('apnoea',px(VT.base)+3,y0+h-16);cx.restore();}
 
-
-/* ---------- bubble test for a right-to-left shunt, after the consensus of Jauss & Zanette 2000 ----------
-    agitated saline as a bolus at t = 0; with Valsalva the strain starts 5 s after the injection and lasts 10 s; observation 25 s. Counts per category (0, 1-10, more than 10, curtain)
-    and arrival times after the release are model values. */
-const BOBS=25;let BT=null;
-const shuntOf=()=>{const c=S.cond;return c&&c.id==='rls'?(c.g||2):0;};
-const VS=5,VD=10; // Valsalva from 5 s after the injection, for 10 s
-function bubEvents(mode){const g=shuntOf(),ev=[];let n=0,t1=0,t2=0;
-  if(mode==='rest'){n=g===4?18:g===3?2:0;t1=9;t2=15;}
-  else{n=[0,6,24,170,210][g];t1=VS+VD+.6;t2=VS+VD+(g>=3?6:5.5);}
-  for(let i=0;i<n;i++)ev.push({t:t1+(t2-t1)*(g>=3?rnd():Math.pow(rnd(),1.3)),d:.012+.03*rnd(),k:.5+.5*rnd()});
-  return ev.sort((a,b)=>a.t-b.t);}
-// Valsalva: the velocity falls while straining (the check that the manoeuvre works, Jauss & Zanette 2000) and overshoots after the release (model)
-function bubF(t){const u=t-BT.t0;if(BT.mode==='rest'||u<0)return 1;const vs=VS;
-  if(u>=vs&&u<vs+VD)return 1-.28*Math.min(1,(u-vs)/1.5);if(u>=vs+VD&&u<vs+VD+6){const r=u-vs-VD;return r<1?.72+.48*r:1+.2*Math.exp(-(r-1)/1.6);}return 1;}
-const mesAt=t=>{if(!BT)return null;const u=t-BT.t0;for(const e of BT.ev){if(e.t>u)break;if(u<e.t+e.d)return e;}return null;};
-function bubUI(){const b=$('bubBtn'),on=!!(BT&&BT.run);b.textContent=on?'Stop bubble test':'Bubble test';b.setAttribute('aria-pressed',String(on));}
-function bubStop(){if(!BT)return;clearInterval(BT.tm);BT=null;bubUI();}
-function bubStart(){if(BT&&BT.run){bubStop();$('gateMsg').textContent='Bubble test stopped.';return;}if(locked()){$('gateMsg').textContent='Answer the question first.';return;}
-  stopGate();vmrStop();bubStop();const mode=$('bubMode').value;BT={t0:S.t,mode,ev:bubEvents(mode),run:true,seen:0,last:-1,sig:0,ticks:0};BT.tm=setInterval(bubTick,200);bubUI();bubTick();}
-function bubTick(){if(!BT)return;const u=S.t-BT.t0;readouts();BT.ticks++;if(!RD.none)BT.sig++;
-  // count the signals that passed while the gate was on a vessel
-  for(const e of BT.ev){if(e.t>u)break;if(e.t>BT.last){if(!RD.none)BT.seen++;}}BT.last=u;
-  if(u<BOBS){const vs=VS;const ph=BT.mode==='rest'?(u<1?'inject the agitated saline as a bolus':'breathe quietly and watch the spectrum'):u<1?'inject the agitated saline as a bolus':u<vs?`Valsalva in ${Math.ceil(vs-u)} s`:u<vs+VD?`Valsalva now: strain for ${Math.ceil(vs+VD-u)} s more`:'release and breathe normally: watch the spectrum';
-    $('gateMsg').textContent=`Bubble test (${bubMode(BT.mode)}) · ${ph} · ${Math.ceil(BOBS-u)} s`;return;}
-  clearInterval(BT.tm);BT.run=false;bubUI();
-  if(BT.sig<BT.ticks*.6){$('gateMsg').textContent='Bubble test: no steady signal at the gate. Keep the gate on the MCA for the whole test.';return;}
-  const n=BT.seen,cur=n>60,txt=cur?'a curtain of signals, too many to count':n===0?'no microembolic signals':`${n} microembolic signal${n>1?'s':''}`;
-  const vd=n===0?(BT.mode==='rest'?'negative at rest; repeat with Valsalva':'negative: no right-to-left shunt shown'):n<=10?'category 1–10 signals':cur?'category curtain':'category more than 10, no curtain';
-  REP.F.mes={mode:BT.mode,txt,v:aName(actualKey()),side:S.side,vd:S.mode==='cases'?null:vd};saveRep();renderReport();
-  $('gateMsg').textContent=`Bubble test (${bubMode(BT.mode)}): ${txt}`+(S.mode==='cases'?'.':` → ${vd}${BT.mode==='rest'&&n>0?'; the shunt is open without Valsalva':''} (categories after Jauss & Zanette 2000, judged separately at rest and with Valsalva).`);}
 
 /* ---------- windows and vessel models (mm; drawn with SVG y = -y) ---------- */
 function mkV(o){return Object.assign({f:1,r:1},o);}
@@ -649,7 +609,8 @@ TV.push(mkV({k:'BAtip',name:'Basilar tip',side:'C',r:1.6,ref:'PCA',f:0.9,pts:[[0
 
 const FV=[];
 for(const sd of ['R','L']){const m=sd==='R'?1:-1; // viewed from behind: patient's right is on the right
-  FV.push(mkV({k:'VA',seg:'p',grp:1,name:'Vertebral V4',side:sd,r:1.7,ref:'VA',pts:[[22*m,48],[17*m,58],[10*m,68]]}));
+  FV.push(mkV({k:'VA',seg:'p',grp:1,name:'Vertebral V4',side:sd,r:1.7,ref:'VA',pts:[[22*m,48],[17*m,58],[13.5*m,63]]}));
+  FV.push(mkV({k:'VA',seg:'q',grp:1,name:'Vertebral V4',side:sd,r:1.7,ref:'VA',pts:[[13.5*m,63],[10*m,68]]})); // 0.30.3: q = from the PICA origin on
   FV.push(mkV({k:'VA',seg:'d',grp:1,name:'Vertebral V4',side:sd,r:1.7,ref:'VA',pts:[[10*m,68],[3*m,79]]}));
   FV.push(mkV({k:'PICA',name:'PICA',side:sd,r:0.9,ref:'VA',f:0.7,pts:[[13*m,63],[21*m,61],[28*m,55],[34*m,52]]}));}
 FV.push(mkV({k:'BAp',name:'Basilar, proximal',side:'C',r:1.9,ref:'BA',pts:[[0,80],[1,88],[0,95]]}));
@@ -689,34 +650,26 @@ const BEAMW=2.4,WINF={good:1,poor:0.12,none:0.001};
    Each condition maps vessels (window:vessel:side, absolute side) to modifiers:
    f velocity factor, sgn flow direction, pi pulsatility, sh waveform, turb turbulence, wf signal strength, rs drawn calibre. */
 const opp=a=>a==='R'?'L':'R',SW=a=>a==='R'?'Right':'Left',sw=a=>a==='R'?'right':'left';
-const BGNOTE=(v,lo,hi)=>`Grading by peak systolic velocity after Baumgartner et al., Stroke 1999 (colour duplex): ${v} &lt; 50 % from ${lo}, ≥ 50 % from ${hi} cm/s. Switch on <i>Measure</i> to read the peak.`;
+const BGNOTE=(v,lo,hi)=>`Grading by peak systolic velocity after Baumgartner et al., Stroke 1999 (colour duplex): ${v} &lt; 50 % from ${lo}, ≥ 50 % from ${hi} cm/s. Switch on <i>Measure</i> to read the peak. An abnormal TCD needs a confirmatory test such as angiography: in the SONIA trial the positive predictive value for a 50–99 % stenosis was 36 %, the negative one 86 % (Feldmann et al. 2007).`;
 const COND={
  normal:{name:'Normal study',kind:'normal',mods:()=>({}),find:()=>['All velocities, directions and pulsatility indices are within the reference ranges for age, with no relevant side difference.'],note:''},
- hypoA1:{name:'Hypoplastic A1',kind:'variant',
-  mods:a=>({['T:A1:'+a]:{f:.55,wf:.22,rs:.5},['T:A1:'+opp(a)]:{f:1.45},'T:ACoA:C':{f:12,sgn:a==='R'?-1:1}}),
-  find:a=>[`${SW(a)} A1: weak signal with low velocity at 60–75 mm, or no signal at all.`,`${SW(opp(a))} A1: clearly higher velocity, because it supplies both A2 segments through the ACoA.`,'Both MCAs normal, no other side difference.'],
-  note:'A common variant: a complete circle of Willis is found in only about 42 % of adults (Krabbe-Hartkamp et al. 1998). Not a disease, but a hypoplastic A1 limits cross-flow through the ACoA if the other carotid is occluded.'},
- fetal:{name:'Fetal-type PCA',kind:'variant',
-  mods:a=>({['T:P1:'+a]:{f:.5,wf:.2,rs:.45},['T:PCoA:'+a]:{f:6.5,wf:4,rs:2}}),
-  find:a=>[`${SW(a)} P1: weak signal with low velocity, or none.`,`${SW(a)} PCoA: an unusually strong signal between the terminal ICA and the PCA, at about 60–65 mm.`,`${SW(a)} P2 normal: it is fed from the carotid through the PCoA.`],
-  note:'A common variant (Krabbe-Hartkamp et al. 1998): the PCA is fed (almost) only from the ICA through the PCoA, and the P1 is small. The P2 then behaves like a branch of the carotid.'},
  hypoVA:{name:'Vertebral artery hypoplasia',kind:'variant',
   mods:a=>({['F:VA:'+a]:{f:.6,wf:.3,rs:.55,pi:1.2},['F:VA:'+opp(a)]:{f:1.3}}),
   find:a=>[`${SW(a)} vertebral: weak signal, low velocity and higher resistance (higher PI).`,`${SW(opp(a))} vertebral: higher velocity, it carries most of the basilar inflow.`,'Basilar artery normal.'],
-  note:'A common variant. In the model the small vertebral is slower and more pulsatile, and the other one carries most of the basilar inflow. To-and-fro flow or absent diastole is not explained by hypoplasia and points rather to an occlusion further up (see «Vertebral (V4) occlusion»).'},
+  note:'A common variant. Variants of the circle of Willis are common too: it is complete in only about 20 % of people (SSCN course, Wagner 2024; on MR angiography 42 %, Krabbe-Hartkamp et al. 1998), so a side difference at the A1 or P1 can be normal. In the model the small vertebral is slower and more pulsatile, and the other one carries most of the basilar inflow. An occlusion beyond the PICA can be as slow on that side (see «Vertebral (V4) occlusion»); a diameter ratio of 1.4 or more between the sides fits a narrow vertebral (Saito et al. 2004).'},
  mcaSten:{name:'MCA (M1) stenosis',kind:'path',
   // graded after Baumgartner et al. 1999 (< 50 % from 155, >= 50 % from 220 cm/s); model peaks 185 / 245
-  mods:(a,g)=>{const mca=mRef('MCA'),f=(g===2?172:124)/mca;
-    return {['T:M1p:'+a]:{f:g===2?.9:1,pi:g===2?.95:.85},['T:M1s:'+a]:{f,turb:g===2?.45:.25,rs:g===2?.4:.6},['T:M1d:'+a]:g===2?{f:.7,sh:'damp',pi:.55,turb:1}:{f:.95,turb:.5},['T:M2s:'+a]:g===2?{f:.75,sh:'damp',pi:.6}:{f:.95},['T:M2i:'+a]:g===2?{f:.75,sh:'damp',pi:.6}:{f:.95}};},
+  mods:(a,g)=>{const f=stenF('MCA',g===2?2:1,.85);
+    return {['T:M1p:'+a]:{f:g===2?.9:1,pi:g===2?.95:.85},['T:M1s:'+a]:{f,pi:.85,turb:g===2?.45:.25,rs:g===2?.4:.6},['T:M1d:'+a]:g===2?{f:.7,sh:'damp',pi:.55,turb:1}:{f:.95,turb:.5},['T:M2s:'+a]:g===2?{f:.75,sh:'damp',pi:.6}:{f:.95},['T:M2i:'+a]:g===2?{f:.75,sh:'damp',pi:.6}:{f:.95}};},
   find:(a,g)=>[`${SW(a)} M1 at about 50–54 mm: focal rise of the peak systolic velocity to ${g===2?'220 cm/s or more: ≥ 50 % stenosis':'155–219 cm/s: &lt; 50 % stenosis'}.`,g===2?'Just distal to it: turbulence, with signals on both sides of the baseline; further distal lower velocity with a slow systolic upstroke and a low PI.':'Just distal to it: some turbulence; further distal the flow is normal.',`${SW(opp(a))} side normal.`],
-  note:BGNOTE('MCA',155,220)+' The criteria are angle-corrected colour-duplex values. Narrow or slim vessels can be fast without a stenosis: compare with the other side, look at the extent of the fast segment and at the MCA/ICA index.'},
+  note:BGNOTE('MCA',155,220)+' The criteria are angle-corrected colour-duplex values. Narrow or slim vessels can be fast without a stenosis: compare with the other side, look at the extent of the fast segment and at the MCA/ICA index. An index below 3 does not exclude a mild stenosis (model: below 50 % it stays near 3 or lower).'},
  icaOcc:{name:'ICA occlusion with collaterals',kind:'path',
-  mods:a=>({['T:TICA:'+a]:{f:.35,wf:.15,sh:'damp',pi:.5},['T:M1:'+a]:{f:.72,sh:'damp',pi:.55},['T:M2s:'+a]:{f:.72,sh:'damp',pi:.55},['T:M2i:'+a]:{f:.72,sh:'damp',pi:.55},
-    ['T:A1:'+a]:{sgn:-1,f:.9},['T:A1:'+opp(a)]:{f:1.6},'T:ACoA:C':{f:14,sgn:a==='R'?-1:1,turb:.6},['T:PCoA:'+a]:{sgn:-1,f:8,wf:4,rs:1.8},['T:P1:'+a]:{f:1.45},
+  mods:(a,g)=>({['T:P2:'+a]:{f:[0,1.1,1.4,1.75][g||3]},['T:TICA:'+a]:{f:.35,wf:.15,sh:'damp',pi:.5},['T:M1:'+a]:{f:.72,sh:'damp',pi:.55},['T:M2s:'+a]:{f:.72,sh:'damp',pi:.55},['T:M2i:'+a]:{f:.72,sh:'damp',pi:.55},
+    ['T:A1:'+a]:{sgn:-1,f:.9},['T:A1:'+opp(a)]:{f:1.6},'T:ACoA:C':{f:14,sgn:a==='R'?-1:1,turb:.6},['T:PCoA:'+a]:{sgn:-1,f:8,wf:4,rs:1.8},['T:P1:'+a]:{f:1.65},
     'F:BAp:C':{f:1.6},'F:BAd:C':{f:1.6},'F:VA:R':{f:1.3},'F:VA:L':{f:1.3},
     ['O:OA:'+a]:{sgn:-1,f:1.1,sh:'int',pi:.9},['S:ICAx:'+a]:{wf:.0001},['S:ECA:'+a]:{f:1.3},['O:C4:'+a]:{f:.4,wf:.1},['O:C3:'+a]:{f:.6,sh:'damp',pi:.55},['O:C2:'+a]:{f:.6,sh:'damp',pi:.55}}),
-  find:(a,g)=>[`${SW(a)} MCA: lower mean velocity and lower PI than the ${sw(opp(a))} side, with a slow systolic upstroke.`,`CO₂ test (under «Tools and tests», below the view) on the ${sw(a)} MCA: ${['','normal reserve, a fall of more than 15 % with hyperventilation and a clear rise after breath-holding','reduced reserve: the fall with hyperventilation is kept, the rise after breath-holding is small','exhausted reserve: inverse reaction, faster with hyperventilation and slower after breath-holding'][g||3]}. Compare with the ${sw(opp(a))} MCA.`,`${SW(a)} A1: flow reversed, now toward the probe: it is filled from the ${sw(opp(a))} side through the ACoA.`,`${SW(opp(a))} A1: faster than normal, it supplies both ACA territories.`,`${SW(a)} PCoA open at 55–70 mm, ${sw(a)} P1 faster than the ${sw(opp(a))} P1, basilar velocity raised.`,`${SW(a)} ophthalmic artery: reversed, away from the probe, with a low-resistance waveform: the external carotid fills the siphon through the orbit.`,`Submandibular window: no ${sw(a)} ICA signal, while the external carotid next to it is found. A missing signal suggests an occlusion but, with a simple Doppler probe, cannot tell it apart from a near-occlusive stenosis; the collateral signs above support it.`],
-  note:'Collateral signs, read from the anatomy: a reversed ophthalmic artery (the external carotid fills the siphon through the orbit); a reversed ipsilateral A1 with a faster contralateral A1 and fast, turbulent flow in the ACoA (cross-flow); a faster ipsilateral P1 when the PCoA takes part. These signs show that collaterals work, not how well. The CO₂ test estimates the reserve. Model values.'}};
+  find:(a,g)=>[`${SW(a)} MCA: lower mean velocity and lower PI than the ${sw(opp(a))} side, with a slow systolic upstroke.`,`Breath-holding test (under «Tools and tests», below the view) on the ${sw(a)} MCA: ${['','normal reserve, a clear rise after breath-holding','reduced reserve: only a small rise after breath-holding','exhausted reserve: no rise, the velocity even falls after breath-holding'][g||3]}. Compare with the ${sw(opp(a))} MCA.`,`${SW(a)} A1: flow reversed, now toward the probe: it is filled from the ${sw(opp(a))} side through the ACoA.`,`${SW(opp(a))} A1: faster than normal, it supplies both ACA territories.`,`${SW(a)} PCoA open at 55–70 mm, ${sw(a)} P1 more than 50 % faster than the ${sw(opp(a))} P1, basilar velocity raised.`,`${SW(a)} P2 ${['','about as fast as the other side: no leptomeningeal collaterals needed','more than 30 % faster than the other side: leptomeningeal collaterals','clearly more than 30 % faster than the other side: strong leptomeningeal collaterals'][g||3]}.`,`${SW(a)} ophthalmic artery: reversed, away from the probe, with a low-resistance waveform: the external carotid fills the siphon through the orbit.`,`Submandibular window: no ${sw(a)} ICA signal, while the external carotid next to it is found. A missing signal suggests an occlusion but, with a simple Doppler probe, cannot tell it apart from a near-occlusive stenosis; the collateral signs above support it.`],
+  note:'Collateral signs, read from the anatomy: a reversed ophthalmic artery (the external carotid fills the siphon through the orbit); a reversed ipsilateral A1 with a faster contralateral A1 and fast, turbulent flow in the ACoA (cross-flow); a faster ipsilateral P1 when the PCoA takes part. Criteria against the other side (SSCN course, Wegener 2024, after Schneider et al. 2015): PCoA collateral with the PCoA seen or the ipsilateral P1 more than 50 % faster; leptomeningeal collaterals with the ipsilateral P2 more than 30 % faster. The more collaterals are active, above all leptomeningeal ones, the more likely the reserve is used up; an ipsilateral P2 above 85 cm/s marks patients at risk. Reserve in three stages: normal, reduced, steal (exhausted); the breath-holding test estimates it. The link between P2 and reserve grade is a model value, as are the velocities.'}};
 const TIBI=[
  {n:'absent',d:'no regular pulsatile flow signal despite background noise'},
  {n:'minimal',d:'systolic spikes, possibly on both sides of the baseline, or a low systolic signal without diastole'},
@@ -729,23 +682,19 @@ function tibiMods(a,g){const mca=mRef('MCA'),M={};let m=null;
   if(m){M['T:M1:'+a]=m;if(g<4){M['T:M2s:'+a]=m;M['T:M2i:'+a]=m;}}
   if(g<=2)M['T:A1:'+a]={f:1.35}; // ACA faster with an M1 occlusion: flow diversion (model)
   return M;}
-/* vasospasm course over days 1-10 after SAH (model values; spasm from about day 3, Soustiel et al. 2002).
-   grade 4: brief rise, then the ICP rises from day 6, velocities fall and the PI rises (model). VCOURSE = share of the way from normal to the peak spasm, per day. */
-const VCOURSE={1:[0,0,0,.2,.4,.7,1,1,1,1],2:[0,0,0,.2,.45,.7,1,1,1,1],3:[0,0,0,.25,.55,.85,1,1,1,1],4:[0,0,0,.2,.45,.45,.45,.45,.45,.45]},VICP=[0,0,0,0,0,.5,1,1.3,1.3,1.3];
+/* vasospasm course over days 1-10 after SAH (model values; spasm from about day 3, Soustiel et al., Acta Neurochir 2002). VCOURSE = share of the way from normal to the peak spasm, per day. */
+const VCOURSE={1:[0,0,0,.2,.4,.7,1,1,1,1],2:[0,0,0,.2,.45,.7,1,1,1,1],3:[0,0,0,.25,.55,.85,1,1,1,1]};
 const vDay=()=>S.mode==='cases'?7:(S.vday||7);
-function vasoMods(a,g,d){const fr=VCOURSE[g][d-1],fp=vasoF(g===4?2:g),k=g===4?VICP[d-1]:0,fi=1-.17*k,pin=piNorm()+.45*k;
-  const fa=[0,.2,.3,.45,.3][g]; // the A1 a little faster with the grade (model; the spasm is in the MCA)
-  const M={['T:M1:'+a]:{f:(1+(fp-1)*fr)*fi,turb:.25*fr},['T:M2s:'+a]:{f:(1+(fp*.8-1)*fr)*fi},['T:M2i:'+a]:{f:(1+(fp*.8-1)*fr)*fi},['T:A1:'+a]:{f:(1+fa*fr)*fi}};
-  if(k){for(const key of Object.keys(M))M[key].pi=pin;const oa={f:1-.17*k,pi:1.7*piNorm()/PI_NORM+.5*k},ica={f:1-.1*k,pi:1.1+.15*k};Object.assign(M,{'*':{f:fi,pi:pin},'O:OA:R':oa,'O:OA:L':oa,'S:ICAx:R':ica,'S:ICAx:L':ica});}
-  return M;}
-const vasoMean=(g,d)=>{const fr=VCOURSE[g][d-1],k=g===4?VICP[d-1]:0;return mRef('MCA')*(1+(vasoF(g===4?2:g)-1)*fr)*(1-.17*k);};
+function vasoMods(a,g,d){const fr=VCOURSE[g][d-1],fp=vasoF(g),fa=[0,.2,.3,.45][g]; // the A1 a little faster with the grade (model; the spasm is in the MCA)
+  return {['T:M1:'+a]:{f:1+(fp-1)*fr,turb:.25*fr},['T:M2s:'+a]:{f:1+(fp*.8-1)*fr},['T:M2i:'+a]:{f:1+(fp*.8-1)*fr},['T:A1:'+a]:{f:1+fa*fr}};}
+const vasoMean=(g,d)=>mRef('MCA')*(1+(vasoF(g)-1)*VCOURSE[g][d-1]);
 function vasoChart(a,g,d){const W0=300,H0=118,x0=30,y0=96,bw=24,top=240,Y=v=>y0-v/top*84,m=[...Array(10)].map((_,i)=>vasoMean(g,i+1)),
     line=(v,c)=>`<line x1="${x0}" x2="${x0+10*bw}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${c}" stroke-dasharray="3 3" stroke-width="1"/><text x="${x0-3}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" font-size="8" fill="currentColor" opacity=".7">${v}</text>`;
   const bars=m.map((v,i)=>`<rect x="${x0+i*bw+4}" y="${Y(v).toFixed(1)}" width="${bw-8}" height="${(y0-Y(v)).toFixed(1)}" rx="2" fill="${i+1===d?'#f2c14e':'#5ec6d4'}" opacity="${i+1===d?1:.55}"/><text x="${x0+i*bw+bw/2}" y="${y0+11}" text-anchor="middle" font-size="8" fill="currentColor" opacity=".8">${i+1}</text>`).join('');
   const prev=d>1?m[d-2]:null,cur=m[d-1],dv=prev!=null?cur-prev:null,dp=prev?dv/prev*100:null;
   return `Day ${d} after the bleed: ${SW(a).toLowerCase()} MCA mean about ${Math.round(cur)} cm/s${dv!=null?`, ${dv>=0?'+':''}${Math.round(dv)} cm/s (${dp>=0?'+':''}${Math.round(dp)} %) since day ${d-1}`:''}.
-    <svg viewBox="0 0 ${W0} ${H0}" width="100%" style="max-width:340px;display:block;margin:6px 0 2px" role="img" aria-label="Mean MCA velocity on days 1 to 10 after the bleed, model">${line(120,'#e7a23a')}${line(200,'#d4553f')}${bars}<text x="${x0+5*bw}" y="${H0-2}" text-anchor="middle" font-size="8" fill="currentColor" opacity=".7">day after SAH · mean cm/s (model; the later decline is not shown) · lines 120 / 200 (Vora et al. 1999)</text></svg>`;}
-function vasoF(g){const mca=mRef('MCA');return Math.max([0,135,175,215][g]/mca,3.3*mRef('ICAX')/mca);} // mean MCA velocity per grade; MCA/ICA ratio stays above 3
+    <svg viewBox="0 0 ${W0} ${H0}" width="100%" style="max-width:340px;display:block;margin:6px 0 2px" role="img" aria-label="Mean MCA velocity on days 1 to 10 after the bleed, model">${line(120,'#f3d27a')}${line(160,'#e7a23a')}${line(200,'#d4553f')}${bars}<text x="${x0+5*bw}" y="${H0-2}" text-anchor="middle" font-size="8" fill="currentColor" opacity=".7">day after SAH · mean cm/s (model) · lines 120 / 160 / 200</text></svg>`;}
+function vasoF(g){const mca=mRef('MCA'),A=AGES[S.age];return Math.max([0,135,175,215][g]/mca,3.12*A.ICAX[0]/A.MCA[0]);} // mean MCA velocity per grade; the MCA/ICA index with peak velocities stays above 3
 Object.assign(COND,{
  mcaOcc:{name:'Acute MCA (M1) occlusion',kind:'path',
   mods:(a,g)=>tibiMods(a,g==null?0:g),
@@ -757,12 +706,12 @@ Object.assign(COND,{
      reocclusion shown as the signal falling back to TIBI 1 */
  postRec:{name:'After M1 recanalisation',kind:'path',
   mods:(a,g)=>{g=g||1;if(g===3)return tibiMods(a,1);
-    if(g===1){const m={f:1.75,pi:.6};return {['T:M1:'+a]:m,['T:M2s:'+a]:m,['T:M2i:'+a]:m,['T:TICA:'+a]:{f:1.5,pi:.65},['S:ICAx:'+a]:{f:1.6,pi:.8}};}
+    if(g===1){const m={f:Math.min(1.75,115/mRef('MCA')),pi:.6};return {['T:M1:'+a]:m,['T:M2s:'+a]:m,['T:M2i:'+a]:m,['T:TICA:'+a]:{f:1.5,pi:.65},['S:ICAx:'+a]:{f:1.6,pi:.8}};}
     const d={f:.8,sh:'damp',pi:.6};return {['T:M1s:'+a]:{f:2.4,turb:.5,pi:.85,rs:.6},['T:M1d:'+a]:d,['T:M2s:'+a]:d,['T:M2i:'+a]:d};},
-   find:(a,g)=>{g=g||1;if(g===1)return [`${SW(a)} MCA fast along the whole M1 and into the M2, with a low PI.`,`${SW(a)} extracranial ICA (submandibular) faster too, so the MCA/ICA index stays below 3: more flow after recanalisation (hyperperfusion).`,'The whole segment is fast, not one short stretch.'];
-     if(g===2)return [`${SW(a)} M1 at about 50–54 mm: focal rise of the peak systolic velocity into the stenosis range (155 cm/s or more after Baumgartner), with turbulence; beyond it the distal M1 and M2 are damped. A sample volume of 5 mm shows better how short the fast segment is.`,`${SW(a)} extracranial ICA normal, so the MCA/ICA index at the narrowing is above 3: residual stenosis, not hyperperfusion.`,'A short fast segment with an index above 3 points to a narrowing, not to more flow.'];
+   find:(a,g)=>{g=g||1;if(g===1)return [`${SW(a)} MCA fast along the whole M1 and into the M2, with a low PI.`,`${SW(a)} extracranial ICA (submandibular) faster too, so the MCA/ICA index stays below 3: more flow after recanalisation (hyperperfusion).`,'In this model the whole segment is fast, not one short stretch.'];
+     if(g===2)return [`${SW(a)} M1 at about 50–54 mm: focal rise of the peak systolic velocity into the stenosis range (155 cm/s or more after Baumgartner), with turbulence; beyond it the distal M1 and M2 are damped. A sample volume of 5 mm shows better how short the fast segment is.`,`${SW(a)} extracranial ICA normal, so the MCA/ICA index at the narrowing is above 3: residual stenosis, not hyperperfusion.`,'In this model the fast segment is short. The index above 3 points to a narrowing, not to more flow.'];
     return [`${SW(a)} M1: the signal has fallen back to TIBI 1, ${TIBI[1].n}: ${TIBI[1].d}.`,`${SW(a)} A1 faster again: flow is diverted to the ACA territory.`,'After an earlier normal signal this points to a reocclusion; compare with the last reading on the same side and at the same depth.'];},
-  note:'After recanalisation the artery is often fast: either a residual stenosis or hyperperfusion. Two aids: the extent (hyperperfusion involves the whole segment, a stenosis often a short one) and the MCA/ICA index, which corrects for flow (Lindegaard et al. 1989): hyperperfusion raises the ICA too, so the index stays below 3; above 3 points to a narrowing. A fall back to TIBI 0–1 after a normal signal is shown as reocclusion (TIBI after Demchuk et al. 2001). Velocities are model values.'},
+  note:'After recanalisation a fast artery can mean hyperperfusion or a focal stenosis: after thrombectomy 85 of 226 patients had increased MCA flow on TCD, and 10 of these 85 had a focal stenosis (Kneihsl et al. 2023). The MCA/ICA index helps, because it corrects for flow (Lindegaard et al. 1989): hyperperfusion raises the ICA too, so the index stays below 3; a higher one points to a narrowing. A fall back to TIBI 0–1 after a normal signal is shown as reocclusion (TIBI after Demchuk et al. 2001). Velocities are model values.'},
   /* occlusion site in acute stroke (model). Tandem: proximal ICA occluded, ophthalmic reversed (the ICA is open again from the
      ophthalmic origin), M1 occluded, A1 reversed with ACoA cross-flow. Carotid T: occlusion above the ophthalmic origin, extracranial ICA weak, ophthalmic antegrade,
     no signal in A1 and M1, ipsilateral PCA and the contralateral vessels visible. */
@@ -772,29 +721,20 @@ Object.assign(COND,{
       ['T:TICA:'+a]:{f:.35,sh:'damp',pi:.6},['T:M1:'+a]:no,['T:M2s:'+a]:no,['T:M2i:'+a]:no,['T:A1:'+a]:{sgn:-1,f:.9},['T:A1:'+o]:{f:1.6},'T:ACoA:C':{f:14,sgn:a==='R'?-1:1,turb:.6},['T:P1:'+a]:{f:1.3},'F:BAp:C':{f:1.3},'F:BAd:C':{f:1.3}};
     return {['T:PCoA:'+a]:no,['S:ICAx:'+a]:{f:.45,pi:2.2},['O:C4:'+a]:{f:.4,pi:2.2},['O:C3:'+a]:{f:.4,pi:2.2},['O:C2:'+a]:{f:.3,pi:2.2},['O:OA:'+a]:{f:1.15},['T:TICA:'+a]:no,['T:M1:'+a]:no,['T:M2s:'+a]:no,['T:M2i:'+a]:no,['T:A1:'+a]:no,['T:A1:'+o]:{f:1.3},['T:P1:'+a]:{f:1.3},'F:BAp:C':{f:1.2},'F:BAd:C':{f:1.2}};},
   find:(a,g)=>{g=g||1;if(g===1)return [`${SW(a)} extracranial ICA (submandibular): no signal, the proximal ICA is occluded.`,`${SW(a)} ophthalmic artery reversed: the ICA is open again from the ophthalmic origin, which argues against a carotid-T occlusion.`,`${SW(a)} M1: no signal, while the ${sw(a)} A1 is found, reversed, with turbulent cross-flow in the ACoA: the M1 is occluded as well (tandem occlusion).`,`${SW(a)} P1 and the basilar faster (collateral supply).`];
-    return [`${SW(a)} extracranial ICA weak, with high resistance but no stump signal.`,`${SW(a)} ophthalmic artery antegrade (toward the probe): the occlusion lies above the ophthalmic origin.`,`${SW(a)} A1 and M1: no signal (carotid T). The ${sw(a)} P1 and the ${sw(opp(a))} vessels are found, so the temporal window is not the reason for the missing signal.`];},
-  note:'The occlusion site follows from the anatomy. A reversed ophthalmic artery means the ICA is open again from the ophthalmic origin, which argues against a carotid-T occlusion; a missing M1 while the A1 and PCA on that side are found means the M1 is occluded too. In a carotid-T occlusion the ophthalmic artery stays antegrade and A1 and M1 give no signal; the ipsilateral PCA and the contralateral vessels show that the window is not the reason. Colour duplex is more reliable for this than blind TCD. Not modelled: the isolated distal ICA occlusion, frequent in dissection. Velocities are model values.'},
+    return [`${SW(a)} extracranial ICA weak, with high resistance but no stump signal.`,`${SW(a)} ophthalmic artery antegrade (toward the probe): the occlusion lies above the ophthalmic origin.`,`${SW(a)} A1 and M1: no signal (carotid T). The ${sw(a)} P1 and the ${sw(opp(a))} vessels are found.`];},
+  note:'The occlusion site follows from the anatomy. A reversed ophthalmic artery means the ICA is open again from the ophthalmic origin, which argues against a carotid-T occlusion; a missing M1 while the A1 and PCA on that side are found points to an M1 occlusion as well. In a carotid-T occlusion the ophthalmic artery stays antegrade and A1 and M1 give no signal. A missing signal alone does not prove an occlusion: check missing segments twice (Alexandrov et al. 2007). The ophthalmic artery was reversed in 70.6 % of proximal and 16.7 % of distal ICA occlusions (Demchuk et al. 2000), and TCD cannot tell a high-grade ICA stenosis from an occlusion (El-Mitwalli et al. 2002). Not modelled: the isolated distal ICA occlusion, frequent in dissection. Velocities are model values.'},
  vaso:{name:'Vasospasm after SAH',kind:'path',
   mods:(a,g)=>vasoMods(a,g||1,vDay()),
   find:(a,g)=>{g=g||1;const d=vDay(),L=[vasoChart(a,g,d)];
-    if(g<4){L.push(`${SW(a)} MCA at the peak: mean velocity ${['','120–159 cm/s, lower grey zone','160–199 cm/s, upper grey zone','200 cm/s or more'][g]}, with some turbulence; the ${sw(a)} A1 is a little faster.`,`${SW(a)} extracranial ICA (submandibular window): normal velocity, so at the peak the MCA/ICA (Lindegaard) index is above 3.`,`${SW(opp(a))} side: normal velocities, index below 3.`,g<3?'Between 120 and 199 cm/s TCD alone does not decide whether there is spasm on angiography: the index above 3 and the course over the days carry more weight.':'A mean of 200 cm/s or more makes angiographic spasm likely.',`The simulation picks a peak inside the band: a mean of about ${Math.round(mRef('MCA')*vasoF(g))} cm/s (model value).`);}
-    else L.push(`Days 4–5: the ${sw(a)} MCA speeds up as spasm develops. From day 6 the intracranial pressure rises (model): velocities fall in all basal arteries, the PI rises and the MCA/ICA index drops, so the spasm is hidden.`,`Clue: a rising PI on both sides (and a falling velocity) rather than recovery.`);
+    L.push(`${SW(a)} MCA at the peak: mean velocity ${['','120–159 cm/s: possible vasospasm','160–199 cm/s: relevant vasospasm','200 cm/s or more: severe vasospasm'][g]}, with some turbulence; the ${sw(a)} A1 is a little faster.`,`${SW(a)} extracranial ICA (submandibular window): normal velocity, so at the peak the MCA/ICA (Lindegaard) index is above 3.`,`${SW(opp(a))} side: normal velocities, index below 3.`,g<3?'Below 200 cm/s TCD agrees less well with angiography (Vora et al. 1999: 120–199 cm/s unreliable). Look at the index, the course over the days and the patient.':'A mean of 200 cm/s or more points to a moderate or severe spasm on angiography (positive predictive value 87 %, Vora et al. 1999).','Watch the rise: more than 50 cm/s in 24 hours marks the patients most likely to develop a delayed ischaemic deficit (Grosset et al. 1993).',`The simulation picks a peak inside the band: a mean of about ${Math.round(mRef('MCA')*vasoF(g))} cm/s (model value).`);
     return L;},
-  note:'Mean MCA velocity after SAH (Vora et al. 1999): below 120 cm/s relevant spasm on angiography is unlikely, 200 cm/s or more makes it likely, and in between TCD alone is unreliable. Connolly et al. 2018 found a mean of 120 or a peak of 200 cm/s, and above all an MCA/ICA index above 3, about equally accurate; Soustiel et al. 2002 defined MCA spasm as a mean above 120 cm/s with more than 3 times the ICA velocity, beginning around day 3. TCD finds MCA spasm far better than ACA spasm (Lysakowski et al. 2001), and spasm on TCD is not the same as delayed cerebral ischaemia, which matters more clinically (Frontera et al. 2009). If the ICP rises at the same time, the velocity may stay low or fall while the PI rises (course 4, model). The daily chart is a model; the later decline is not shown. Published values often use the intensity-weighted mean, which is lower than the Vm (envelope) of this tool.'},
+  note:'Vasospasm criteria for the MCA. Mean velocity: from 120 cm/s spasm is possible (accuracy 84 %, Connolly et al. 2018); 160 cm/s detected the clinical vasospasm in a small study (22 patients, Mascia et al. 2003); from 200 cm/s a moderate or severe spasm is likely (Vora et al. 1999). Peak velocity: from 200 cm/s (accuracy 83 %, Connolly et al. 2018). This tool grades by the mean; the names of the steps are its own. MCA/ICA index: above 3 fits spasm, with means and with peaks (Connolly et al. 2018); 3 to 6 mild to moderate, above 6 severe (ACR–AIUM practice parameter 2023, with means). In this model the index stays below 6 in every step. For the ACA a mean from 120 cm/s and for the PCA from 90 cm/s points to spasm, more surely from 130 and 110 cm/s. TCD misses many of them (sensitivity 18 % in the ACA and 48 % in the PCA at the lower values), so a normal velocity does not exclude a spasm there (Wozniak et al. 1996). Basilar artery: from 80 cm/s; index of the basilar to the extracranial vertebral artery above 2, in severe spasm above 3 (Soustiel et al., Stroke 2002). Limits: between 120 and 199 cm/s TCD alone is unreliable (Vora et al. 1999); TCD finds MCA spasm far better than ACA spasm (Lysakowski et al. 2001); spasm on TCD is not the same as delayed cerebral ischaemia, which matters more clinically (Frontera et al. 2009). Spasm begins around day 3 (Soustiel et al., Acta Neurochir 2002). Raised intracranial pressure can hide a spasm: a falling mean velocity with a rising resistance index then points to a higher pressure rather than to less spasm (Klingelhöfer et al. 1991). The daily chart is a model: its rise stays below 50 cm/s per day, and the later decline is not shown. Published values often use the intensity-weighted mean, which is lower than the Vm (envelope) of this tool.'},
  hyper:{name:'Hyperaemia (hyperdynamic flow)',kind:'path',noSide:true,
-  mods:()=>{const f=Math.min(1.95,104/mRef('MCA'));return {'*':{f},'S:ICAx:R':{f},'S:ICAx:L':{f},'S:ECA:R':{f:f*.9},'S:ECA:L':{f:f*.9}};},
-  find:()=>['Both MCAs fast, well above the normal value, and all other basal arteries faster too.','Extracranial ICAs (submandibular) fast as well, so the MCA/ICA index stays well below 3 on both sides.','No side difference.'],
-  note:'In hyperaemia the velocity rises with the flow in all arteries, the extracranial ICA included, so the MCA/ICA index stays low. A focal narrowing raises the velocity only at the narrowing, so the index rises above 3 (Lindegaard et al. 1989; Soustiel et al. 2002). Model values.'}});
+  mods:()=>{const f=Math.min(1.95,102/mRef('MCA'));return {'*':{f},'S:ICAx:R':{f},'S:ICAx:L':{f},'S:ECA:R':{f:f*.9},'S:ECA:L':{f:f*.9}};},
+  find:()=>['Both MCAs fast, well above the normal value, and all other basal arteries faster too.','Extracranial ICAs (submandibular) fast as well, so the MCA/ICA index stays below 3 on both sides.','No side difference.'],
+  note:'In hyperaemia the velocity rises with the flow in all arteries, the extracranial ICA included, so the MCA/ICA index stays low. A focal narrowing raises the velocity only at the narrowing, so the index rises (Lindegaard et al. 1989), in vasospasm above 3 (Connolly et al. 2018). Causes besides SAH: head injury, anaemia, an AV shunt, revascularisation (SSCN course, Inauen 2024). Model values.'}});
 
 /* ---------- conditions added in 0.10 ---------- */
-// raised ICP up to cerebral circulatory arrest: same pattern in every intracranial artery; the external carotid stays normal (model)
-function icpMods(g){const Mi=SH.int.M,Me=SH.ext.M;let all,oa,ica;
-  if(g===1){all={f:.85,pi:1.35};oa={f:.85,pi:2.2};ica={f:.9,pi:1.25};}
-  else if(g===2){all={f:.55,pi:1/Mi};oa={f:.55,pi:1/Me};ica={f:.62,pi:1/Mi};}
-  else if(g===3){all={f:1.1,sh:'osc'};oa={f:1.6,sh:'osc'};ica={f:1.3,sh:'osc'};}
-  else if(g===4){all={f:.6,sh:'spk'};oa={f:1.4,sh:'spk'};ica={f:1.2,sh:'osc'};}
-  else{all={wf:.0001};oa={wf:.0001};ica={f:.9,sh:'spk'};}
-  return {'*':all,'O:OA:R':oa,'O:OA:L':oa,'S:ICAx:R':ica,'S:ICAx:L':ica};}
 // arm cuff test after Kliewer et al. 2000: cuff above systolic pressure for 3-5 min, then released quickly; right after the release the waveform
 // turns to a more abnormal type. Here the inflation is shortened to 6 s and the change lasts 15 s; one stage worse (model).
 let CUFF=null;
@@ -803,8 +743,8 @@ function stopCuff(){if(CUFF){clearTimeout(CUFF.tm);CUFF=null;}}
 function cuffTest(){stopCuff();CUFF={ph:'up'};const upd=()=>{applyCond();setGate(S.depth,S.aim);};upd();
   CUFF.tm=setTimeout(()=>{CUFF.ph='hyp';upd();CUFF.tm=setTimeout(()=>{CUFF=null;upd();},15000);},6000);}
 function sstlMods(a,g){g=g||3;const b=cuffBoost(),ge=Math.min(5,g+b),o=opp(a),M={};
-  M['F:VA:'+a]=ge===1?{sh:'st1',pi:1}:ge===2?{sh:'st2',pi:1}:ge===3?{sh:'st3'}:ge===4?{sh:'st4',f:1.1}:{sgn:-1,f:b&&g===5?1.5:1.1,pi:1};
-  M['F:VA:'+o]={f:[1,1,1.05,1.15,1.3,1.55][ge]*(b?1.1:1)};
+  M['F:VA:'+a]=ge===1?{}:ge===2?{sh:'st2',pi:1}:ge===3?{sh:'st4',f:1.1}:ge===4?{sh:'st5',f:1.1}:{sgn:-1,f:b&&g===5?1.5:1.1,pi:1};
+  M['F:VA:'+o]={f:[1,1,1.05,1.15,1.35,1.55][ge]*(b?1.1:1)};
   if(ge===5){M['F:BAp:C']={f:1.1};M['F:BAd:C']={f:1.1};} // basilar antegrade, somewhat faster (Bornstein et al. 1988)
   return M;}
 // high-grade extracranial ICA stenosis (NASCET grades, Arning et al. 2010): TCD sees the slower flow distal to it and the collaterals
@@ -815,7 +755,6 @@ function icaStenMods(a,g){g=g||2;const o=opp(a),M={};
     const sp=g===2?{f:.8,sh:'damp',pi:.65}:{f:.55,sh:'damp',pi:.55};M['T:TICA:'+a]=sp;M['O:C4:'+a]=sp;M['O:C3:'+a]=sp;M['O:C2:'+a]=sp;}
   if(g===3){const m={f:.78,sh:'damp',pi:.6};M['T:M1:'+a]=m;M['T:M2s:'+a]=m;M['T:M2i:'+a]=m;M['T:PCoA:'+a]={sgn:-1,f:6,wf:3,rs:1.6};M['T:P1:'+a]={f:1.3};M['F:BAp:C']={f:1.25};M['F:BAd:C']={f:1.25};}
   return M;}
-const WH='Widder &amp; Hamann 2018';
 Object.assign(COND,{
  icaSten:{name:'Extracranial ICA stenosis (70–90 %)',kind:'path',
   mods:(a,g)=>icaStenMods(a,g),
@@ -828,26 +767,17 @@ Object.assign(COND,{
  sstl:{name:'Subclavian steal',kind:'path',
   mods:(a,g)=>sstlMods(a,g),
    find:(a,g)=>{g=g||3;const o=opp(a),L=[];
-    L.push(['',`${SW(a)} vertebral (transforaminal, V4): a notch in mid-systole that stays above the end-diastolic level; two systolic peaks, the second rounded (type 1).`,
-      `${SW(a)} vertebral: the mid-systolic notch reaches the end-diastolic level; the second peak is smaller and broader (type 2, «bunny» waveform).`,
-      `${SW(a)} vertebral: the notch reaches zero flow in mid-systole; diastole stays antegrade (type 3).`,
-      `${SW(a)} vertebral: flow reverses briefly in mid-systole, toward the probe, and runs forward again for the rest of the cycle (type 4): to-and-fro flow, mostly antegrade.`,
-      `${SW(a)} vertebral: flow reversed through the whole cycle, toward the probe: complete steal. The ${sw(a)} arm is fed from the ${sw(o)} vertebral across the vertebrobasilar junction.`][g]);
-    L.push(`${SW(o)} vertebral: ${g<=2?'normal':'faster: it supplies the basilar artery and the steal'}.`);
+    L.push(['',`${SW(a)} vertebral (transforaminal, V4): normal waveform, antegrade (type I). The cuff test can bring out a mild steal (model).`,
+      `${SW(a)} vertebral: early systolic deceleration, a notch between two systolic peaks (type II, «bunny» sign); flow stays antegrade.`,
+      `${SW(a)} vertebral: to-and-fro flow; the backward part, in systole and toward the probe, is smaller than the forward part (type III).`,
+      `${SW(a)} vertebral: to-and-fro flow; the backward part is larger than the forward part (type IV).`,
+      `${SW(a)} vertebral: flow reversed through the whole cycle, toward the probe (type V): complete steal. The ${sw(a)} arm is fed from the ${sw(o)} vertebral across the vertebrobasilar junction.`][g]);
+    L.push(`${SW(o)} vertebral: ${g<=2?'normal or nearly normal':'faster: it supplies the basilar artery and the steal'}.`);
     L.push('Basilar artery: antegrade; with complete reversal somewhat faster (Bornstein et al. 1988). A minority of patients show an abnormal basilar waveform, and arm ischaemia did not change it (Harper et al. 2008).');
-    L.push('Kliewer et al. described these waveform types in the extracranial vertebral artery (duplex of the neck); this model shows them at the V4.');
+    L.push('The types are described in the extracranial vertebral artery (V2, duplex of the neck); this model shows them at the V4.');
     L.push(`Arm cuff test: a cuff on the ${sw(a)} upper arm above systolic pressure, then released quickly. Right after the release the reactive hyperaemia in the arm turns the vertebral waveform to a more abnormal type (36 of 40 patients in Kliewer et al. 2000). Try it with the button above (shortened).`);
     return L;},
-  note:`Waveform types after Kliewer et al. 2000, measured in the mid part of the extracranial vertebral artery and shown here at the V4: the mid-systolic notch deepens with the steal, from type 1 (nadir above end-diastole) to type 4 (brief systolic reversal); diastole stays antegrade, and reversal through the whole cycle is the end stage. On angiography the mean subclavian stenosis rose from type 1 to type 4 (45, 53, 72 and 78 %). Cuff test in the original: 3–5 minutes above systolic pressure, then quick release. Cause: stenosis or occlusion of the proximal subclavian artery or the brachiocephalic trunk before the vertebral origin. The steal is a haemodynamic finding; a steal syndrome needs symptoms too. Lesion side in the model = side of the subclavian lesion.`},
- icp:{name:'Raised ICP and cerebral circulatory arrest',kind:'path',noSide:true,
-  mods:(a,g)=>icpMods(g||1),
-  find:(a,g)=>{g=g||1;return [
-    ['All basal arteries on both sides: pulsatility index raised to about 1.3–1.4, with lower diastolic and mean velocity; the systolic peak is still about normal.','Extracranial ICA more pulsatile too; the external carotid is normal.','A PI rising on both sides fits a rising ICP, but the PI does not measure the pressure: the relation varies between patients, and heart rate, CO₂ and cardiac disease change the PI too. The normal PI rises with age (MCA 0.97 above 60 years, Martin et al. 1994), so compare with the age norm.'],
-    ['All basal arteries: end-diastolic flow has fallen to zero and the PI is above 2: the ICP is close to the diastolic blood pressure.','Mean velocity clearly lower; systolic peaks kept.','Extracranial ICA the same; external carotid normal.'],
-    ['All basal arteries: a short forward peak in systole, then backward flow in early diastole. Forward and backward areas are about equal, so the net flow is zero (oscillating, to-and-fro flow).','Extracranial ICA: the same to-and-fro pattern; the external carotid stays normal.','One of the two Doppler patterns of cerebral circulatory arrest.'],
-    ['All basal arteries: only small, sharp early systolic spikes, below 50 cm/s, and no flow for the rest of the cycle.','Extracranial ICA: oscillating flow.','The second Doppler pattern of cerebral circulatory arrest.'],
-    ['No signal in any basal artery, through both temporal windows and the transforaminal window.','Extracranial ICA: systolic spikes only; external carotid normal.','Absent signals count only if flow was recorded before through the same window, or if the extracranial arteries show the arrest pattern. Otherwise a poor bone window is the likelier cause.']][g-1];},
-  note:`Raised ICP: the PI rises on both sides as the diastolic flow falls; when the ICP reaches the diastolic pressure, the diastolic flow stops. A PI near 1.0 can be normal above 60 years (MCA 0.97, Martin et al. 1994), and the relation between PI and ICP varies: one study fitted ICP ≈ 10.9 × PI − 1.3 mmHg (Bellner et al. 2004). Read the PI as a trend, not as a pressure. Cerebral circulatory arrest in Switzerland (SAMW 2017): early systolic spikes below 50 cm/s or a biphasic signal with equal forward and backward components prove the arrest; an absent signal does not, because the bone window may be inadequate; the arrest must be shown on both sides, in the intracranial and the extracranial arteries, at a mean arterial pressure of at least 60 mmHg (children 45 mmHg) recorded in the report, by an experienced examiner; less reliable with an external ventricular drain or after craniectomy. Stage 1 to 2 values in the model are illustrative.`}});
+  note:`Vertebral waveform types I–V (SSCN course, Thalhammer 2023): I normal; II early systolic deceleration («bunny» sign); III backward part smaller than the forward part; IV backward part larger; V completely reversed. They are read in the V2 segment and shown here at the V4. Cause: stenosis or occlusion of the proximal subclavian artery or the brachiocephalic trunk before the vertebral origin, about four times more often on the left and mostly without symptoms; a systolic pressure difference between the arms of 10–15 mmHg already counts. A steal can also occur without a stenosis, with a dialysis fistula. Cuff test after Kliewer et al. 2000: 3–5 minutes above systolic pressure, then quick release. A steal syndrome needs symptoms too. Lesion side in the model = side of the subclavian lesion.`}});
 
 /* ---------- conditions added in 0.11 ---------- */
 // focal stenosis graded after Baumgartner et al. 1999 (peak systolic velocity, cm/s): the model factor is chosen so the
@@ -857,88 +787,52 @@ const BGPK={MCA:[185,245],ACA:[135,175],PCA:[120,165],BA:[110,158],VA:[115,140]}
 const stenF=(ref,g,pi)=>BGPK[ref][g-1]/(mRef(ref)*(1+pi*(1-SH.int.M)));
 function bgStenMods(ref,keyS,keyPost,g){g=g||2;const M={};M[keyS]={f:stenF(ref,g,.85),pi:.85,turb:g===2?.45:.25,rs:g===2?.45:.65};
   if(keyPost)M[keyPost]=g===2?{f:.75,sh:'damp',pi:.6,turb:.6}:{f:.95,turb:.3};return M;}
-const WNOTE_unused=(v,txt,lo,hi)=>`Grading by peak systolic velocity: ${txt} Baumgartner et al., Stroke 1999 (colour duplex, angle-corrected; widely used in Switzerland): ${v} &lt; 50 % from ${lo}, ≥ 50 % from ${hi} cm/s. Switch on <i>Measure</i> to read the peak.`;
-// one-sided distal V4 or basilar occlusion: the vessel in front of the clot ends blind, so it shows a high PI or to-and-fro flow (model)
-const stumpMd=g=>g===2?{f:.8,sh:'osc'}:{f:.5,pi:1/SH.int.M};
+// occlusion of the V4 before the PICA, or of the basilar: high resistance in front of the clot, no flow at the end of diastole (model)
+const stumpMd=()=>({f:.5,pi:1/SH.int.M});
 Object.assign(COND,{
  acaSten:{name:'ACA (A1) stenosis',kind:'path',
   mods:(a,g)=>Object.assign(bgStenMods('ACA','T:A1:'+a,null,g),{'T:ACoA:C':{f:g===2?6:3,sgn:a==='R'?-1:1,turb:.4}}),
   find:(a,g)=>[`${SW(a)} A1 at 60–75 mm (flow away from the probe): angle-corrected peak systolic velocity ${g===2?'155 cm/s or more: ≥ 50 % stenosis':'120–154 cm/s: < 50 % stenosis'}, with turbulence. Blind TCD meets the A1 at an angle and reads less: in this model about ${g===2?135:105} cm/s, which falls ${g===2?'below the ≥ 50 % threshold':'below the band'}. The thresholds are angle-corrected (TCCS): grade with angle correction.`,`${SW(opp(a))} A1 and both MCAs normal.`],
-  note:BGNOTE('ACA',120,155)+' With an open ACoA the other side can take over, so a stenosis may show few local signs; with an ICA occlusion a fast A1 is more often collateral flow (model reasoning).'},
+  note:BGNOTE('ACA',120,155)+' With an ICA occlusion a fast A1 is more often collateral flow (model reasoning).'},
  pcaSten:{name:'PCA (P1) stenosis',kind:'path',
   mods:(a,g)=>bgStenMods('PCA','T:P1:'+a,'T:P2:'+a,g),
   find:(a,g)=>[`${SW(a)} P1 at 60–75 mm, tilted dorsal (flow toward the probe): peak systolic velocity ${g===2?'145 cm/s or more: ≥ 50 % stenosis':'100–144 cm/s: &lt; 50 % stenosis'}, with turbulence.`,g===2?`${SW(a)} P2: slower, damped flow beyond the stenosis.`:`${SW(a)} P2 about normal.`,`${SW(opp(a))} PCA normal.`],
-  note:BGNOTE('PCA',100,145)+' With a good PCoA a P1 stenosis may show few local signs. A P1 occlusion shows only indirectly, for example by a faster PCoA (model reasoning).'},
- siphSten:{name:'Carotid siphon stenosis',kind:'path',
-  mods:(a,g)=>{g=g||1;const M={};const st={f:2.4,turb:.8,rs:.45},post={f:.85,turb:.6};
-    M['S:ICAx:'+a]={f:.75,pi:1.3};M['T:M1:'+a]={pi:.65};M['T:M2s:'+a]={pi:.65};M['T:M2i:'+a]={pi:.65};
-    if(g===1){M['O:C4:'+a]=st;M['O:C3:'+a]=Object.assign({},st,{f:2});M['O:C2:'+a]=post;M['O:OA:'+a]={sgn:-1,f:1.1,sh:'int',pi:.9};M['T:TICA:'+a]={f:.8,sh:'damp',pi:.6};}
-    else{M['O:C2:'+a]=st;M['T:TICA:'+a]={f:.9,turb:.7};M['T:A1:'+a]={turb:.5};}
-    return M;},
-  find:(a,g)=>{g=g||1;const L=[];
-    L.push(g===1?`${SW(a)} siphon (transorbital, 60–70 mm): fast, markedly disturbed flow in the parasellar part and the genu, below the ophthalmic origin.`:`${SW(a)} siphon: fast, disturbed flow in the supraclinoid part (flow away from the probe), above the ophthalmic origin.`);
-    L.push(g===1?`${SW(a)} ophthalmic artery: reversed, away from the probe: it behaves as with an ICA stenosis in the neck.`:`${SW(a)} ophthalmic artery: normal, because the stenosis lies beyond its origin.`);
-    L.push(g===1?`${SW(a)} terminal ICA: slower, damped flow beyond the stenosis.`:`${SW(a)} terminal ICA (temporal window): marked flow disturbance just beyond the stenosis.`);
-    L.push(`${SW(a)} extracranial ICA (submandibular): slower and more pulsatile than the other side. ${SW(a)} MCA: lower PI.`);return L;},
-  note:`No velocity thresholds are used: the angle to the siphon is unknown from the orbit and near 90° from the temple, so the model shows flow disturbance only. The ophthalmic artery tells the level: with a stenosis below its origin it reverses, as with a neck stenosis; above it, it stays normal. Very tight stenoses make the extracranial ICA slower and more pulsatile. Model values; Baumgartner gives no siphon criteria.`},
+  note:BGNOTE('PCA',100,145)+' A P1 occlusion shows only indirectly, for example by a faster PCoA (model reasoning).'},
  vaSten:{name:'Vertebral (V4) stenosis',kind:'path',
-  mods:(a,g)=>Object.assign(bgStenMods('VA','F:VAd:'+a,null,g),g===2?{['F:VAp:'+a]:{pi:1.1},'F:BAp:C':{f:.85,sh:'damp',pi:.65,turb:.4}}:{}),
+  mods:(a,g)=>Object.assign(bgStenMods('VA','F:VAd:'+a,null,g),g===2?{['F:VAp:'+a]:{pi:1.1},['F:VAq:'+a]:{pi:1.1},'F:BAp:C':{f:.85,sh:'damp',pi:.65,turb:.4}}:{}),
   find:(a,g)=>[`${SW(a)} vertebral, distal V4 at about 70–80 mm (flow away from the probe): angle-corrected peak systolic velocity ${g===2?'120 cm/s or more: ≥ 50 % stenosis':'90–119 cm/s: &lt; 50 % stenosis'}, with turbulence. Blind TCD meets the V4 at an angle and reads less: in this model about ${g===2?110:90} cm/s${g===2?', below the ≥ 50 % threshold':''}. The thresholds are angle-corrected (TCCS): grade with angle correction.`,g===2?`${SW(a)} vertebral before the stenosis more pulsatile. Near the vertebrobasilar junction (80–85 mm) the jet is still heard; the basilar beyond about 85 mm is slower and disturbed.`:'Basilar artery normal beyond the junction.',`${SW(opp(a))} vertebral normal.`],
   note:BGNOTE('vertebral',90,120)+' A normal velocity does not exclude a stenosis, because of variants and collaterals.'},
  baSten:{name:'Basilar stenosis',kind:'path',noSide:true,
   mods:(a,g)=>Object.assign(bgStenMods('BA','F:BAp:C','F:BAd:C',g),g===2?{'F:VA:R':{pi:1.1},'F:VA:L':{pi:1.1}}:{}),
   find:(a,g)=>[`Proximal basilar at 80–95 mm (flow away from the probe): peak systolic velocity ${g===2?'140 cm/s or more: ≥ 50 % stenosis':'100–139 cm/s: &lt; 50 % stenosis'}, with turbulence.`,g===2?'Distal basilar beyond 95 mm: slower, damped flow; both vertebrals somewhat more pulsatile.':'Distal basilar and both vertebrals normal.','Follow the basilar artery in small steps to 100 mm and beyond.'],
-  note:BGNOTE('basilar',100,140)+' A normal velocity does not exclude a stenosis.'},
+  note:BGNOTE('basilar',100,140)+' A basilar/vertebral index of 2 or more fits a stenosis, a lower one more flow (SSCN course, Inauen 2024, after Soustiel et al., Stroke 2002). A normal velocity does not exclude a stenosis.'},
  vaOcc:{name:'Vertebral (V4) occlusion',kind:'path',
-  mods:(a,g)=>({['F:VAd:'+a]:{wf:.0001},['F:VAp:'+a]:stumpMd(g),['F:PICA:'+a]:{f:1.3},['F:VA:'+opp(a)]:{f:1.35}}),
-  find:(a,g)=>[`${SW(a)} vertebral at 50–70 mm, before the occlusion: ${g===2?'to-and-fro flow, forward in systole and backward in diastole':'markedly raised pulsatility with no diastolic flow'}.`,`${SW(a)} vertebral beyond about 70 mm: no signal. The ${sw(a)} PICA can still fill and may be faster.`,`${SW(opp(a))} vertebral faster; basilar artery normal: it is fed from the ${sw(opp(a))} side.`],
-  note:'In front of an occlusion the vertebral ends blind: the pulsatility rises, up to to-and-fro flow, while the other vertebral carries the basilar inflow. Hypoplasia alone does not explain to-and-fro flow. A normal vertebral signal does not exclude an occlusion beyond the PICA. Model values.'},
+  // g 1 before the PICA: no diastole, no signal beyond it; g 2 beyond the PICA: slower with diastole (model values)
+  mods:(a,g)=>Object.assign({['F:VAd:'+a]:{wf:.0001},['F:VA:'+opp(a)]:{f:1.35}},g===2?{['F:VAp:'+a]:{f:.42,pi:1.3},['F:VAq:'+a]:{f:.42,pi:1.3}}:{['F:VAp:'+a]:stumpMd(),['F:VAq:'+a]:{wf:.0001},['F:PICA:'+a]:{wf:.0001}}),
+  find:(a,g)=>g===2?[`${SW(a)} vertebral at 50–65 mm: slower than the other side, but with flow in diastole, because it still drains into the PICA.`,`${SW(a)} vertebral beyond about 70 mm: no signal. The ${sw(a)} PICA is open.`,`${SW(opp(a))} vertebral faster, at least 1.4 times the mean velocity of the ${sw(a)} one; basilar artery normal: it is fed from the ${sw(opp(a))} side.`]
+    :[`${SW(a)} vertebral at 50–60 mm: flow in systole only, no flow at the end of diastole.`,`${SW(a)} vertebral beyond about 70 mm and the ${sw(a)} PICA: no signal.`,`${SW(opp(a))} vertebral faster; basilar artery normal: it is fed from the ${sw(opp(a))} side.`],
+  note:'The waveform in front of the occlusion depends on the PICA. Occlusion before the PICA: the systolic peak is preserved and the end-diastolic velocity is zero (Saito et al. 2004); in the neck, too, the waveform is of high resistance without diastolic flow (review, Psychogios et al. 2020). Occlusion beyond the PICA: mean velocity below 18 cm/s, and the other side at least 1.4 times as fast (duplex, 128 patients, 12 of them with this occlusion; Saito et al. 2004). Mean velocity, side ratio and diameter ratio are also the measures named in a newer review (Takekawa et al. 2022). A narrow vertebral artery can be as slow; a diameter ratio of 1.4 or more between the sides fits a narrow one (Saito et al. 2004). The thresholds come from duplex and not from blind TCD at the V4. Model values.'},
  baOcc:{name:'Basilar occlusion',kind:'path',noSide:true,
-  mods:(a,g)=>{const sm=stumpMd(g);return {'F:VA:R':sm,'F:VA:L':sm,'F:BAp:C':Object.assign({},sm,{f:sm.f*.8}),'F:BAd:C':{wf:.0001},'F:PICA:R':{f:1.3},'F:PICA:L':{f:1.3},
+  mods:()=>{const sm=stumpMd();return {'F:VA:R':sm,'F:VA:L':sm,'F:BAp:C':Object.assign({},sm,{f:sm.f*.8}),'F:BAd:C':{wf:.0001},'F:PICA:R':sm,'F:PICA:L':sm,
     'T:PCoA:R':{f:6,wf:3,rs:1.6},'T:PCoA:L':{f:6,wf:3,rs:1.6},'T:P1:R':{sgn:-1,f:.6},'T:P1:L':{sgn:-1,f:.6},'T:BAtip:C':{f:.3,wf:.3}};},
-  find:(a,g)=>[`Both vertebrals: ${g===2?'to-and-fro flow':'markedly raised pulsatility with no diastolic flow'}, compared with the anterior circulation.`,'Proximal basilar the same; beyond about 95 mm no signal.','Temporal windows: both PCoAs open and fed from the front; P1 runs backward toward the basilar tip. Normal PCAs without such PCoA flow argue against a basilar occlusion.'],
-  note:'No flow in the basilar beyond the clot; the vertebrals in front of it end blind and turn pulsatile or to-and-fro; the PCAs are fed from the front through the PCoAs, so the P1 runs backward toward the basilar tip. With contrast TCCS, Koga et al. 2002 showed absent proximal basilar flow and, with a proximal occlusion, reversed distal basilar flow through collaterals. Model values.'}});
+  find:()=>['Both vertebrals: high resistance, no flow at the end of diastole.','Proximal basilar the same; beyond about 95 mm no signal.','Temporal windows: both PCoAs open and fed from the front; P1 runs backward toward the basilar tip.'],
+  note:'A raised pulsatility or resistance index of the neck vertebrals helps to recognise a stenosis or occlusion of the basilar artery (review, Takekawa et al. 2022). An unremarkable Doppler does not exclude it: abnormal vertebral spectra in the neck (V2) detected a stenosis or occlusion of the vertebral or basilar arteries with a sensitivity of 56 % and a specificity of 96 % (182 patients, MR angiography; Lee et al. 2023). Narrow vertebrals show high resistance more often, even without a stenosis (Lee et al. 2023). In this model both vertebrals are always abnormal, and the PCAs are fed from the front through the PCoAs, so the P1 runs backward. Model values.'}});
 
 /* ---------- condition added in 0.12: hyperperfusion after carotid revascularisation (Dalman et al. 1999; Ogasawara et al. 2005) ---------- */
+// velocity against the other side: +40 % (below 50 %) or clearly over 50 %, with the mean kept below 120 cm/s (model choice)
+const hypF=g=>g===2?Math.min(1.7,115/mRef('MCA')):1.4;
 Object.assign(COND,{
  hypPost:{name:'Hyperperfusion after carotid revascularisation',kind:'path',
-  mods:(a,g)=>{const f=(g||2)===2?2.2:1.4,u=x=>({f:1+(f-1)*x,pi:.62});return {['T:M1:'+a]:{f,pi:.6},['T:M2s:'+a]:u(.95),['T:M2i:'+a]:u(.95),['T:A1:'+a]:u(.6),['T:TICA:'+a]:u(.85),
+  mods:(a,g)=>{const f=hypF(g||2),u=x=>({f:1+(f-1)*x,pi:.62});return {['T:M1:'+a]:{f,pi:.6},['T:M2s:'+a]:u(.95),['T:M2i:'+a]:u(.95),['T:A1:'+a]:u(.6),['T:TICA:'+a]:u(.85),
     ['S:ICAx:'+a]:{f,pi:.6},['O:C4:'+a]:u(.85),['O:C3:'+a]:u(.85),['O:C2:'+a]:u(.85)};},
-   find:(a,g)=>{g=g||2;return [`${SW(a)} MCA: velocity about ${g===2?120:40} % above the value before the operation (here the ${sw(opp(a))} side stands in for it), with a lower PI. ${g===2?'More than doubled: the TCD criterion for hyperperfusion.':'Below doubling: not yet the TCD criterion for hyperperfusion.'}`,
-    `${SW(a)} extracranial ICA (submandibular) faster to the same degree, so the MCA/ICA index stays well below 3: more flow, not a stenosis or vasospasm.`,
+   find:(a,g)=>{g=g||2;return [`${SW(a)} MCA: mean velocity about ${Math.round((hypF(g)-1)*100)} % above the ${sw(opp(a))} side, with a lower PI. ${g===2?'Without a value from before the operation, 50 % or more above the other side counts as hyperperfusion.':'Less than 50 % above the other side: faster, but not yet hyperperfusion. A rise of 20–40 % over the value before the operation is usual for some hours.'}`,
+    `${SW(a)} extracranial ICA (submandibular) faster to the same degree, so the MCA/ICA index stays below 3: more flow, not a stenosis or vasospasm.`,
     `${SW(a)} ophthalmic artery: normal again; the collateral flow of before the operation has gone.`,`${SW(opp(a))} side normal.`];},
-  note:`After carotid endarterectomy a rise of the MCA velocity (or the PI) of more than 100 % over the value before clamping is the TCD criterion for hyperperfusion (Dalman et al. 1999); Ogasawara et al. 2005 found 2.0–2.2 times the pre-clamping velocity as the cut-off. Hyperperfusion can lead to a syndrome with ipsilateral headache, seizures or intracerebral haemorrhage. In the model the other side stands in for the value before the operation.`}});
+  note:`Hyperperfusion on TCD (SSCN course, Inauen 2024): a rise of 100 % or more over the value before the operation (Dalman et al. 1999; Ogasawara et al. 2005: 2.0–2.2 times); without that value, 50 % or more above the other side, as in this model; MCA/ICA index below 3; a higher one points to a stenosis instead. The other side is a stand-in only: it can be abnormal itself, so measure before the operation. In some patients the rise is severe, more than 100–200 % over the value before the operation: the velocity is highest on days 3–4 after the operation, steady by the end of the first week and raised for 1–2 weeks. Repeat the examination, above all with high blood pressure. Hyperperfusion can lead to a syndrome with ipsilateral headache, seizures or intracerebral haemorrhage.`}});
 
-/* ---------- conditions added in 0.13: AV malformation, moyamoya, vasculitis ---------- */
-Object.assign(COND,{
- avm:{name:'AV malformation (MCA feeder)',kind:'path',
-  mods:(a,g)=>{const L=(g||2)===2,f=L?2.4:1.4,pi=L?.42:.62,u=x=>({f:1+(f-1)*x,pi,turb:L?.35:.15});
-    return {['T:M1:'+a]:{f,pi,turb:L?.45:.2},['T:M2s:'+a]:u(1.05),['T:M2i:'+a]:u(.6),['T:TICA:'+a]:u(.8),['S:ICAx:'+a]:{f:1+(f-1)*.7,pi:L?.5:.65},['O:C4:'+a]:u(.7),['O:C3:'+a]:u(.7),['O:C2:'+a]:u(.7)};},
-  find:(a,g)=>{const L=(g||2)===2;return [`${SW(a)} MCA (feeder): mean velocity ${L?'more than twice':'about 40 % above'} the ${sw(opp(a))} side, with a ${L?'very low':'lower'} PI${L?' and turbulence':''}.`,
-    `${SW(a)} extracranial ICA and siphon faster too: more blood flows through the shunt, so the MCA/ICA ratio stays near 2.`,
-    `CO₂ test on the ${sw(a)} MCA: ${L?'hardly any fall with hyperventilation: the AVM is not under autoregulation':'a smaller fall with hyperventilation than on the other side'}. A stenosis would keep its normal reaction.`,`${SW(opp(a))} side normal.`];},
-  note:`In the feeders of an AV malformation flow is high and resistance low: high velocity, low PI and turbulence, and the ICA upstream is fast too. The CO₂ reactivity of the feeders is markedly reduced (De Salles &amp; Manchola 1994), unlike a stenosis, which keeps its reaction. Model values.`},
- moya:{name:'Moyamoya',kind:'path',noSide:true,
-  mods:()=>{const M={};for(const sd of ['R','L'])Object.assign(M,{['T:TICA:'+sd]:{f:.35,wf:.25,turb:.6},['T:M1p:'+sd]:{f:1.2,turb:1,rs:.6},['T:M1s:'+sd]:{f:.75,turb:.5},['T:M1d:'+sd]:{f:.6,sh:'damp',pi:.55},['T:M2s:'+sd]:{f:.6,sh:'damp',pi:.55},['T:M2i:'+sd]:{f:.6,sh:'damp',pi:.55},['T:A1:'+sd]:{f:.8,turb:.8},
-    ['S:ICAx:'+sd]:{f:.6,pi:1.3},['O:C2:'+sd]:{f:.7,sh:'damp',pi:.6}});return M;},
-  find:()=>['Both terminal ICAs (carotid T, 60–65 mm): weak, disturbed signal: high-grade narrowing or occlusion on both sides.','At the M1 origin a mixed picture: signals of many different velocities and directions that belong to no single large vessel (the moyamoya network).','Distal M1 and M2 again clearly seen on both sides, but with lower velocity and lower pulsatility.','Both extracranial ICAs (submandibular): slower and more pulsatile than normal.'],
-  note:`Moyamoya: progressive narrowing or occlusion of both terminal ICAs (carotid T), with a network of small collaterals at the base of the brain. In the model the carotid T is weak and disturbed, the M1 origin shows a mix of velocities and directions, and the distal M1 is slower and less pulsatile. Similar collateral networks occur with other slowly developing occlusions. Model values.`},
- vasc:{name:'Cerebral vasculitis (multifocal stenoses)',kind:'path',noSide:true,
-  mods:()=>Object.assign({},bgStenMods('MCA','T:M1s:R','T:M1d:R',1),bgStenMods('MCA','T:M1s:L','T:M1d:L',2),bgStenMods('ACA','T:A1:L',null,2),bgStenMods('PCA','T:P1:R','T:P2:R',1)),
-  find:()=>['Several stenoses on both sides, in more than one arterial territory:','Right M1 at about 50–55 mm: peak systolic velocity 155–219 cm/s, &lt; 50 %. Left M1: 220 cm/s or more, ≥ 50 %, with damped flow beyond.','Left A1: angle-corrected peak 155 cm/s or more (≥ 50 % after Baumgartner); blind TCD reads about 17 % less here. Right P1: 100–144 cm/s (&lt; 50 % after Baumgartner).','Both extracranial ICAs normal, so the MCA/ICA index is above 3: stenosis, not hyperaemia.'],
-  note:`Stenoses graded by peak velocity after Baumgartner et al. 1999. When vasculitis involves the large basal arteries, ultrasound can show stenoses in several territories and, above all, follow them; the diagnosis rests on imaging, laboratory and clinical findings. Differentials include atherosclerosis, dissection, reversible cerebral vasoconstriction, moyamoya and partly recanalised emboli. Model values.`}});
-
-/* ---------- condition added in 0.14: right-to-left shunt ---------- */
-Object.assign(COND,{
- rls:{name:'Right-to-left shunt (PFO)',kind:'path',noSide:true,
-  mods:()=>({}),
-   find:(a,g)=>{g=g||2;return ['All arteries normal: the shunt shows only with the bubble test (under «Tools and tests», below the view), recorded from one MCA; recording both MCAs is more sensitive.',
-    ['','With Valsalva: 1–10 microembolic signals. At rest none.','With Valsalva: more than 10 signals, still countable. At rest none or single ones.','With Valsalva: a curtain of signals that can no longer be counted. At rest single ones.','A curtain with Valsalva and more than 10 signals at rest too: the shunt is open without strain.'][g],
-    'Microembolic signals are short, at least 3 dB brighter than the surrounding flow signal and run in one direction (consensus criteria, Ringelstein et al. 1998).','The Valsalva strain starts 5 s after the injection and lasts 10 s; a fall of the velocity while straining shows that it works (Jauss &amp; Zanette 2000).'];},
-  note:`Consensus after Jauss &amp; Zanette 2000: 9 ml saline and 1 ml air mixed between two syringes and given as a bolus into a cubital vein, patient lying; Valsalva from 5 s after the injection for 10 s. Categories in one MCA: 0 (negative), 1–10, more than 10 without a curtain, curtain (with both MCAs: 1–20, more than 20), judged separately at rest and with Valsalva. A cut-off for a clinically relevant shunt is not set. The passage to the MCA takes about 11 s through a cardiac and about 14 s through a pulmonary shunt, so the times overlap. Signal criteria: Ringelstein et al. 1998.`}});
-const GNAME={postRec:g=>['','hyperperfusion','residual stenosis','reocclusion'][g],tandem:g=>g===2?'carotid T':'tandem (ICA + M1)',vaso:g=>['','grey zone, lower','grey zone, upper','mean 200 cm/s or more','with raised ICP'][g]+(S.mode==='cases'?'':', day '+vDay()),mcaSten:g=>g===2?'≥ 50 %':'< 50 %',icaSten:g=>['','70 %','80 %','90 %'][g],sstl:g=>['','type 1','type 2','type 3','type 4','completely reversed'][g],icp:g=>['','PI raised','diastolic flow lost','oscillating flow','systolic spikes','no signal'][g],
-  acaSten:g=>g===2?'≥ 50 %':'< 50 %',icaOcc:g=>['','reserve normal','reserve reduced','reserve exhausted'][g],hypPost:g=>g===2?'more than doubled (+120 %)':'below doubling (+40 %)',avm:g=>g===2?'large':'small',rls:g=>['','1–10 signals','more than 10 signals','curtain','curtain, signals at rest too'][g],pcaSten:g=>g===2?'≥ 50 %':'< 50 %',vaSten:g=>g===2?'≥ 50 %':'< 50 %',baSten:g=>g===2?'≥ 50 %':'< 50 %',
-  siphSten:g=>g===2?'above the ophthalmic origin':'below the ophthalmic origin',vaOcc:g=>g===2?'to-and-fro flow':'no diastole',baOcc:g=>g===2?'to-and-fro flow':'no diastole'};
+const GNAME={postRec:g=>['','hyperperfusion','residual stenosis','reocclusion'][g],tandem:g=>g===2?'carotid T':'tandem (ICA + M1)',vaso:g=>['','possible (mean 120–159)','relevant (mean 160–199)','severe (mean ≥ 200)'][g]+(S.mode==='cases'?'':', day '+vDay()),mcaSten:g=>g===2?'≥ 50 %':'< 50 %',icaSten:g=>['','70 %','80 %','90 %'][g],sstl:g=>['','type I (normal waveform)','type II','type III','type IV','type V (reversed)'][g],
+  acaSten:g=>g===2?'≥ 50 %':'< 50 %',icaOcc:g=>['','reserve normal','reserve reduced','reserve exhausted'][g],hypPost:g=>g===2?'50 % or more above the other side':'less than 50 % above the other side',pcaSten:g=>g===2?'≥ 50 %':'< 50 %',vaSten:g=>g===2?'≥ 50 %':'< 50 %',baSten:g=>g===2?'≥ 50 %':'< 50 %',
+  vaOcc:g=>g===2?'beyond the PICA':'before the PICA'};
 const condName=c=>{const C=COND[c.id],gn=GNAME[c.id]&&c.g!=null?GNAME[c.id](c.g):'';return C.name+(gn?', '+gn:'')+(C.noSide||c.id==='normal'?'':', '+sw(c.aff));};
 const condNow=()=>S.mode==='cases'?(S.cs?{id:S.cs.id,aff:S.cs.aff,g:S.cs.g}:null):S.mode==='identify'?null:S.exCond;
 function applyCond(){const c=condNow();S.cond=c&&c.id!=='normal'?c:null;const map=S.cond?COND[S.cond.id].mods(S.cond.aff,S.cond.g):{};
@@ -985,7 +879,7 @@ function mmLabels(){MMLAB=[];const [a,b]=W().md,q0=GL()*WQ()/(2.2*(W().INORM||9)
     if(nm&&cur&&cur.nm===nm&&cur.r1===r-1){cur.r1=r;cur.d1=d;}else{if(cur)MMLAB.push(cur);cur=nm?{nm,r0:r,r1:r,d0:d,d1:d,dir:best.c>0?1:-1}:null;}}
   if(cur)MMLAB.push(cur);MMLAB=MMLAB.filter(x=>x.r1-x.r0>=2);}
 const sigOf=g=>g.reduce((s,o)=>s+o.W*Math.abs(o.c),0)*GL()*WQ();
-function summarize(g){const r=summarize0(g);if(r.none||(!VMR&&!BT))return r;const k=(VMR?vmrF(VES(r.main.vi),S.t):1)*(BT?bubF(S.t):1);if(k===1)return r;
+function summarize(g){const r=summarize0(g);if(r.none||!VMR)return r;const k=vmrF(VES(r.main.vi),S.t);if(k===1)return r;
   return Object.assign({},r,{vm:r.vm*k,pk:r.pk*k,edv:r.edv*k,vb:r.vb*k,twv:r.twv&&r.twv*k,awv:r.awv&&r.awv*k});}
 function summarize0(g){
   if(!g.length||sigOf(g)<0.12)return {none:true};
@@ -999,7 +893,7 @@ function summarize0(g){
   bt=fast(bt);ba=fast(ba);
   const main=dir==='away'?ba:(bt||ba),v=VES(main.o.vi),vb=vOf(main),sh=shOf(v),twv=bt&&tw>0.3*mx?vOf(bt):null,awv=ba&&aw>0.3*mx?vOf(ba):null;
   // flow that reverses within the beat: the mean is the net (signed) mean; the PI is not defined when the net mean is about zero
-  if(sh.abs){const am=Math.abs(vb*sh.M),pk=vb*sh.P,edv=vb*sh.L[960],hid=sh.osc&&Math.abs(vb*sh.N)<WFV();return {dir:sh.osc&&!hid?'both':dir,osc:!!sh.osc&&!hid,wfHid:hid,vm:am,pk,edv,pi:am>=3?(pk-edv)/am:null,vb,twv,awv,main:main.o};}
+  if(sh.abs){const am=Math.abs(vb*sh.M),pk=vb*sh.P,edv=vb*sh.L[960],hid=sh.osc&&Math.abs(vb*sh.N)<WFV();return {dir:sh.osc&&!hid?'both':dir,osc:!!sh.osc&&!hid,wfHid:hid,vm:am,pk,edv,pi:am>=3&&sh.M>0?(pk-edv)/am:null,vb,twv,awv,main:main.o};}
   const vm=vb,edv0=edvOf(v,vm),pk=edv0+piOf(v)*vm,wc=edv0>0&&edv0<WFV(),edv=wc?0:edv0; // a wall filter above the end-diastolic shift cuts the diastole
   return {dir,vm,pk,edv,pi:(pk-edv)/vm,wfCut:wc,vb,twv,awv,main:main.o};
 }
@@ -1030,7 +924,7 @@ const hasA=(g,k,sd,min)=>g.some(e=>e.v.k===k&&(sd==null||e.v.side===sd)&&e.share
 const TARGETS={
  temporal:[
   {id:'M1',name:'MCA (M1)',hint:'45–65 mm, toward the probe, slightly frontal',test:g=>hasT(g,'M1',true,0.55)},
-  {id:'M2',name:'MCA (M2)',hint:'30–45 mm, frontal, shallower than M1',test:g=>hasT(g,'M2s',true,0.5)||hasT(g,'M2i',true,0.5)},
+  {id:'M2',name:'MCA (M2)',hint:'30–40 mm, frontal, shallower than M1',test:g=>hasT(g,'M2s',true,0.5)||hasT(g,'M2i',true,0.5)},
   {id:'BIF',name:'MCA/ACA bifurcation',hint:'about 60–65 mm, frontal: flow toward and away at once',test:g=>hasT(g,'M1',true,0.2)&&hasT(g,'A1',true,0.2)},
   {id:'TICA',name:'Terminal ICA',hint:'60–65 mm, toward the probe, little tilt',test:g=>hasT(g,'TICA',true,0.5)},
   {id:'A1',name:'ACA (A1)',hint:'60–75 mm, away from the probe, frontal',test:g=>hasT(g,'A1',true,0.55)},
@@ -1038,18 +932,18 @@ const TARGETS={
   {id:'P2',name:'PCA (P2)',hint:'about 60 mm, away from the probe, more dorsal',test:g=>hasT(g,'P2',true,0.55)},
   {id:'cA1',name:'Contralateral ACA (A1)',hint:'beyond the midline, 75–85 mm, toward the probe',test:g=>hasT(g,'A1',false,0.5)}],
  foraminal:[
-  {id:'VA_R',name:'Right vertebral (V4)',hint:'60–80 mm, away from the probe, tilted to the right',test:g=>hasA(g,'VA','R',0.55)},
-  {id:'VA_L',name:'Left vertebral (V4)',hint:'60–80 mm, away from the probe, tilted to the left',test:g=>hasA(g,'VA','L',0.55)},
+  {id:'VA_R',name:'Right vertebral (V4)',hint:'about 55–80 mm in this model, away from the probe, tilted to the right',test:g=>hasA(g,'VA','R',0.55)},
+  {id:'VA_L',name:'Left vertebral (V4)',hint:'about 55–80 mm in this model, away from the probe, tilted to the left',test:g=>hasA(g,'VA','L',0.55)},
   {id:'BAp',name:'Basilar, proximal',hint:'80–95 mm, away from the probe, midline',test:g=>hasA(g,'BAp',null,0.55)},
   {id:'BAd',name:'Basilar, distal',hint:'95–110 mm, away from the probe, midline',test:g=>hasA(g,'BAd',null,0.55)}],
  submand:[
   {id:'ICAx',name:'Extracranial ICA',hint:'about 50 mm, away from the probe, low-resistance waveform',test:g=>hasA(g,'ICAx',null,0.55)},
   {id:'ECA',name:'External carotid',hint:'a few mm further forward than the ICA, away from the probe, low end-diastolic flow',test:g=>hasA(g,'ECA',null,0.55)}],
  orbital:[
-  {id:'OA',name:'Ophthalmic artery',hint:'40–60 mm, toward the probe, high-resistance waveform',test:g=>hasA(g,'OA',null,0.55)},
-  {id:'C4',name:'Siphon C4 (parasellar)',hint:'60–75 mm, toward the probe, tilted down',test:g=>hasA(g,'C4',null,0.55)},
+  {id:'OA',name:'Ophthalmic artery',hint:'40–50 mm, toward the probe, high-resistance waveform',test:g=>hasA(g,'OA',null,0.55)},
+  {id:'C4',name:'Siphon C4 (parasellar)',hint:'from about 60 mm, toward the probe, tilted down',test:g=>hasA(g,'C4',null,0.55)},
   {id:'C3',name:'Siphon C3 (genu)',hint:'about 60–65 mm, flow toward and away at once',test:g=>g.filter(e=>e.v.k==='C3').reduce((a,e)=>a+e.share,0)>=0.4&&!g.some(e=>e.v.k==='OA')&&g.some(e=>/^C[234]$/.test(e.v.k)&&e.c>0.2)&&g.some(e=>/^C[234]$/.test(e.v.k)&&e.c<-0.2)},
-  {id:'C2',name:'Siphon C2 (supraclinoid)',hint:'60–75 mm, away from the probe, tilted up',test:g=>hasA(g,'C2',null,0.55)}]};
+  {id:'C2',name:'Siphon C2 (supraclinoid)',hint:'from about 60 mm, away from the probe, tilted up',test:g=>hasA(g,'C2',null,0.55)}]};
 const bkey=()=>S.wnd==='temporal'?S.side:'X';
 function computeBest(){
   const w=W(),saved=G,firstCB=!Object.keys(w.CB).length,k0=bkey();if(w.BEST[k0]&&!firstCB)return;NOMOD=true;
@@ -1453,7 +1347,6 @@ function sCol(data,w,c,t){
     let u=rnd();if(u<1e-6)u=1e-6;let u2=rnd();if(u2<1e-6)u2=1e-6;
     const val=(I/(W().INORM||9))*gl*wq*(0.62+0.38*(-Math.log(u)))+0.008*gl*(-Math.log(u2));
     colTmp[y]=Math.log(1+10*val)/Math.log(11);}
-  if(BT&&visible){const e=mesAt(t),m=pos>-neg?pos:neg;if(e&&Math.abs(m)>5){const lo=Math.abs(m)*.12,hi=Math.abs(m)*(1.02+.1*e.k);for(let y=0;y<h;y++){const v=VMAX*((BASEY-ST)-y)/((BASEY-ST)-4);if(v*m>0&&Math.abs(v)>=lo&&Math.abs(v)<=hi)colTmp[y]=Math.max(colTmp[y],1.5+e.k);}}}
   const grey=S.cmap==='grey';
   for(let y=0;y<h;y++){const sm=0.25*(colTmp[y>0?y-1:y]+colTmp[y<h-1?y+1:y])+0.5*colTmp[y];
     let s=0.55*sm+0.45*lastCol[y];lastCol[y]=s;s=clamp(s,0,1);const k=(y*w+c)*4;
@@ -1564,65 +1457,79 @@ const SAVEOPTS={temporal:[['M1','MCA M1'],['M2','MCA M2'],['BIF','MCA/ACA bifurc
   foraminal:[['VA_R','Right vertebral V4'],['VA_L','Left vertebral V4'],['BAp','Basilar, proximal'],['BAd','Basilar, distal']],
   orbital:[['OA','Ophthalmic artery'],['C4','Siphon C4 (parasellar)'],['C3','Siphon C3 (genu)'],['C2','Siphon C2 (supraclinoid)']],
   submand:[['ICAx','Extracranial ICA'],['ECA','External carotid']]};
-/* MCA/ICA (Lindegaard) index with peak systolic velocities: above 3 stenosis or spasm (Soustiel et al. 2002; Connolly et al. 2018) */
-const lrOf=sd=>{const m=REP[sd].M1,i=REP[sd].ICAx;return m&&i&&i.pk>=15&&m.pk>=15&&!i.osc&&!m.osc?m.pk/i.pk:null;};
-const lrTxt=v=>v==null?'–':v.toFixed(1)+(v<=3?' · 3.0 or below':' · > 3.0, stenosis or spasm');
+/* MCA/ICA (Lindegaard) index with peak systolic velocities: below 3 more flow when the MCA is fast, 3 to 6 stenosis or spasm, above 6 severe (ACR-AIUM practice parameter 2023, means; above 3 also with peaks, Connolly et al. 2018); a mild stenosis or spasm can stay below 3 (model) */
+const lrOf=sd=>{const m=REP[sd].M1,i=REP[sd].ICAx;return m&&i&&i.pk>=15&&m.pk>=15&&!i.osc&&!m.osc?Math.round(m.pk/i.pk*10)/10:null;};
+const mcaFast=m=>m.pk>=155||m.vm>=120;
+// index of 3 or more while the MCA itself is not fast (peak below 155 and mean below 120 cm/s): caution, a slow ICA raises it too (rule of this tool; the ICA is also slower in MCA spasm, Lindegaard et al. 1989)
+const repAge=()=>REP.P&&REP.P.age!=null?REP.P.age:S.age;
+const lrCaut=sd=>{const v=lrOf(sd),m=REP[sd].M1;return v!=null&&v>=3&&!mcaFast(m);};
+// extracranial ICA below 50 cm/s and more than 30 % slower than the other side: flag of this tool (50 cm/s: poststenotic, Arning et al. 2010)
+const icaLow=sd=>{const i=REP[sd].ICAx,o=REP[opp(sd)].ICAx;return !!i&&!!o&&i.pk!=null&&o.pk!=null&&!i.osc&&!o.osc&&i.pk<50&&i.pk<0.7*o.pk;};
+const lrTxt=sd=>{const v=lrOf(sd);return v==null?'–':v.toFixed(1)+(lrCaut(sd)?' · 3 or more, caution: MCA not fast':v<3?' · below 3':v<=6?' · 3 to 6, stenosis or spasm':' · above 6, severe stenosis or spasm');};
 let REP={R:{},L:{},M:{},F:{}};
 try{const r=JSON.parse(localStorage.getItem('tcdx-report2')||'null');if(r&&r.R&&r.L&&r.M)REP=r;}catch(e){}
-if(!REP.F)REP.F={}; // 0.20 (review point 9): findings beyond the readings: windows not insonable, TIBI grade, CO2 test, bubble test
+if(!REP.F)REP.F={}; // 0.20 (review point 9): findings beyond the readings: windows not insonable, TIBI grade, breath-holding test
 const saveRep=()=>{try{localStorage.setItem('tcdx-report2',JSON.stringify(REP));}catch(e){}};
 function slotFor(lab){if(lab==='VA_R')return ['R','VA'];if(lab==='VA_L')return ['L','VA'];if(lab==='BAp'||lab==='BAd')return ['M',lab];return [S.side,lab];}
-function storeReading(lab,act,r){const [sd,k]=slotFor(lab);REP[sd][k]={lab,act,depth:S.depth,dir:r.dir,vm:r.vm,pk:r.pk,pi:r.pi,osc:!!r.osc,wnd:S.wnd};saveRep();renderReport();}
+// 0.27.3: a report belongs to one examination (condition, grade, day, side and age, or one case). The first reading of another
+// examination keeps the earlier report under «Compare examinations» and starts a new one.
+const NOREP=()=>({R:{},L:{},M:{},F:{}});
+const repN=()=>Object.keys(REP.R).length+Object.keys(REP.L).length+Object.keys(REP.M).length+(REP.F.co2?1:0);
+function repOwner(){if(S.mode==='cases'&&S.cs)return {key:'case|'+S.cs.id+'|'+S.cs.aff+'|'+S.cs.g+'|'+S.csN,label:'Case '+S.csN,age:S.age};
+  if(S.mode==='identify')return {key:'quiz',label:'Identify',age:S.age};
+  const c=S.exCond;return {key:[c?c.id:'normal',c&&!noSide(c.id)?c.aff:'',c&&c.g!=null?c.g:'',c&&c.id==='vaso'?vDay():'',S.age].join('|'),label:c?condName(c):'Normal study',age:S.age};}
+function keepRep(name,auto){const cur=CMP!=null?SAVED[CMP]:null,d=new Date();SAVED.push({name,auto:!!auto,when:d.toLocaleDateString()+' '+d.toTimeString().slice(0,5),age:repAge(),rep:JSON.parse(JSON.stringify(REP))});
+  for(const [t,mx] of [[true,2],[false,6]])while(SAVED.filter(o=>!!o.auto===t).length>mx)SAVED.splice(SAVED.findIndex(o=>!!o.auto===t),1); // automatic ones never push out those kept by hand
+  CMP=cur&&SAVED.includes(cur)?SAVED.indexOf(cur):null;saveSaved();}
+function repFresh(){if(!repN())return '';const nm=REP.P?REP.P.label:'Earlier report',k=REP.K;if(!k)keepRep(nm,true);REP=NOREP();if(k)return ' A new report has begun; the earlier one was already kept.';return ` The earlier report («${nm}») is kept under «Compare examinations».`;}
+function repSwitch(){const o=repOwner();let m='';if(repN()&&(!REP.P||REP.P.key!==o.key))m=repFresh();if(!REP.P)REP.P=o;else if(REP.P.key!==o.key){REP=NOREP();REP.P=o;}REP.K=false;return m;}
+let REPNOTE='';
+function storeReading(lab,act,r){REPNOTE=repSwitch();const [sd,k]=slotFor(lab);REP[sd][k]={lab,act,depth:S.depth,dir:r.dir,vm:r.vm,pk:r.pk,pi:r.pi,osc:!!r.osc,wnd:S.wnd};saveRep();renderReport();}
 // automatic pattern flags: unexpected direction, Baumgartner PSV ranges, side difference > 30 %, Lindegaard band
 const EXPDIR={M1:'toward',M2:'toward',TICA:'toward',A1:'away',P1:'toward',P2:'away',VA:'away',BAp:'away',BAd:'away',OA:'toward',C4:'toward',C2:'away',ICAx:'away',ECA:'away'};
 const BGV={M1:'MCA',M2:'MCA',A1:'ACA',P1:'PCA',P2:'PCA',BAp:'BA',BAd:'BA',VA:'VA'},BGT={MCA:[155,220],ACA:[120,155],PCA:[100,145],BA:[100,140],VA:[90,120]};
-/* intracranial stenosis criteria (peak systolic velocity, cm/s): all after Baumgartner et al. 1999 (BGT);
-   WCR (second grading scale) is empty since 0.27. */
-const WCR={};
-const wGrade=(ref,pk)=>{const c=WCR[ref];if(!c)return null;let i=-1;c.t.forEach((t,j)=>{if(pk>=t)i=j;});return i<0?null:c.n[i];};
-const BGTXT=bg=>`Baumgartner 1999 (colour duplex, angle-corrected; widely used in Switzerland): &lt; 50 % from ${BGT[bg][0]}, ≥ 50 % from ${BGT[bg][1]} cm/s`;
+/* intracranial stenosis criteria (peak systolic velocity, cm/s): all after Baumgartner et al. 1999 (BGT). */
+// cosine of the best angle in blind TCD where it matters (A1, V4)
+const ANGF={ACA:.83,VA:.84};
 function repFlags(){const out=[],nm=k=>(ROWS.find(r=>r[0]===k)||[,k])[1],SN={R:'Right ',L:'Left ',M:''};
   for(const sd of ['R','L','M'])for(const [k,r] of Object.entries(REP[sd])){let n0=nm(k);if(SN[sd]&&/^[A-Z][a-z]/.test(n0))n0=n0[0].toLowerCase()+n0.slice(1);const who=SN[sd]+n0;
-    if(r.pk!=null&&BGV[k]){const bg=BGV[k],[lo,hi]=BGT[bg],w=wGrade(bg,r.pk),bt=r.pk>=hi?'≥ 50 %':'< 50 %';const ang=(bg==='ACA'||bg==='VA')&&r.pk>=lo*0.75;if(r.pk>=lo||ang)out.push(`${who}: peak systolic ${Math.round(r.pk)} cm/s, ${r.pk>=hi?'≥ '+hi+': ≥ 50 % stenosis range':r.pk>=lo?'≥ '+lo+': < 50 % stenosis range':'below '+lo+' cm/s'} (Baumgartner)${ang?'. The criteria are angle-corrected (TCCS); blind TCD reads this vessel about 20 % low, so grade it with angle correction':''}. Check the MCA/ICA index before calling it a stenosis.`);}
+    if(r.pk!=null&&BGV[k]){const bg=BGV[k],[lo,hi]=BGT[bg],ca=ANGF[bg]||1,est=r.pk/ca;if(est>=lo)out.push(`${who}: peak systolic ${Math.round(r.pk)} cm/s${ca<1?`, about ${Math.round(est)} cm/s with angle correction (estimate: blind TCD reads this vessel about ${Math.round((1-ca)*100)} % low at best)`:''}: ${est>=hi?'≥ '+hi+', ≥ 50 % stenosis range':'≥ '+lo+', < 50 % stenosis range'} (Baumgartner). ${bg==='MCA'?'Check the MCA/ICA index before calling it a stenosis.':'Look for a focal rise and compare with the other arteries before calling it a stenosis'+(bg==='ACA'?': the A1 is also fast as a collateral.':'.')}`);}
     if(EXPDIR[k]&&r.dir!=='both'&&r.dir!==EXPDIR[k])out.push(`${who}: flow ${r.dir==='toward'?'toward':'away from'} the probe, normally ${EXPDIR[k]==='toward'?'toward':'away'}: reversed flow?`);}
-  for(const [k] of ROWS){const a=REP.R[k],b=REP.L[k];if(a&&b){const d=Math.abs(a.vm-b.vm)/Math.max(a.vm,b.vm);if(d>0.3)out.push(`${nm(k)}: side difference ${Math.round(d*100)} %, lower on the ${a.vm<b.vm?'right':'left'}.`);}}
+  for(const [k] of ROWS){const a=REP.R[k],b=REP.L[k];if(a&&b){const d=Math.abs(a.vm-b.vm)/Math.max(a.vm,b.vm);if(d>0.3)out.push(`${nm(k)}: side difference ${Math.round(d*100)} %, ${a.vm<b.vm?'left faster than right':'right faster than left'}.`);}}
   {const a=REP.R.M1,b=REP.L.M1;if(a&&b&&a.pk!=null&&b.pk!=null&&Math.abs(a.pk-b.pk)>30)out.push(`MCA M1: peak systolic side difference ${Math.round(Math.abs(a.pk-b.pk))} cm/s, higher on the ${a.pk>b.pk?'right':'left'}; above 30 cm/s (flag threshold of this tool): look for a focal rise on that side.`);}
   {const os=[],sp=[];for(const sd of ['R','L','M'])for(const [k,r] of Object.entries(REP[sd])){const who=(SN[sd]||'')+nm(k);if(r.osc)os.push(who);else if(r.pi==null&&r.pk!=null)sp.push(who);}
-    if(os.length)out.push(`To-and-fro flow, forward and backward within each beat: ${os.join(', ')}. In all basal arteries this is the oscillating flow of cerebral circulatory arrest (SAMW 2017); in one vertebral artery alone, a subclavian steal (Kliewer et al. 2000).`);
-    if(sp.length)out.push(`Only short systolic spikes, no diastolic flow: ${sp.join(', ')}. In all basal arteries a pattern of cerebral circulatory arrest (SAMW 2017).`);}
-  {const a=REP.R.M1,b=REP.L.M1;if(a&&b&&a.pi!=null&&b.pi!=null&&a.pi>=1&&b.pi>=1)out.push(`MCA PI ${a.pi.toFixed(2)} right, ${b.pi.toFixed(2)} left: both 1.0 or more. This can fit raised ICP, but the PI does not measure the pressure, and heart rate, CO₂ and age change it too (normal MCA PI 0.97 above 60 years, Martin et al. 1994).`);}
-  for(const sd of ['R','L']){const v=lrOf(sd);if(v!=null&&v>3)out.push(`${SN[sd]}MCA/ICA index ${v.toFixed(1)}: above 3.0, stenosis or vasospasm (Soustiel et al. 2002; Connolly et al. 2018).`);}
+    if(os.length)out.push(`To-and-fro flow, forward and backward within each beat: ${os.join(', ')}. In a vertebral artery a backward part in systole fits a subclavian steal (type III or IV); a backward part in diastole can point to an occlusion further along (case series, Onkar et al. 2022).`);
+    if(sp.length)out.push(`Flow in systole only, no PI: ${sp.join(', ')}. A high wall filter can hide backflow in diastole: check with 50 Hz.`);}
+  for(const sd of ['R','L']){const v=lrOf(sd),m=REP[sd].M1;if(v!=null&&v<3&&mcaFast(m))out.push(`${SN[sd]}MCA/ICA index ${v.toFixed(1)} with a fast MCA: below 3 fits more flow, for example hyperaemia (ACR–AIUM 2023), if the ICA is fast too. With a normal ICA a mild stenosis or spasm remains possible (model): look at the extent, the side difference and the course.`);if(v!=null&&v>=3)out.push(lrCaut(sd)?`${SN[sd]}MCA/ICA index ${v.toFixed(1)}: 3 or more, but the MCA itself is not fast (peak ${Math.round(m.pk)}, mean ${Math.round(m.vm)} cm/s). Interpret with caution: a slow ICA raises the index too, for example beyond a carotid stenosis; mild vasospasm remains possible (rule of this tool).`:`${SN[sd]}MCA/ICA index ${v.toFixed(1)}: ${v>6?'above 6, severe stenosis or vasospasm':'3 to 6, stenosis or vasospasm'} (ACR–AIUM 2023; Connolly et al. 2018).`);}
+  for(const sd of ['R','L'])if(icaLow(sd))out.push(`${SN[sd]}extracranial ICA: peak ${Math.round(REP[sd].ICAx.pk)} cm/s, below 50 and more than 30 % slower than the other side (flag of this tool). This can fit a high-grade stenosis below the window (poststenotic peak below 50 cm/s from about 80 %, Arning et al. 2010) or an occlusion above it: look at the ophthalmic artery and the A1. The ICA is also slower in MCA vasospasm (Lindegaard et al. 1989).`);
   return out;}
 const WINS=[['TR','Temporal right'],['TL','Temporal left'],['F','Foraminal'],['OR','Orbital right'],['OL','Orbital left']];
-const bubMode=m=>m==='rest'?'at rest':'with Valsalva';
-const co2Txt=c=>c.mode==='bh'?`${c.v}, ${c.side==='R'?'right':'left'}: breath-holding 30 s, ${c.da>0?'+':''}${Math.round(c.da)} %, breath-holding index ${c.bhi.toFixed(1)} (normal 1.30 ± 0.60)${c.vd?' → '+c.vd:''}`:`${c.v}, ${c.side==='R'?'right':'left'}: baseline ${Math.round(c.base)} cm/s, hyperventilation ${c.dh>0?'+':''}${Math.round(c.dh)} %, after breath-holding ${c.da>0?'+':''}${Math.round(c.da)} %${c.vd?' → '+c.vd:''}`;
-const mesTxt=m=>`${bubMode(m.mode)}: ${m.txt}${m.vd?' → '+m.vd:''}`;
-const WQL=['','good','moderate','poor','absent'],wqOf=(F,k)=>(F.wq&&F.wq[k])||(F.nw&&F.nw[k]?'absent':'');
+const co2Txt=c=>c.mode==='bh'?`${c.v}, ${c.side==='R'?'right':'left'}: breath-holding 30 s, ${c.da>0?'+':''}${Math.round(c.da)} %, breath-holding index ${c.bhi.toFixed(2)} (normal 1.30 ± 0.60)${c.vd?' → '+c.vd:''}`:'result of an earlier version, please repeat';
+const WQL=['','good','limited','absent'],wqOf=(F,k)=>{const q=F.wq&&F.wq[k];return q==='moderate'||q==='poor'?'limited':q||(F.nw&&F.nw[k]?'absent':'');}; // reports up to 0.29.2: moderate and poor read as limited
+
 function findingsHTML(){const F=REP.F,tb=F.tibi||{};const sel=sd=>`<select data-tibi="${sd}" aria-label="TIBI grade ${sd==='R'?'right':'left'} MCA"><option value="">–</option>${[0,1,2,3,4,5].map(k=>`<option value="${k}"${String(tb[sd])===String(k)?' selected':''}>${k}</option>`).join('')}</select>`;
   return `<div class="flags"><h4>Findings</h4><ul style="list-style:none;padding:0">
-    <li><b>Window quality</b> <small>(scale of this tool: good = all expected arteries found easily; moderate = found with effort; poor = only some arteries; absent = no signal. Record windows that could not be insonated; Alexandrov et al. 2007.)</small><br>${WINS.map(([k,n])=>`<label style="white-space:nowrap;margin-right:10px">${n} <select data-wq="${k}" aria-label="Window quality ${n}">${WQL.map(q=>`<option value="${q}"${wqOf(F,k)===q?' selected':''}>${q||'–'}</option>`).join('')}</select></label>`).join(' ')}</li>
+    <li><b>Window quality</b> <small>(scale of this tool: good = all arteries of the window found; limited = some missing or uncertain; absent = no signal. Record windows that could not be insonated; Alexandrov et al. 2007.)</small><br>${WINS.map(([k,n])=>`<label style="white-space:nowrap;margin-right:10px">${n} <select data-wq="${k}" aria-label="Window quality ${n}">${WQL.map(q=>`<option value="${q}"${wqOf(F,k)===q?' selected':''}>${q||'–'}</option>`).join('')}</select></label>`).join(' ')}</li>
     <li><b>TIBI grade, MCA</b> (acute occlusion; Demchuk et al. 2001): right ${sel('R')} left ${sel('L')}</li>
-    <li><b>CO₂ test:</b> ${F.co2?co2Txt(F.co2):'not done (under «Tools and tests»)'}</li>
-    <li><b>Mean arterial pressure during the examination:</b> <input type="number" data-map="1" min="0" max="200" step="1" value="${F.map??''}" aria-label="Mean arterial pressure in mmHg" style="width:5em;font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)"> mmHg <small>(record it for circulatory arrest: at least 60, children 45; SAMW 2017)</small></li>
-    <li><b>Bubble test (microembolic signals):</b> ${F.mes?mesTxt(F.mes):'not done (under «Tools and tests»)'}</li></ul></div>`;}
+    <li><b>Breath-holding test:</b> ${F.co2?co2Txt(F.co2):'not done (under «Tools and tests»)'}</li></ul></div>`;}
 function findingsLines(){const F=REP.F,tb=F.tibi||{},L=[];const w=WINS.filter(([k])=>wqOf(F,k)).map(([k,n])=>n+' '+wqOf(F,k));if(w.length)L.push('Window quality: '+w.join(', '));
-  if(tb.R!=null&&tb.R!==''||tb.L!=null&&tb.L!=='')L.push(`TIBI grade MCA: right ${tb.R??'–'}, left ${tb.L??'–'}`);if(F.co2)L.push('CO2 test: '+co2Txt(F.co2));if(F.map!=null)L.push(`Mean arterial pressure: ${F.map} mmHg`);if(F.mes)L.push('Bubble test: '+mesTxt(F.mes));return L;}
-$('repBody').addEventListener('change',e=>{const t=e.target;if(t.dataset.wq){REP.F.wq=REP.F.wq||{};REP.F.wq[t.dataset.wq]=t.value;if(REP.F.nw)delete REP.F.nw[t.dataset.wq];saveRep();}else if(t.dataset.tibi){REP.F.tibi=REP.F.tibi||{};REP.F.tibi[t.dataset.tibi]=t.value===''?'':+t.value;saveRep();}else if(t.dataset.map){REP.F.map=t.value===''?null:+t.value;saveRep();}});
+  if(tb.R!=null&&tb.R!==''||tb.L!=null&&tb.L!=='')L.push(`TIBI grade MCA: right ${tb.R??'–'}, left ${tb.L??'–'}`);if(F.co2)L.push('Breath-holding test: '+co2Txt(F.co2));return L;}
+$('repBody').addEventListener('change',e=>{const t=e.target,sw0=t.dataset.wq||t.dataset.tibi?repSwitch():'';if(t.dataset.wq){REP.F.wq=REP.F.wq||{};REP.F.wq[t.dataset.wq]=t.value;if(REP.F.nw)delete REP.F.nw[t.dataset.wq];saveRep();}else if(t.dataset.tibi){REP.F.tibi=REP.F.tibi||{};REP.F.tibi[t.dataset.tibi]=t.value===''?'':+t.value;saveRep();}if(sw0){renderReport();$('repMsg').textContent=sw0.trim();}});
 /* 0.23: keep reports and compare two examinations (e.g. day 3 and day 4 after SAH, before and after lysis). Stored in this browser only. */
 const SKEY='tcdx-reports-saved';let SAVED=[];try{SAVED=JSON.parse(localStorage.getItem(SKEY)||'[]')||[];}catch(e){SAVED=[];}
 const saveSaved=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SAVED));}catch(e){}};let CMP=null;
 function cmpRows(o){const out=[];for(const [k,n,m] of ROWS)for(const sd of (m?['M']:['R','L'])){const a=o.R?o[sd][k]:null,b=REP[sd][k];if(!a&&!b)continue;out.push({k,n:(sd==='M'?'':sd==='R'?'Right ':'Left ')+(sd==='M'||!/^[A-Z][a-z]/.test(n)?n:n[0].toLowerCase()+n.slice(1)),a,b});}return out;}
 function cmpHTML(){if(CMP==null||!SAVED[CMP])return '';const o=SAVED[CMP],rows=cmpRows(o.rep);if(!rows.length)return '<p class="empty">No readings to compare.</p>';
   const f=r=>r&&r.pk!=null?Math.round(r.pk):'–',ch=(a,b)=>{if(!a||!b||a.pk==null||b.pk==null)return '–';const d=b.pk-a.pk,p=d/a.pk*100;return `${d>=0?'+':''}${Math.round(d)} cm/s (${p>=0?'+':''}${Math.round(p)} %)`;};
-  const fl=[];for(const r of rows){if(r.a&&r.b&&r.a.pk!=null&&r.b.pk!=null&&/^M1|^A1|^P1/.test(r.k)){const d=r.b.vm-r.a.vm,p=d/r.a.vm*100;if(d>=40||p>=50)fl.push(`${r.n}: mean velocity ${Math.round(r.a.vm)} → ${Math.round(r.b.vm)} cm/s (${d>=0?'+':''}${Math.round(d)} cm/s, ${p>=0?'+':''}${Math.round(p)} %). A rise of 40 cm/s or 50 % is the flag threshold of this tool; after SAH a rising MCA velocity can mean developing spasm: check the MCA/ICA index.`);}
+  const fl=[];for(const r of rows){if(r.a&&r.b&&r.a.pk!=null&&r.b.pk!=null&&/^M1|^A1|^P1/.test(r.k)){const d=r.b.vm-r.a.vm,p=d/r.a.vm*100;if(d>50)fl.push(`${r.n}: mean velocity ${Math.round(r.a.vm)} → ${Math.round(r.b.vm)} cm/s (${d>=0?'+':''}${Math.round(d)} cm/s, ${p>=0?'+':''}${Math.round(p)} %). After SAH a rise of more than 50 cm/s in 24 hours marks the patients most likely to develop a delayed ischaemic deficit (Grosset et al. 1993). It applies only if the examinations are one day apart.`);}
     if(r.a&&!r.b)fl.push(`${r.n}: measured in «${o.name}» but not now.`);}
   const tA=(o.rep.F||{}).tibi||{},tB=(REP.F||{}).tibi||{};for(const sd of ['R','L'])if(tA[sd]!=null&&tA[sd]!==''&&tB[sd]!=null&&tB[sd]!==''&&tA[sd]!==tB[sd])fl.push(`TIBI grade ${sd==='R'?'right':'left'}: ${tA[sd]} → ${tB[sd]}${tB[sd]>tA[sd]?(tA[sd]<=1&&tB[sd]===5?': recanalisation (Burgin et al. 2000)':': better signal'):': worse signal: reocclusion?'}.`);
-  return `<div class="tbl-wrap"><table class="rep"><thead><tr><th>Vessel</th><th>PSV «${esc(o.name)}»</th><th>PSV now</th><th>Change</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.n}</td><td class="n">${f(r.a)}</td><td class="n">${f(r.b)}</td><td class="n">${ch(r.a,r.b)}</td></tr>`).join('')}</tbody></table></div>${fl.length?`<ul>${fl.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="empty">No rise of 40 cm/s or 50 % in the basal arteries, no change of the TIBI grade.</p>'}`;}
+  return `<div class="tbl-wrap"><table class="rep"><thead><tr><th>Vessel</th><th>PSV «${esc(o.name)}»</th><th>PSV now</th><th>Change</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.n}</td><td class="n">${f(r.a)}</td><td class="n">${f(r.b)}</td><td class="n">${ch(r.a,r.b)}</td></tr>`).join('')}</tbody></table></div>${fl.length?`<ul>${fl.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="empty">No rise of the mean by more than 50 cm/s in the M1, A1 or P1, no change of the TIBI grade.</p>'}`;}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function compareHTML(){return `<div class="flags"><h4>Compare examinations</h4><div class="row" style="margin-top:4px;align-items:center"><input id="keepName" aria-label="Name for this report" placeholder="e.g. Day 3" maxlength="30" style="font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:9em"><button type="button" class="btn" id="keepBtn">Keep this report</button>
     <select id="cmpSel" aria-label="Compare with a kept report"><option value="">Compare with…</option>${SAVED.map((o,i)=>`<option value="${i}"${CMP===i?' selected':''}>${esc(o.name)} · ${esc(o.when)}</option>`).join('')}</select>${CMP!=null&&SAVED[CMP]?'<button type="button" class="btn" id="cmpDel">Delete kept report</button>':''}</div>
-    <p class="empty">Keep a report under a name, clear it, examine again (another day, after treatment), then compare. Kept reports stay in this browser only (up to 6).</p>${cmpHTML()}</div>`;}
-$('repBody').addEventListener('click',e=>{const t=e.target;if(t.id==='keepBtn'){const nm=($('keepName').value||'').trim()||('Exam '+(SAVED.length+1));const d=new Date();SAVED.push({name:nm,when:d.toLocaleDateString()+' '+d.toTimeString().slice(0,5),age:S.age,rep:JSON.parse(JSON.stringify(REP))});if(SAVED.length>6)SAVED.shift();saveSaved();$('repMsg').textContent=`Kept as «${nm}».`;renderReport();}
+    <p class="empty">Keep a report under a name, clear it, examine again (another day, after treatment), then compare. A reading saved in another condition, grade, day or age starts a new report by itself, and the earlier one is kept here (the last 2). Kept reports stay in this browser only (up to 6 more under a name).</p>${cmpHTML()}</div>`;}
+$('repBody').addEventListener('click',e=>{const t=e.target;if(t.id==='keepBtn'){const nm=($('keepName').value||'').trim()||('Exam '+(SAVED.length+1));keepRep(nm,false);REP.K=true;saveRep();$('repMsg').textContent=`Kept as «${nm}».`;renderReport();}
   else if(t.id==='cmpDel'&&CMP!=null){SAVED.splice(CMP,1);CMP=null;saveSaved();renderReport();}});
 $('repBody').addEventListener('change',e=>{if(e.target.id==='cmpSel'){CMP=e.target.value===''?null:+e.target.value;renderReport();}});
 function renderReport(){
@@ -1631,19 +1538,19 @@ function renderReport(){
   if(!rows.length){$('repBody').innerHTML='<p class="empty">No readings yet. Put the gate on a vessel, choose its name and press Save. Do both sides and all windows.</p>'+findingsHTML()+compareHTML();return;}
   const cell=(r,span)=>{if(!r)return '<td class="n">–</td>';const ok=r.act===r.lab;return `<td class="n"${span?' colspan="2"':''}>${r.pk!=null?'PSV '+Math.round(r.pk)+' · ':''}Vm ${Math.round(r.vm)} <span class="${ok?'ok':'no'}" title="${ok?'Label matches the gate':'Gate was on: '+aName(r.act)}">${ok?'✓':'✗'}</span><small>${r.depth} mm · ${r.osc?'▲▼ to and fro':r.dir==='toward'?'▲ toward':r.dir==='away'?'▼ away':'▲▼ both'} · PI ${piTxt(r)}${span?' · midline':''}</small>${ok?'':`<small class="no">gate was on ${aName(r.act)}</small>`}</td>`;};
   const diff=k=>{const a=REP.R[k],b=REP.L[k];if(!a||!b)return '<td class="n">–</td>';return `<td class="n">${Math.round(Math.abs(a.vm-b.vm)/Math.max(a.vm,b.vm)*100)} %</td>`;};
-  $('repBody').innerHTML=`<div class="tbl-wrap"><table class="rep"><thead><tr><th>Vessel</th><th>Right</th><th>Left</th><th>Side diff.</th></tr></thead><tbody>${rows.map(([k,n,m])=>m?`<tr><td>${n}</td>${cell(REP.M[k],true)}<td class="n">–</td></tr>`:`<tr><td>${n}</td>${cell(REP.R[k])}${cell(REP.L[k])}${diff(k)}</tr>`).join('')}${lrOf('R')!=null||lrOf('L')!=null?`<tr><td><b>MCA/ICA index</b><small>peak systolic velocity MCA M1 / extracranial ICA (MCA/ICA index, Lindegaard) · above 3.0 stenosis or spasm (Soustiel et al. 2002; Connolly et al. 2018)</small></td><td class="n">${lrTxt(lrOf('R'))}</td><td class="n">${lrTxt(lrOf('L'))}</td><td class="n">–</td></tr>`:''}</tbody></table></div>
-    <p class="empty">Peak systolic (PSV) and mean velocities (Vm) in cm/s, not angle-corrected; the side difference uses Vm. Age ${AGES[S.age].k}. ✓ means your label matches where the gate really was.</p>
+  $('repBody').innerHTML=`${REP.P?`<p class="empty">Examination: <b>${esc(REP.P.label)}</b>, age ${AGES[repAge()].k}</p>`:''}<div class="tbl-wrap"><table class="rep"><thead><tr><th>Vessel</th><th>Right</th><th>Left</th><th>Side diff.</th></tr></thead><tbody>${rows.map(([k,n,m])=>m?`<tr><td>${n}</td>${cell(REP.M[k],true)}<td class="n">–</td></tr>`:`<tr><td>${n}</td>${cell(REP.R[k])}${cell(REP.L[k])}${diff(k)}</tr>`).join('')}${lrOf('R')!=null||lrOf('L')!=null?`<tr><td><b>MCA/ICA index</b><small>peak systolic velocity MCA M1 / extracranial ICA (MCA/ICA index, Lindegaard) · fast MCA: below 3 more flow, 3 or more stenosis or spasm (ACR–AIUM 2023; Connolly et al. 2018)</small></td><td class="n">${lrTxt('R')}</td><td class="n">${lrTxt('L')}</td><td class="n">–</td></tr>`:''}</tbody></table></div>
+    <p class="empty">Peak systolic (PSV) and mean velocities (Vm) in cm/s, not angle-corrected; the side difference uses Vm. Age ${AGES[repAge()].k}. ✓ means your label matches where the gate really was.</p>
     <div class="flags"><h4>Automatic flags</h4>${(()=>{const F=repFlags();return F.length?`<ul>${F.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="empty">Nothing flagged: no reversed flow, no side difference above 30 %, no velocity in a stenosis range, no raised ratio.</p>';})()}<p class="empty">Pattern flags for teaching, not a diagnosis. A side difference counts above 30 %, as in the TIBI grades.</p></div>${findingsHTML()}${compareHTML()}`;
 }
 function fillSaveAs(){$('saveAs').innerHTML=SAVEOPTS[S.wnd].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');}
 $('saveBtn').onclick=()=>{const lab=$('saveAs').value,r=summarize(G);
   if(r.none){$('repMsg').textContent='No flow at the gate, nothing saved.';return;}
-  storeReading(lab,actualKey(),r);$('repMsg').textContent='Saved '+(SAVEOPTS[S.wnd].find(x=>x[0]===lab)||[,lab])[1]+'.';};
+  storeReading(lab,actualKey(),r);$('repMsg').textContent='Saved '+(SAVEOPTS[S.wnd].find(x=>x[0]===lab)||[,lab])[1]+'.'+REPNOTE;};
 let clrT=null;$('clearRep').onclick=()=>{const b=$('clearRep');if(!clrT){b.textContent='Click again to clear';clrT=setTimeout(()=>{clrT=null;b.textContent='Clear report';},3000);return;}
   clearTimeout(clrT);clrT=null;b.textContent='Clear report';REP={R:{},L:{},M:{},F:{}};saveRep();renderReport();$('repMsg').textContent='Report cleared.';};
 $('copyRep').onclick=()=>{const rows=ROWS.filter(([k,,m])=>m?REP.M[k]:(REP.R[k]||REP.L[k]));
   const f=r=>r?`${r.pk!=null?'PSV '+Math.round(r.pk)+', ':''}Vm ${Math.round(r.vm)} cm/s (${r.depth} mm, ${r.osc?'to and fro':r.dir}, PI ${piTxt(r)})`:'–';
-  const t=['TCD report (simulated, teaching only), age '+AGES[S.age].k,'Vessel | Right | Left',...rows.map(([k,n,m])=>m?`${n} | ${f(REP.M[k])} (midline)`:`${n} | ${f(REP.R[k])} | ${f(REP.L[k])}`),...(lrOf('R')!=null||lrOf('L')!=null?[`MCA/ICA index (peak velocities; above 3.0 stenosis or spasm) | ${lrTxt(lrOf('R'))} | ${lrTxt(lrOf('L'))}`]:[]),...(findingsLines().length?['','Findings:',...findingsLines().map(x=>'- '+x)]:[]),...(CMP!=null&&SAVED[CMP]?['',`Compared with «${SAVED[CMP].name}» (${SAVED[CMP].when}):`,...cmpRows(SAVED[CMP].rep).filter(r=>r.a&&r.b&&r.a.pk!=null&&r.b.pk!=null).map(r=>`- ${r.n}: PSV ${Math.round(r.a.pk)} → ${Math.round(r.b.pk)} cm/s`)]:[]),...(repFlags().length?['','Flags:',...repFlags().map(x=>'- '+x)]:[])].join('\n');
+  const t=['TCD report (simulated, teaching only)'+(REP.P?', '+REP.P.label:'')+', age '+AGES[repAge()].k,'Vessel | Right | Left',...rows.map(([k,n,m])=>m?`${n} | ${f(REP.M[k])} (midline)`:`${n} | ${f(REP.R[k])} | ${f(REP.L[k])}`),...(lrOf('R')!=null||lrOf('L')!=null?[`MCA/ICA index (peak velocities; fast MCA: below 3 more flow, 3 or more stenosis or spasm) | ${lrTxt('R')} | ${lrTxt('L')}`]:[]),...(findingsLines().length?['','Findings:',...findingsLines().map(x=>'- '+x)]:[]),...(CMP!=null&&SAVED[CMP]?['',`Compared with «${SAVED[CMP].name}» (${SAVED[CMP].when}):`,...cmpRows(SAVED[CMP].rep).filter(r=>r.a&&r.b&&r.a.pk!=null&&r.b.pk!=null).map(r=>`- ${r.n}: PSV ${Math.round(r.a.pk)} → ${Math.round(r.b.pk)} cm/s`)]:[]),...(repFlags().length?['','Flags:',...repFlags().map(x=>'- '+x)]:[])].join('\n');
   const done=()=>{$('repMsg').textContent='Copied.';},fail=()=>{$('repMsg').textContent='Copy is blocked here. Select the table and copy it by hand.';};
   try{navigator.clipboard.writeText(t).then(done,fail);}catch(e){fail();}};
 
@@ -1657,20 +1564,20 @@ function readouts(){$('vDepth').textContent=S.depth;RD=summarize(G);corrUI();
 /* ---------- card ---------- */
 const card=$('card');
 function idTable(){const A=AGES[S.age],P=r=>A[r][0]+' ± '+A[r][1];let rows,note;const NS=`Peak systolic velocities for age ${A.k}, angle-corrected colour duplex (Shambal et al. 2003); blind TCD reads lower when the beam is not parallel to the vessel.`;
-  if(S.wnd==='temporal'){rows=[['MCA (M1)','45–65','tw',P('MCA'),'M1'],['MCA/ACA bifurcation','60–65','bi','–','BIF'],['ACA (A1)','60–75','aw',P('ACA'),'A1'],['PCA (P1)','60–75','tw',P('PCA'),'P1'],['PCA (P2)','60–75','aw','–','P2'],['Terminal ICA','60–65','tw','–','TICA']];
-    note=`Depths and directions after Alexandrov et al. 2007: M1 40–65 mm toward the probe, A1 60–75 mm away, PCA 55–75 mm (P1 toward, P2 away). ${NS} Normal MCA PI ${PIAGE[S.age].t} (${PISRC}).`;}
-  else if(S.wnd==='foraminal'){rows=[['Vertebral (V4)','60–80','aw',P('VA'),'VA'],['Basilar','80–110','aw',P('BA'),'BA'],['PICA','60–70','tw','–','PICA']];
-     note=`Depths after Alexandrov et al. 2007: vertebral 40–75 mm, basilar about 75–110 mm from its proximal to its distal part. Both flow away from the probe; a vessel flowing toward it along the vertebral is usually the PICA, at variable depth. ${NS}`;}
+  if(S.wnd==='temporal'){rows=[['MCA (M1)','40–65','tw',P('MCA'),'M1'],['MCA/ACA bifurcation','60–65','bi','–','BIF'],['ACA (A1)','60–75','aw',P('ACA'),'A1'],['PCA (P1)','55–75','tw',P('PCA'),'P1'],['PCA (P2)','55–75','aw','–','P2'],['Terminal ICA','60–65','tw','–','TICA']];
+    note=`Depths and directions after Alexandrov et al. 2007; the P1 can lie deeper than the P2. ${NS} Normal MCA PI ${PIAGE[S.age].t} (${PISRC}).`;}
+  else if(S.wnd==='foraminal'){rows=[['Vertebral (V4)','40–75','aw',P('VA'),'VA'],['Basilar','75–110','aw',P('BA'),'BA'],['PICA','variable','tw','–','PICA']];
+     note=`Depths after Alexandrov et al. 2007; the vertebral is usually saved at 60 mm or where it is fastest. In this model it lies at about 55–80 mm, and the basilar begins at about 80 mm. Both flow away from the probe; a vessel flowing toward it along the vertebral is usually the PICA, at variable depth. ${NS}`;}
   else if(S.wnd==='submand'){rows=[['Extracranial ICA','about 50','aw',P('ICAX'),'ICAx'],['External carotid','–','aw',P('ECA'),'ECA']];
      note=`The distal ICA is found below the angle of the jaw at about 40–60 mm (Alexandrov et al. 2007); the external carotid lies a little further forward. In the model the probe points toward the skull base, so the ICA flows away from it, at about 50 mm (model values). Peak systolic velocities for age ${A.k}, angle-corrected duplex (Scheel et al. 2000; the group 60–85 years is used from 60). The external carotid has a high-resistance waveform (PI ${PIAGEX[S.age].ECA.toFixed(2)} against ${PIAGEX[S.age].ICAX.toFixed(2)} in the ICA, Scheel et al. 2000).`;}
-  else{rows=[['Ophthalmic artery','40–60','tw','–','OA'],['Siphon C4 (parasellar)','60–75','tw','–','C4'],['Siphon C3 (genu)','60–75','bi','–','C3'],['Siphon C2 (supraclinoid)','60–75','aw','–','C2']];
-     note='Depths after Alexandrov et al. 2007: ophthalmic artery 40–50 mm, toward the probe; siphon 58–65 mm, both directions (flow toward the probe = the ascending limb, tilt up for the other limb). The model uses a siphon mean of 47 cm/s (Ringelstein et al. 1990) and an ophthalmic mean of 21 cm/s (model value). The ophthalmic artery has a high-resistance waveform.';}
+  else{rows=[['Ophthalmic artery','40–50','tw','–','OA'],['Siphon C4 (parasellar)','58–65','tw','–','C4'],['Siphon C3 (genu)','58–65','bi','–','C3'],['Siphon C2 (supraclinoid)','58–65','aw','–','C2']];
+     note='Depths after Alexandrov et al. 2007: ophthalmic artery 40–50 mm, toward the probe; siphon 58–65 mm, both directions; in this model its two limbs reach down to about 75 mm (flow toward the probe = the ascending limb, tilt up for the other limb). The model uses a siphon mean of 47 cm/s (Ringelstein et al. 1990) and an ophthalmic mean of 21 cm/s (model value). The ophthalmic artery has a high-resistance waveform.';}
   const act=actualKey(),on=k=>S.anat&&(act===k||act.startsWith(k+'_')||(k==='BA'&&/^BA/.test(act)));
   return `<div class="tbl-wrap"><table class="idt"><thead><tr><th>Vessel</th><th>Depth mm</th><th>Flow</th><th>PSV cm/s</th></tr></thead><tbody>${rows.map(r=>`<tr class="${on(r[4])?'on':''}"><td>${r[0]}</td><td class="n">${r[1]}</td><td><span class="tag ${r[2]}">${r[2]==='tw'?'toward':r[2]==='aw'?'away':'both'}</span></td><td class="n">${r[3]}</td></tr>`).join('')}</tbody></table></div><p class="muted" style="margin-top:6px">${note}</p>`;}
 const PEARL={
   temporal:'Identify by window, depth, direction and velocity together. Following a vessel in 2–5 mm steps, as the M1 into the bifurcation, is more reliable than a single depth. The normal values here are angle-corrected duplex values (Shambal et al. 2003); blind TCD reads lower when the beam is not parallel to the vessel, most for the A1 and P2.',
   foraminal:'Sit the patient up with the chin toward the chest and place the probe below the occiput, aiming at the bridge of the nose. Both vertebral arteries and the basilar artery flow away from the probe. The basilar artery can be tortuous, so follow it in small steps toward 100 mm and beyond.',
-  submand:'The extracranial ICA is the reference for the MCA/ICA (Lindegaard) index: MCA velocity divided by the ICA velocity on the same side, here with peak velocities. Above 3 points to stenosis or vasospasm; high velocities with an index of 3 or below fit more flow (hyperaemia) (Lindegaard et al. 1989; Soustiel et al. 2002). Save the M1 and this ICA to see the index in the exam report.',
+  submand:'The extracranial ICA is the reference for the MCA/ICA (Lindegaard) index: MCA velocity divided by the ICA velocity on the same side, here with peak velocities. High velocities with an index below 3 fit more flow (hyperperfusion), 3 to 6 a stenosis or vasospasm, above 6 a severe one (ACR–AIUM 2023, with means; above 3 also with peaks, Connolly et al. 2018). A mild stenosis or spasm can stay below 3 (model). A stenosis of the extracranial ICA makes it unreliable. Save the M1 and this ICA to see the index in the exam report.',
   orbital:'Probe on the closed eyelid with light pressure. Reduce the power as far as possible and do not aim at the lens.'};
 // progress on the learning path in the top bar
 function pathUI(){saveProg();const P=S.proto,n=P?P.log.filter(Boolean).length:0;$('pcProto').textContent=n?n+'/'+PSTEPS.length:'';$('pcId').textContent=S.asked?S.score+'/'+S.asked:'';$('pcCases').textContent=S.csN?S.csScore+' pts':'';}
@@ -1686,36 +1593,45 @@ function normBox(e){const r=RD;if(!r||r.none)return '';const v=e.v,k=/^M2/.test(
   if(!nr&&!fx&&!bg)return '';const isM=v.ref==='MCA',spasm=isM&&!!S.exCond&&S.exCond.id==='vaso'; /* spasm bands only after SAH */
   const cb0=W().CB[cKey(v)]||1,cb=cb0>=0.5?cb0:1,A=AGES[S.age],tc=tccsOn();
   let h='<div class="norm">';
-  if(nr||bg){const n=nr?A[nr]:null,exp=n?Math.round(n[0]*cb):null,c=bg&&!spasm?WCR[bg]:null,tt=bg?(spasm?[]:c?c.t:BGT[bg]):[],zc=spasm?[]:tt.length===3?['z1','z2','z3']:['z2','z3'],
-      zones=tt.map((a,j)=>({a,b:j<tt.length-1?tt[j+1]:9999,c:zc[j]})),max=Math.max(tt.length?tt[tt.length-1]*1.25:0,exp?exp*2:0,pk*1.1);
+  if(nr||bg){const n=nr?A[nr]:null,exp=n?Math.round(n[0]*cb):null,tt=bg&&!spasm?BGT[bg]:[],zc=['z2','z3'],
+      zones=bg&&spasm?[{a:200,b:9999,c:'z3'}]:tt.map((a,j)=>({a,b:j<tt.length-1?tt[j+1]:9999,c:zc[j]})),max=Math.max(tt.length?tt[tt.length-1]*1.25:0,bg&&spasm?250:0,exp?exp*2:0,pk*1.1);
     h+=`<div class="gg-h"><span>Peak systolic velocity</span><b>${pk} cm/s</b></div>${gaugeBar(pk,max,zones,exp)}`;
     if(n){const gAng=Math.round(Math.acos(Math.min(1,Math.abs(e.c)))/RAD),ang=Math.round(Math.acos(Math.min(1,cb))/RAD),lo=Math.round((n[0]-n[1])*cb),hi=Math.round((n[0]+n[1])*cb),vd=pk<lo?`below it (${Math.round((pk-lo)/lo*100)} %)`:pk>hi?`above it (+${Math.round((pk-hi)/hi*100)} %)`:'within it'; /* 0.22 (review N1): normal range (mean ± 1 SD) instead of a percentage */
       h+=`<p class="gg-n"><i class="gk ref"></i>Normal ${n[0]} ± ${n[1]} cm/s, age ${A.k}, angle-corrected (${NSRC[nr]}${k==='P2'?'; P1 value, used for the P2 as a model value':k==='TICA'?'; value of the extracranial ICA, used for the terminal ICA as a model value':''}). Normal range for blind TCD from this window: about ${lo}–${hi} cm/s${ang>=8?` (the beam meets the vessel at about ${ang}° at best${Math.abs(gAng-ang)>=4?`, at this gate about ${gAng}°`:''})`:''}; this reading is ${vd}.${tc?' With angle correction (TCCS) compare the corrected value with the angle-corrected normal directly.':''}</p>`;
       if(bg&&ang>=20)h+=`<p class="gg-n">Here blind TCD reads about ${Math.round((1-cb)*100)} % less than the true velocity, and the stenosis criteria are angle-corrected values: grade with angle correction (TCCS), or allow for the angle.</p>`;}
-    if(bg&&spasm){h+=`<p class="gg-n">In vasospasm the mean velocity is graded (below). Connolly et al. 2018 found a peak of 200 cm/s about as accurate as a mean of 120 cm/s; the grey zone (Vora et al. 1999) is defined by the mean.</p>`;}
+    if(bg&&spasm){h+=`<p class="gg-n"><i class="gk z3"></i>≥ 200 cm/s fits vasospasm (peak MCA velocity, accuracy 83 %, Connolly et al. 2018). The mean below decides here.</p>`;}
     else if(bg){const nm=bg==='MCA'?'MCA':bg==='BA'?'basilar':bg==='VA'?'vertebral':bg,
-        leg=c?'Stenosis: '+tt.map((a,j)=>`<i class="gk ${zc[j]}"></i>≥ ${a} ${c.n[j]}`).join(' ')+` (${nm}, ${c.src})`:`<i class="gk z2"></i>≥ ${tt[0]} stenosis &lt; 50 % <i class="gk z3"></i>≥ ${tt[1]} stenosis ≥ 50 % (${nm}, Baumgartner et al. 1999)`;
-      h+=`<p class="gg-n">${leg}</p>${c?`<p class="gg-n">${BGTXT(bg)}.</p>`:''}${pk>=tt[0]?'<p class="gg-n">A high velocity alone does not tell stenosis, spasm and hyperaemia apart: look at the extent, the side difference and the MCA/ICA index (Lindegaard).</p>':''}`;}}
+        leg=`<i class="gk z2"></i>≥ ${tt[0]} stenosis &lt; 50 % <i class="gk z3"></i>≥ ${tt[1]} stenosis ≥ 50 % (${nm}, Baumgartner et al. 1999)`;
+      h+=`<p class="gg-n">${leg}</p>${pk>=tt[0]?'<p class="gg-n">A high velocity alone does not tell stenosis, spasm and hyperaemia apart: look at the extent, the side difference and the MCA/ICA index (Lindegaard).</p>':''}`;}}
   if(fx){const ref=Math.round(refOf(v)*cb),max=Math.max(ref*2.4,vm*1.15),d=Math.round((vm-ref)/ref*100);
     h+=`<div class="gg-h"><span>Mean velocity</span><b>${vm} cm/s</b></div>${gaugeBar(vm,max,[],ref)}<p class="gg-n"><i class="gk ref"></i>Normal mean about ${ref} cm/s at best alignment (${fx}): ${d>0?'+':''}${d} %</p>`;}
   else if(spasm){const max=Math.max(230,vm*1.15);
-    h+=`<div class="gg-h" style="margin-top:10px"><span>Mean velocity</span><b>${vm} cm/s</b></div>${gaugeBar(vm,max,[{a:120,b:200,c:'z1'},{a:200,b:999,c:'z3'}],null)}<p class="gg-n"><i class="gk z1"></i>120–199 grey zone <i class="gk z3"></i>≥ 200 cm/s spasm likely (mean MCA velocity after SAH; below 120 relevant spasm is unlikely: Vora et al. 1999). An MCA/ICA index above 3 supports spasm (Soustiel et al. 2002; Connolly et al. 2018). Published thresholds often use the intensity-weighted mean, which is lower than the Vm shown here (envelope), so the comparison is approximate.</p>`;}
+    h+=`<div class="gg-h" style="margin-top:10px"><span>Mean velocity</span><b>${vm} cm/s</b></div>${gaugeBar(vm,max,[{a:120,b:160,c:'z1'},{a:160,b:200,c:'z2'},{a:200,b:999,c:'z3'}],null)}<p class="gg-n"><i class="gk z1"></i>≥ 120 possible (Connolly et al. 2018) <i class="gk z2"></i>≥ 160 relevant (Mascia et al. 2003) <i class="gk z3"></i>≥ 200 cm/s severe (Vora et al. 1999), mean MCA velocity after SAH. An MCA/ICA index above 3 fits spasm rather than hyperaemia, above 6 severe spasm. Published thresholds often use the intensity-weighted mean, which is lower than the Vm shown here (envelope), so the comparison is approximate.</p>`;}
   else if(nr)h+=`<p class="gg-n">Vm ${vm} cm/s · normal about ${Math.round(refOf(v)*cb)} cm/s (derived from the normal PSV and PI, model value)</p>`;
-  if((k==='A1'||k==='P1')&&S.exCond&&S.exCond.id==='vaso')h+='<p class="gg-n">TCD finds spasm in the ACA much less reliably than in the MCA (pooled sensitivity about 42 % against 67 %: Lysakowski et al. 2001). No separate thresholds are given here; in this model the spasm is in the MCA and the A1 is only a little faster.</p>';
+  if((k==='A1'||k==='P1')&&S.exCond&&S.exCond.id==='vaso')h+='<p class="gg-n">TCD finds spasm in the ACA much less reliably than in the MCA (pooled sensitivity about 42 % against 67 %: Lysakowski et al. 2001). For the ACA a mean from 120 cm/s and for the PCA from 90 cm/s points to spasm, more surely from 130 and 110 cm/s. TCD misses many of them (sensitivity 18 % in the ACA and 48 % in the PCA at the lower values), so a normal velocity does not exclude a spasm there (Wozniak et al. 1996). In this model the spasm is in the MCA and the A1 is only a little faster.</p>';
   if(isM&&r.pi!=null&&!r.osc)h+=`<p class="gg-n">PI ${r.pi.toFixed(2)} · normal MCA PI ${PIAGE[S.age].t} (${PISRC})</p>`;
   const al=Math.round(Math.min(1,Math.abs(e.c)/(W().CB[cKey(v)]||1))*100);
   if(al<92)h+='<p class="gg-n warn">Tilt for the highest velocity before you compare: the beam is not yet aligned.</p>';
   return h+'</div>';}
 let lastAnn='';function announce(){const f=card.querySelector('.fb,.verdict'),t=f?f.textContent.trim():'';if(t&&t!==lastAnn)$('srLive').textContent=t;lastAnn=t;}
-const ecaTip=()=>`<details class="disc" data-k="eca"${S.openEca?' open':''}><summary>Tell ICA from ECA</summary><p class="muted"><b>Position.</b> The ICA lies below the angle of the jaw; sliding the probe slowly forward usually reaches the external carotid after a few mm. The two can overlap.</p><p class="muted"><b>Waveform.</b> In normal vessels the ICA has high end-diastolic flow (a soft, full sound) and the external carotid low end-diastolic flow. In disease both can change.</p><p class="muted"><b>Tapping the superficial temporal artery</b> in front of the ear shows small ripples in the external carotid spectrum, not in the ICA. Tap the zygoma as a control: ripples there too mean a movement artefact. Not simulated in this tool.</p></details>`;
-const winTip=()=>`<details class="disc" data-k="win"${S.openWin!==false?' open':''}><summary>Poor bone window: what helps</summary><p class="muted">Plenty of gel; higher transmit power (lower it again once the vessels are found); a larger sample volume. Try the anterior, middle and posterior parts of the temporal window, and tilt the probe from a posterior window to reach the anterior arteries. Echo contrast can rescue a poor window. In this tool: raise <i>Gain</i> and <i>Sample</i>, or give <i>Contrast</i> (under «Tools and tests»).</p><p class="muted">A poor or absent window is commoner in older people, above all women. Record the window quality in the exam report, including windows that could not be insonated (Alexandrov et al. 2007).</p></details>`;
+const ecaTip=()=>`<details class="disc" data-k="eca"${S.openEca?' open':''}><summary>Tell ICA from ECA</summary><p class="muted"><b>Position.</b> The ICA lies below the angle of the jaw; sliding the probe slowly forward usually reaches the external carotid after a few mm. The two can overlap.</p><p class="muted"><b>Waveform.</b> In normal vessels the ICA has high end-diastolic flow (a soft, full sound) and the external carotid low end-diastolic flow. In disease both can change.</p><p class="muted"><b>Tapping the superficial temporal artery</b> in front of the ear shows small ripples in the external carotid spectrum, not in the ICA (Alexandrov et al. 2007). Not simulated in this tool.</p></details>`;
+const winTip=()=>`<details class="disc" data-k="win"${S.openWin!==false?' open':''}><summary>Poor bone window: what helps</summary><p class="muted">For the temporal and transforaminal windows: start with full transmit power and a large sample volume (10–15 mm), and lower both once the signals are easy to find. With a weak signal, enlarge the sample volume and raise the gain. If one temporal window fails, look for the MCA and ACA across the midline from the other side (Alexandrov et al. 2007). In this tool: raise <i>Gain</i> and <i>Sample</i>, or give <i>Contrast</i> (under «Tools and tests»).</p><p class="muted">In 624 people 8.2 % had no usable temporal window, women more often than men, and more often with age (Marinoni et al. 1997). Record the window quality in the exam report, including windows that could not be insonated (Alexandrov et al. 2007).</p></details>`;
+// no signal at the gate because of the condition: the normal model would give a clear signal here
+function silentHere(){if(!S.cond||S.win!=='good'||sigOf(G)>=0.12)return '';NOMOD=true;const g0=evalAt(S.depth,S.aim),ok=sigOf(g0)>=0.6,l=ok?gateList(g0,W()):[];NOMOD=false;return l.length?label(l[0].v):'';}
+const NOSIG={mcaOcc:'TIBI 0: compare with the other MCA, and look at the A1 on the same side, which is often faster (flow diversion).',
+  postRec:'Compare with the other MCA and with the examination before.',
+  tandem:'Look at the other vessels: A1, P1, the ophthalmic artery and the ICA below the jaw show where the occlusion lies.',
+  icaOcc:'Look for the external carotid beside it, and at the ophthalmic artery and the A1, which can be reversed.',
+  vaOcc:'Go shallower, to about 50–60 mm: in front of the occlusion the vertebral still gives a signal. Look at its diastole, then compare with the other vertebral.',
+  baOcc:'Go shallower, to the proximal basilar and both vertebrals: in front of the occlusion they still give a signal, without diastole. Then look at the P1 from the temporal window.'};
 function renderCard(){pathUI();grdUI();
   if(S.mode==='explore'){
     const g=atGate();let head,body='';
     if(!g.length&&S.win==='none'){head='No usable window';body='<p class="muted">Even at full gain nothing gets through the bone. Try the other side or another window, or give an ultrasound contrast agent (<i>Contrast</i>, next to Bone). If nothing helps, record the window as «absent» in the exam report.</p>';}
+    else if(!g.length&&silentHere()){head='No signal here: this is the finding';body=`<p>In a normal examination there is flow at this gate${S.anat?` (${silentHere()})`:''}. With «${COND[S.cond.id].name}» it is missing.</p><p class="muted">${NOSIG[S.cond.id]||'Compare with the other side.'}</p>`;}
     else if(!g.length){head='No flow at the gate';body=`<p class="muted">${S.win==='poor'?'A poor window weakens every signal. Raise the gain before you conclude there is no flow. ':''}Change the depth or tilt the beam until the M-mode shows a coloured band at the yellow line.</p>`;}
     else if(!S.anat){head='Which vessel is this?';body=`<p class="muted">Anatomy is hidden. Use window, depth (${S.depth} mm), direction and velocity, then check the table below. Switch <i>Anatomy</i> on, in the bar above the view, to see the answer.</p>`;}
-    else{head=g.map(e=>label(e.v)).join(' + ');const e=g[0],dirTxt=e.c>0.15?'toward the probe':e.c<-0.15?'away from the probe':'almost across the beam';
+    else{head=g.map(e=>label(e.v)).join(' + ');const e=g[0],dirTxt=RD.osc?'to and fro within each beat':e.c>0.15?'toward the probe':e.c<-0.15?'away from the probe':'almost across the beam';
       const al=Math.round(Math.min(1,Math.abs(e.c)/(W().CB[cKey(e.v)]||1))*100);
       body=`<p>Flow ${dirTxt}${g.length>1?', mixed with a second vessel in the sample volume':''}.${e.v.perp?'':` Beam alignment ${al} % of the best this window allows for this vessel${al<92?': tilt until the velocity is highest':''}.`}</p>`;
       if(g.some(x=>x.v.k==='BAtip'))body+=`<p class="muted">The basilar artery runs up through this plane, almost at right angles to the beam, so <i>Flow colour</i> shows its tip grey (≈ 90°) and the Doppler shift is small. From the temporal window only the tip is seen, in the midline at about 75 mm and over a short stretch. Measure the basilar from the foraminal window, at about 75–110 mm (Alexandrov et al. 2007).</p>`;}
@@ -1730,15 +1646,15 @@ function renderCard(){pathUI();grdUI();
   renderTask();announce();
 }
 
-let PLAY=null;function stopPlay(){if(PLAY){clearInterval(PLAY);PLAY=null;}stopCuff();vmrStop();bubStop();}
-const GRADES={mcaSten:['Grade',[[1,'< 50 %'],[2,'≥ 50 %']]],postRec:['Finding',[[1,'Hyperperfusion'],[2,'Residual stenosis'],[3,'Reocclusion']]],tandem:['Site',[[1,'Tandem (ICA + M1)'],[2,'Carotid T']]],vaso:['Course',[[1,'Grey zone, lower'],[2,'Grey zone, upper'],[3,'Mean ≥ 200'],[4,'With raised ICP']]],mcaOcc:['TIBI grade',[0,1,2,3,4,5].map(k=>[k,String(k)])],
-  icaSten:['NASCET',[[1,'70 %'],[2,'80 %'],[3,'90 %']]],sstl:['Waveform',[[1,'Type 1'],[2,'Type 2'],[3,'Type 3'],[4,'Type 4'],[5,'Reversed']]],icp:['Stage',[[1,'PI ↑'],[2,'EDV 0'],[3,'To and fro'],[4,'Spikes'],[5,'None']]],
-  acaSten:['Grade',[[1,'< 50 %'],[2,'≥ 50 %']]],icaOcc:['Vasomotor reserve',[[1,'Normal'],[2,'Reduced'],[3,'Exhausted']]],hypPost:['Rise',[[1,'+40 %'],[2,'+120 %']]],avm:['Size',[[1,'Small'],[2,'Large']]],rls:['Signals',[[1,'1–10'],[2,'> 10'],[3,'Curtain'],[4,'Curtain + at rest']]],pcaSten:['Grade',[[1,'< 50 %'],[2,'≥ 50 %']]],vaSten:['Grade',[[1,'< 50 %'],[2,'≥ 50 %']]],baSten:['Grade',[[1,'< 50 %'],[2,'≥ 50 %']]],
-  siphSten:['Level',[[1,'Below OA'],[2,'Above OA']]],vaOcc:['Vertebral signal',[[1,'No diastole'],[2,'To and fro']]],baOcc:['Vertebral signal',[[1,'No diastole'],[2,'To and fro']]]};
-const PLAYS={mcaOcc:['Play recanalisation',[0,1,2,3,5]],icp:['Play rising ICP',[1,2,3,4,5]]};
+let PLAY=null;function stopPlay(){if(PLAY){clearInterval(PLAY);PLAY=null;}stopCuff();vmrStop();}
+const GRADES={mcaSten:['Grade',[[1,'< 50 %'],[2,'≥ 50 %']]],postRec:['Finding',[[1,'Hyperperfusion'],[2,'Residual stenosis'],[3,'Reocclusion']]],tandem:['Site',[[1,'Tandem (ICA + M1)'],[2,'Carotid T']]],vaso:['Peak mean, cm/s',[[1,'120–159'],[2,'160–199'],[3,'≥ 200']]],mcaOcc:['TIBI grade',[0,1,2,3,4,5].map(k=>[k,String(k)])],
+  icaSten:['NASCET',[[1,'70 %'],[2,'80 %'],[3,'90 %']]],sstl:['Type',[[1,'I'],[2,'II'],[3,'III'],[4,'IV'],[5,'V']]],
+  acaSten:['Grade',[[1,'< 50 %'],[2,'≥ 50 %']]],icaOcc:['Vasomotor reserve',[[1,'Normal'],[2,'Reduced'],[3,'Exhausted']]],hypPost:['Vs other side',[[1,'< 50 %'],[2,'≥ 50 %']]],pcaSten:['Grade',[[1,'< 50 %'],[2,'≥ 50 %']]],vaSten:['Grade',[[1,'< 50 %'],[2,'≥ 50 %']]],baSten:['Grade',[[1,'< 50 %'],[2,'≥ 50 %']]],
+  vaOcc:['Site',[[1,'Before the PICA'],[2,'Beyond the PICA']]]};
+const PLAYS={mcaOcc:['Play recanalisation',[0,1,2,3,5]]};
 function condBox(){if(!S.cond)return '';const C=COND[S.cond.id],g=S.cond.g,G0=GRADES[S.cond.id];
   const ctl=G0&&S.mode==='explore'?`${S.cond.id==='sstl'&&CUFF?`<p class="cuffMsg" role="status">${CUFF.ph==='up'?'Cuff inflated above systolic pressure on the '+sw(S.cond.aff)+' upper arm (3–5 minutes in the original method, shortened here). Watch the '+sw(S.cond.aff)+' vertebral.':'Cuff released: reactive hyperaemia in the arm. The waveform is one type worse for a few seconds.'}</p>`:''}`:'';
-  return `<div class="pearl"><b>Condition · ${condName(S.cond)}${C.kind==='variant'?' · normal variant':''}</b>${ctl}<p style="margin:8px 0 0">What to look for:</p><ul class="find">${C.find(S.cond.aff,g).map(x=>`<li>${x}</li>`).join('')}${S.cond.id==='icp'&&S.wf>50?`<li><b>Wall filter ${S.wf} Hz:</b> a high filter can hide the slow backflow of oscillating flow; set it to 50 Hz or less.</li>`:''}</ul><p class="muted" style="margin:8px 0 0">${C.note}</p></div>`;}
+  return `<div class="pearl"><b>Condition · ${condName(S.cond)}${C.kind==='variant'?' · normal variant':''}</b>${ctl}<p style="margin:8px 0 0">What to look for:</p><ul class="find">${C.find(S.cond.aff,g).map(x=>`<li>${x}</li>`).join('')}</ul><p class="muted" style="margin:8px 0 0">${C.note}</p></div>`;}
 /* grade and condition tests in the device bar, next to the condition (0.15) */
 function grdUI(){const c=S.mode==='explore'?S.exCond:(S.mode==='protocol'?S.exCond:null),G0=c&&GRADES[c.id];
   $('grdCtl').hidden=!G0||$('condCtl').hidden;
@@ -1746,7 +1662,7 @@ function grdUI(){const c=S.mode==='explore'?S.exCond:(S.mode==='protocol'?S.exCo
   const acts=[];if(c&&S.mode==='explore'){if(PLAYS[c.id])acts.push(`<button type="button" id="tibiPlay" aria-pressed="${!!PLAY}">${PLAY?'Stop':PLAYS[c.id][0]}</button>`);if(c.id==='sstl')acts.push(`<button type="button" id="cuffBtn" aria-pressed="${!!CUFF}">${CUFF?'Stop cuff test':'Arm cuff test'}</button>`);if(c.id==='vaso'){const d=vDay();acts.push(`<button type="button" id="vdPrev" aria-label="Previous day"${d<=1?' disabled':''}>◀</button><button type="button" id="vdDay" disabled aria-live="polite">Day ${d}</button><button type="button" id="vdNext" aria-label="Next day"${d>=10?' disabled':''}>▶</button><button type="button" id="vdPlay" aria-pressed="${!!PLAY}">${PLAY?'Stop':'Play days 1–10'}</button>`);}}
   $('actLbl').textContent=c&&c.id==='vaso'?'Day after SAH':'Test';
   $('actCtl').hidden=!acts.length||$('condCtl').hidden;const ah=acts.join('');if($('actSeg').innerHTML!==ah)$('actSeg').innerHTML=ah;}
-$('grdSeg').onclick=e=>{const b=e.target.closest('[data-grade]');if(!b||!S.exCond)return;stopPlay();S.exCond.g=+b.dataset.grade;applyCond();grdUI();if(S.mode==='explore'&&S.exCond.id==='siphSten'){goCond();return;}setGate(S.depth,S.aim);};
+$('grdSeg').onclick=e=>{const b=e.target.closest('[data-grade]');if(!b||!S.exCond)return;stopPlay();S.exCond.g=+b.dataset.grade;applyCond();grdUI();setGate(S.depth,S.aim);};
 $('actSeg').onclick=e=>{const b=e.target.closest('button');if(!b||!S.exCond)return;
   if(b.id==='vdPrev'||b.id==='vdNext'){stopPlay();S.vday=clamp(vDay()+(b.id==='vdNext'?1:-1),1,10);applyCond();setGate(S.depth,S.aim);grdUI();renderCard();return;}
   if(b.id==='vdPlay'){if(PLAY){stopPlay();grdUI();renderCard();return;}S.vday=1;const step=()=>{applyCond();setGate(S.depth,S.aim);grdUI();renderCard();};step();PLAY=setInterval(()=>{if(!S.exCond||S.exCond.id!=='vaso'||S.vday>=10){stopPlay();grdUI();renderCard();return;}S.vday++;step();},1800);grdUI();return;}
@@ -1758,13 +1674,13 @@ function wireCond(){}
 
 /* Explore: choosing a condition takes the probe to the window, side and gate of its main finding (0.15).
    w window, t target (TARGETS id; VA takes the lesion side), s side: 'aff' lesion side, or a fixed side for conditions without one */
-const GO={hypoA1:{w:'temporal',t:'A1'},fetal:{w:'temporal',t:'P1'},hypoVA:{w:'foraminal',t:'VA'},
-  mcaSten:{w:'temporal',t:'M1'},postRec:{w:'temporal',t:'M1'},tandem:{w:'temporal',t:g=>g===2?'P1':'A1'},acaSten:{w:'temporal',t:'A1'},pcaSten:{w:'temporal',t:'P1'},siphSten:{w:'orbital',t:g=>g===2?'C2':'OA'},vaSten:{w:'foraminal',t:'VA'},baSten:{w:'foraminal',t:'BAp'},
+const GO={hypoVA:{w:'foraminal',t:'VA'},
+  mcaSten:{w:'temporal',t:'M1'},postRec:{w:'temporal',t:'M1'},tandem:{w:'temporal',t:g=>g===2?'P1':'A1'},acaSten:{w:'temporal',t:'A1'},pcaSten:{w:'temporal',t:'P1'},vaSten:{w:'foraminal',t:'VA'},baSten:{w:'foraminal',t:'BAp'},
   icaOcc:{w:'orbital',t:'OA'},mcaOcc:{w:'temporal',t:'M1'},vaOcc:{w:'foraminal',t:'VA'},baOcc:{w:'foraminal',t:'BAd'},
-  icaSten:{w:'submand',t:'ICAx'},sstl:{w:'foraminal',t:'VA'},hypPost:{w:'temporal',t:'M1'},avm:{w:'temporal',t:'M1'},moya:{w:'temporal',t:'M1',s:'R'},vasc:{w:'temporal',t:'M1',s:'R',m:'The worse stenoses are on the left (M1 and A1): switch the probe to the left side.'},
-  rls:{w:'temporal',t:'M1',s:'R'},icp:{w:'temporal',t:'M1',s:'R'},vaso:{w:'temporal',t:'M1'},hyper:{w:'temporal',t:'M1'}};
+  icaSten:{w:'submand',t:'ICAx'},sstl:{w:'foraminal',t:'VA'},hypPost:{w:'temporal',t:'M1'},
+  vaso:{w:'temporal',t:'M1'},hyper:{w:'temporal',t:'M1'}};
 const WNAME={temporal:'temporal',foraminal:'transforaminal',orbital:'orbital',submand:'submandibular'};
-function goCond(){const c=S.exCond;if(c&&(c.id==='rls'||c.id==='icaOcc'))$('moreCtl').open=true;if(!c||S.mode!=='explore'){setGate(S.depth,S.aim);return;}const g=GO[c.id];if(!g){$('gateMsg').textContent='';setGate(S.depth,S.aim);return;}
+function goCond(){const c=S.exCond;if(c&&c.id==='icaOcc'&&!matchMedia('(max-width:999px)').matches)$('moreCtl').open=true;if(!c||S.mode!=='explore'){setGate(S.depth,S.aim);return;}const g=GO[c.id];if(!g){$('gateMsg').textContent='';setGate(S.depth,S.aim);return;}
   stopGate();const side=g.s||(noSide(c.id)?'R':c.aff);S.wnd=g.w;if(g.w!=='foraminal')S.side=side;
   let t=typeof g.t==='function'?g.t(c.g):g.t;if(t==='VA')t='VA_'+(noSide(c.id)?'R':c.aff);
   applyWindow(false);const B=BEST()[t],w=W();if(B)setGate(B.d,B.a);else setGate(w.start[0],w.start[1]);
@@ -1785,8 +1701,6 @@ function renderTask(){const ts=$('taskStrip');let h='';
 /* ---------- cases ---------- */
 const CASES=[
  {id:'normal',age:0,story:()=>'26-year-old with recurrent tension-type headaches and a normal neurological examination. Baseline TCD.'},
- {id:'hypoA1',age:0,story:()=>'Healthy 23-year-old volunteer on a TCD course. No symptoms, no vascular risk factors.'},
- {id:'fetal',age:1,story:()=>'41-year-old after a single episode of rotatory vertigo, now symptom-free. Brain MRI normal.'},
  {id:'hypoVA',age:1,story:()=>'55-year-old with brief positional dizziness and no focal neurological signs.'},
  {id:'mcaSten',age:2,g:()=>rnd()<0.5?1:2,story:a=>`63-year-old with diabetes and hypertension. Two episodes of transient ${a==='L'?'right arm weakness with word-finding difficulty':'left arm weakness with slurred speech'} in the last month.`},
  {id:'icaOcc',age:3,g:()=>1+Math.floor(rnd()*3),story:a=>`70-year-old smoker, three weeks after a minor stroke with ${sw(opp(a))}-sided weakness. The neck vessels have not been examined yet.`},
@@ -1799,22 +1713,16 @@ const CASES=[
  {id:'sstl',age:2,g:()=>2+Math.floor(rnd()*4),story:a=>`68-year-old smoker with brief dizziness when working with the ${sw(a)} arm above the head. Blood pressure ${a==='L'?'150/85 mmHg on the right arm, 115/70 on the left':'115/70 mmHg on the right arm, 150/85 on the left'}.`},
  {id:'acaSten',age:2,g:()=>2,story:a=>`64-year-old with diabetes. Two brief episodes of weakness of the ${sw(opp(a))} leg this week.`},
  {id:'pcaSten',age:1,g:()=>rnd()<0.5?1:2,story:a=>`59-year-old with hypertension. Three days ago a transient loss of the ${sw(opp(a))} half of the visual field in both eyes.`},
- {id:'siphSten',age:1,g:()=>rnd()<0.5?1:2,story:a=>`57-year-old with long-standing diabetes. Three episodes of ${a==='L'?'right hand weakness with word-finding difficulty':'left hand weakness'} in the last month. The neck vessels look normal on duplex.`},
  {id:'vaSten',age:2,g:()=>2,story:a=>`66-year-old smoker with brief attacks of rotatory vertigo and unsteady gait over the last weeks.`},
  {id:'baSten',age:3,g:()=>2,story:()=>'72-year-old with repeated brief episodes of double vision, slurred speech and unsteadiness over two weeks.'},
  {id:'vaOcc',age:1,g:()=>rnd()<0.5?1:2,story:a=>`48-year-old since this morning with vertigo, hoarseness and difficulty swallowing, ${sw(a)} facial numbness and a ${sw(a)} Horner syndrome, and loss of pain sensation on the ${sw(opp(a))} side of the body.`},
- {id:'baOcc',age:2,g:()=>rnd()<0.5?1:2,story:()=>'61-year-old with double vision and slurred speech since the evening, now drowsy, with weakness of all four limbs developing over hours.'},
- {id:'hypPost',age:2,g:()=>2,story:a=>`69-year-old, day 1 after ${sw(a)} carotid endarterectomy for a symptomatic 80 % stenosis. Since this morning a severe ${sw(a)}-sided headache; blood pressure 175/95 mmHg.`},
- {id:'avm',age:0,g:()=>2,story:a=>`27-year-old after a first generalised seizure. A ${sw(a)} temporoparietal lesion was seen on CT; MRI is booked for next week.`},
- {id:'moya',age:0,story:()=>'36-year-old woman with recurrent brief episodes of weakness, sometimes of the right and sometimes of the left arm, over two years. No vascular risk factors.'},
- {id:'vasc',age:1,story:()=>'44-year-old with headache for six weeks, two small strokes in different territories on MRI, raised ESR and a mild lymphocytic CSF pleocytosis.'},
- {id:'rls',age:0,g:()=>1+Math.floor(rnd()*4),story:()=>'39-year-old with a cryptogenic stroke in a left MCA branch. Long-term ECG and the neck vessels were normal. Question: right-to-left shunt?'},
- {id:'icp',age:1,g:()=>1+Math.floor(rnd()*4),story:()=>'58-year-old in intensive care, day 3 after a large intracerebral haemorrhage, now deeply comatose. Heart rate 75/min, ventilated with normal CO₂, mean arterial pressure 85 mmHg.'}];
+ {id:'baOcc',age:2,story:()=>'61-year-old with double vision and slurred speech since the evening, now drowsy, with weakness of all four limbs developing over hours.'},
+ {id:'hypPost',age:2,g:()=>2,story:a=>`69-year-old, day 1 after ${sw(a)} carotid endarterectomy for a symptomatic 80 % stenosis. Since this morning a severe ${sw(a)}-sided headache; blood pressure 175/95 mmHg.`}];
 const noSide=id=>id==='normal'||!!COND[id].noSide;
-function newCase(){CNT=null;cntUI();vmrStop();bubStop();S.tccs=false;const pool=CASES.filter(c=>!S.cs||c.id!==S.cs.id),C=pool[Math.floor(rnd()*pool.length)];
+function newCase(){CNT=null;cntUI();vmrStop();S.tccs=false;const pool=CASES.filter(c=>!S.cs||c.id!==S.cs.id),C=pool[Math.floor(rnd()*pool.length)];
   S.cs={id:C.id,aff:rnd()<0.5?'R':'L',g:C.g?C.g():undefined,C,dx:null,side:null,done:false,pts:0};S.csN++;
   S.age=C.age;S.anat=false;S.dir=false;S.win='good';S.gain=0;$('gain').value=0;$('gainOut').textContent='0 dB';
-  REP={R:{},L:{},M:{},F:{}};saveRep();renderReport();PROF.length=0;drawProfile();S.wnd='temporal';S.side='R';applyWindow(true);
+  {const cs=REP.P&&/^case/.test(REP.P.key),m=cs?'':repFresh();REP=NOREP();$('repMsg').textContent=m.trim();}saveRep();renderReport();PROF.length=0;drawProfile();S.wnd='temporal';S.side='R';applyWindow(true);
   setGate(36+Math.floor(rnd()*40),Math.round((rnd()-0.5)*40));} // neutral start: the gate does not land on the finding
 function renderCases(){const c=S.cs;if(!c){newCase();return;}
   const keys=Object.keys(COND),max=(S.csN-(c.done?0:1))*2,pct=max?Math.round(S.csScore/max*100):0;
@@ -1877,12 +1785,12 @@ const TSTEPS=[
  {key:'P1',rng:[60,75],dir:'toward',name:'PCA P1',do:'Tilt dorsally behind the bifurcation and look for flow toward the probe.',hint:'60–75 mm, toward the probe, dorsal tilt'},
  {key:'P2',rng:[55,68],dir:'away',name:'PCA P2',do:'Tilt further dorsal around the midbrain until the flow runs away from the probe.',hint:'about 60 mm, away from the probe, more dorsal'}];
 for(const sd of ['R','L'])for(const t of TSTEPS)PSTEPS.push({...t,wnd:'temporal',side:sd});
-PSTEPS.push({wnd:'foraminal',side:'R',key:'VA_R',rng:[60,80],dir:'away',name:'Right vertebral V4',do:'Probe below the occiput, aiming at the bridge of the nose. Tilt slightly to the right and find flow away from the probe at 60–80 mm.',hint:'60–80 mm, away from the probe, right tilt'});
-PSTEPS.push({wnd:'foraminal',side:'L',key:'VA_L',rng:[60,80],dir:'away',name:'Left vertebral V4',do:'Tilt slightly to the left and find the other vertebral artery.',hint:'60–80 mm, away from the probe, left tilt'});
+PSTEPS.push({wnd:'foraminal',side:'R',key:'VA_R',rng:[55,80],dir:'away',name:'Right vertebral V4',do:'Probe below the occiput, aiming at the bridge of the nose. Start at 75 mm, tilt slightly to the right and find flow away from the probe.',hint:'about 55–80 mm in this model, away from the probe, right tilt'});
+PSTEPS.push({wnd:'foraminal',side:'L',key:'VA_L',rng:[55,80],dir:'away',name:'Left vertebral V4',do:'Tilt slightly to the left and find the other vertebral artery.',hint:'about 55–80 mm in this model, away from the probe, left tilt'});
 PSTEPS.push({wnd:'foraminal',side:'M',key:'BAp',rng:[80,95],dir:'away',name:'Basilar, proximal',do:'Follow the vertebral arteries deeper toward the midline until they join: the basilar artery begins.',hint:'80–95 mm, away from the probe, midline'});
 PSTEPS.push({wnd:'foraminal',side:'M',key:'BAd',rng:[95,110],dir:'away',name:'Basilar, distal',do:'Follow the basilar artery further in small steps.',hint:'95–110 mm, away from the probe, midline'});
-for(const sd of ['R','L']){PSTEPS.push({wnd:'orbital',side:sd,key:'OA',rng:[40,60],dir:'toward',name:'Ophthalmic artery',do:'Power as low as possible, eye closed, light pressure. Aim straight back and find flow toward the probe at 40–60 mm with a high-resistance waveform.',hint:'40–60 mm, toward the probe, high resistance'});
-  PSTEPS.push({wnd:'orbital',side:sd,key:'SIPH',rng:[60,75],dir:null,name:'Carotid siphon',do:'Go deeper to 60–75 mm. Tilting down finds the parasellar part (toward), tilting up the supraclinoid part (away). Save any siphon segment.',hint:'60–75 mm; down: toward, up: away'});}
+for(const sd of ['R','L']){PSTEPS.push({wnd:'orbital',side:sd,key:'OA',rng:[40,50],dir:'toward',name:'Ophthalmic artery',do:'Power as low as possible, eye closed, light pressure. Aim straight back and find flow toward the probe at 40–50 mm with a high-resistance waveform.',hint:'40–50 mm, toward the probe, high resistance'});
+  PSTEPS.push({wnd:'orbital',side:sd,key:'SIPH',rng:[58,75],dir:null,name:'Carotid siphon',do:'Go deeper, from about 58 mm. Tilting down finds the parasellar part (toward), tilting up the supraclinoid part (away). Save any siphon segment.',hint:'58–65 mm, in this model down to 75 mm; down: toward, up: away'});}
 for(const sd of ['R','L'])PSTEPS.push({wnd:'submand',side:sd,key:'ICAx',rng:[40,60],dir:'away',name:'Extracranial ICA',do:'Probe about 2 cm below the angle of the jaw, aimed toward the skull base. Find the low-resistance flow away from the probe (in the model at about 50 mm). It is the reference for the MCA/ICA index (Lindegaard).',hint:'about 50 mm, away from the probe, low resistance'});
 const PMAX=PSTEPS.length*2;
 function ensureProto(){if(!S.proto)S.proto={i:0,log:[],tries:0,hint:false,usedHint:false,shown:false,fb:null};return S.proto;}
@@ -1922,7 +1830,7 @@ function renderProtocol(){
   on('pRestart',restartProto);on('pSave',protoSave);
   const dd=card.querySelector('details[data-k=steps]');if(dd)dd.addEventListener('toggle',()=>{S.openSteps=dd.open;});
 }
-function restartProto(){S.proto=null;REP={R:{},L:{},M:{},F:{}};saveRep();renderReport();S.wnd='temporal';S.side='R';applyWindow(true);}
+function restartProto(){S.proto=null;$('repMsg').textContent=repFresh().trim();REP=NOREP();saveRep();renderReport();S.wnd='temporal';S.side='R';applyWindow(true);}
 function protoSave(){
   const P=ensureProto(),st=PSTEPS[P.i],r=summarize(G);
   if(r.none){P.fb={cls:'no',t:'No flow at the gate.',m:'Nothing to save. Change depth or tilt until the M-mode shows flow at the gate.'};renderCard();return;}
@@ -1930,7 +1838,7 @@ function protoSave(){
   if(!stepMatches(st,act)){P.tries++;P.fb={cls:'no',t:'Not this vessel.',m:`The gate was on ${aName(act)} (${S.depth} mm, ${r.dir==='toward'?'toward the probe':r.dir==='away'?'away from the probe':'both directions'}). Look for: ${st.hint}.${P.tries>=2?' You can use “Show me”.':''}`};renderCard();return;}
   const duplex=tccsOn(),ta=duplex?trueAngle():null,c=cOfStep(st),good=duplex?(ta!=null&&Math.abs(S.corr-ta)<=10):c>=0.92,assisted=S.anat||P.shown,first=P.tries===0&&!P.usedHint;
   const pts=assisted?(P.shown?0:1):(first&&good?2:1);
-  storeReading(st.key==='SIPH'?act:st.key,act,r);P.log[P.i]={pts,vm:r.vm};
+  storeReading(st.key==='SIPH'?act:st.key,act,r);if(REPNOTE)$('repMsg').textContent=REPNOTE.trim();P.log[P.i]={pts,vm:r.vm};
   const al=Math.round(c*100);
   P.fb={cls:pts===2?'ok':'half',t:pts===2?(duplex?'Correct, angle well corrected.':'Correct, well aligned.'):'Correct vessel.',
     m:`${aName(act)[0].toUpperCase()+aName(act).slice(1)}: PSV ${Math.round(r.pk)}, mean ${Math.round(r.vm)} cm/s at ${S.depth} mm. ${duplex?(good?`TCCS: angle correction ${Math.abs(S.corr)}° fits the vessel (${Math.round(Math.abs(ta))}°), corrected mean ${Math.round(r.vm/Math.cos(S.corr*RAD))} cm/s.`:`TCCS: angle correction ${Math.abs(S.corr)}°, but the vessel runs at ${ta==null?'–':Math.round(Math.abs(ta))+'°'} to the beam here. Turn the white line along the vessel.`):good?`Alignment ${al} % of the best this window allows.`:`Alignment only ${al} % of what this window allows, so the velocity reads too low. Tilt until it is highest: in blind TCD the highest velocity is the best-aligned one.`}${assisted?(P.shown?' The gate was placed for you, so no points.':' Anatomy was visible, so 1 point.'):''}${!first&&!assisted?' Not on the first try or with a hint, so 1 point.':''}`};
@@ -1998,7 +1906,7 @@ function findMax(){const w=W(),g=atGate();if(!g.length)return null;const keyOf=e
     const g0=evalAt(d,a),gl=gateList(g0,w);if(!gl.length||keyOf(gl[0])!==k0||gl[0].share<0.5)continue;const r=summarize(g0);if(r.none)continue;
     const sc=r.vm-0.02*(Math.abs(d-S.depth)+Math.abs(a-S.aim));if(!best||sc>best.sc)best={d,a,vm:r.vm,sc};}
   return best;}
-$('vmrBtn').onclick=vmrStart;$('bubBtn').onclick=bubStart;
+$('vmrBtn').onclick=vmrStart;
 $('maxBtn').onclick=()=>{const msg=$('gateMsg');if(locked()){msg.textContent='Answer the question first.';return;}stopGate();const b=findMax();
   if(!b){msg.textContent='No vessel at the gate. Find a signal first.';return;}
   const r0=summarize(G),was=r0.none?'–':Math.round(r0.vm);if(b.d===S.depth&&b.a===S.aim){msg.textContent='Already at the highest velocity nearby ('+was+' cm/s).';return;}
@@ -2015,7 +1923,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopPlay();st
   else if(S.mode==='protocol'){S.anat=false;const P=ensureProto();if(P.i===0&&!P.log.length&&(S.wnd!=='temporal'||S.side!=='R')){S.wnd='temporal';S.side='R';applyWindow(true);return;}}
   else if(S.mode==='explore'){S.anat=true;S.dir=true;}
   S.quiz=null;applyCond();syncToggles();setGate(S.depth,S.aim);renderCard();});
-const GDEF={postRec:1,tandem:1,icaOcc:3,hypPost:2,avm:2,rls:2,mcaSten:2,vaso:1,mcaOcc:0,icaSten:2,sstl:3,icp:1,acaSten:2,pcaSten:2,vaSten:2,baSten:2,siphSten:1,vaOcc:2,baOcc:2};
+const GDEF={postRec:1,tandem:1,icaOcc:3,hypPost:2,mcaSten:2,vaso:1,mcaOcc:0,icaSten:2,sstl:3,acaSten:2,pcaSten:2,vaSten:2,baSten:2,vaOcc:2};
 $('condSel').onchange=e=>{stopPlay();const id=e.target.value;S.exCond=id==='normal'?null:{id,aff:(S.exCond&&S.exCond.aff)||'R',g:GDEF[id]};applyCond();syncToggles();if(S.mode==='explore'&&S.exCond)goCond();else setGate(S.depth,S.aim);};
 document.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>{if(!S.exCond)return;S.exCond.aff=b.dataset.les;applyCond();syncToggles();if(S.mode==='explore')goCond();else setGate(S.depth,S.aim);});
 $('tMeas').onclick=()=>{S.meas=!S.meas;syncToggles();drawScreen();};
@@ -2073,7 +1981,7 @@ gestures(VIEW.svg);gestures(VIEW.fan);
 // device steppers: tap for one step, hold to repeat (faster after a moment); they drive the hidden range inputs
 /* 0.20: wall filter and manual spectrum scale (Tools and tests) */
 function spUI(){const lim=NYQ();if(S.spScale*2>lim)S.spScale=Math.max(25,Math.floor(lim/2/25)*25);$('spAuto').setAttribute('aria-pressed',String(!S.spMan));$('spAuto').textContent=S.spMan?'Manual scale':'Auto scale';$('spManCtl').hidden=!S.spMan;$('scOut').textContent='±'+Math.round(Math.min(2*S.spScale,lim)/2);
-  $('spHint').textContent=`Depth ${S.depth} mm: the highest pulse repetition frequency gives about ${lim} cm/s from top to bottom (model); beyond the scale the spectrum aliases. Wall filter ${S.wf} Hz ≈ ${Math.round(WFV())} cm/s; devices usually use 50–200 Hz, 50 Hz or less for circulatory arrest.`;}
+  $('spHint').textContent=`Depth ${S.depth} mm: the highest pulse repetition frequency gives about ${lim} cm/s from top to bottom (model); beyond the scale the spectrum aliases. Wall filter ${S.wf} Hz ≈ ${Math.round(WFV())} cm/s; devices usually use 50–200 Hz; a high setting can hide slow backflow.`;}
 const spApply=()=>{scaleFor();prefill();drawScreen();spUI();};
 $('wfSel').onchange=e=>{S.wf=+e.target.value;readouts();spApply();renderCard();};
 $('spAuto').onclick=()=>{S.spMan=!S.spMan;if(S.spMan){S.spScale=Math.max(25,Math.round((VMAX-VMIN)/2/25)*25);S.spBase=BFRAC;}spApply();};
@@ -2114,8 +2022,7 @@ $('tSound').onclick=()=>{const on=$('tSound').getAttribute('aria-pressed')!=='tr
     if(AC){if(on)AC.resume();gn.gain.setTargetAtTime(on?.5:0,AC.currentTime,.05);}$('tSound').setAttribute('aria-pressed',String(on));}catch(err){}};
 function sound(t){if(!AC||$('tSound').getAttribute('aria-pressed')!=='true')return;
   if(RD.none){gn.gain.setTargetAtTime(0.05,AC.currentTime,.05);bp.frequency.setTargetAtTime(300,AC.currentTime,.05);return;}
-  const v=Math.abs(wave(VES(RD.main.vi),RD.vb||RD.vm,t)),f=clamp(2*2e6*(v/100)/1540,60,6000),e=mesAt(t);
-  if(e){bp.frequency.setTargetAtTime(f*1.1,AC.currentTime,.005);bp.Q.setTargetAtTime(25,AC.currentTime,.005);gn.gain.setTargetAtTime(1.6,AC.currentTime,.005);return;}
+  const v=Math.abs(wave(VES(RD.main.vi),RD.vb||RD.vm,t)),f=clamp(2*2e6*(v/100)/1540,60,6000);
   bp.frequency.setTargetAtTime(f,AC.currentTime,.01);bp.Q.setTargetAtTime(3,AC.currentTime,.05);gn.gain.setTargetAtTime(.5,AC.currentTime,.05);}
 
 // first visit: three short hints at the real controls, then never again (Help can start it again)
