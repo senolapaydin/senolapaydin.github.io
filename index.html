@@ -6,9 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Neuro Tools</title>
 <meta name="description" content="Free interactive teaching tools for clinical neuroanatomy by Senol Apaydin, MD.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<!-- Fonts: SIL Open Font License 1.1, see assets/fonts/OFL.txt -->
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+</style>
 <style>
 /* Layout: the reading-room look of the Stroke Territory Explorer, as a front desk — short masthead, then the tools as film-strip cards grouped by field, then the shared credit and licence. */
 :root{
@@ -95,7 +101,7 @@ footer a{color:var(--accent)}
     <div>
       <p class="eyebrow">Interactive teaching models · neurology</p>
       <h1>Neuro Tools</h1>
-      <p class="lede">Small, free tools for learning clinical neuroanatomy at the bedside and in the reading room. Each runs in the browser, with nothing to install.</p>
+      <p class="lede">Small, free tools for learning clinical neuroanatomy. Each runs in the browser, with nothing to install.</p>
     </div>
     <div class="who">
       <div><b>Senol Apaydin, MD</b> · <a href="https://forms.gle/Kkqwi2ty6nHeFRfY7" target="_blank" rel="noopener">Contact</a></div>
@@ -113,8 +119,8 @@ footer a{color:var(--accent)}
         <div class="body">
           <h3>Stroke Territory Explorer</h3>
           <p>Occlude an artery on the Circle of Willis and its territory lights up on real MRI slices from a published 3D atlas of 1,298 stroke patients. Read the matching syndrome, or work backwards from the findings.</p>
-          <ul><li>26 territories and border zones, every statement sourced with page numbers</li><li>22 classic syndromes as presets, case mode, shareable views</li><li>ASPECTS regions on the two scoring levels, with the score for each MCA occlusion</li></ul>
-          <div class="meta"><span class="pill live">1.1.5</span><span class="pill lic">GPL-3.0</span><span class="go">Open →</span></div>
+          <ul><li>26 territories and border zones, every statement backed by a cited source</li><li>22 classic syndromes as presets, case mode, shareable views</li><li>ASPECTS regions on the two scoring levels, with the score for each MCA occlusion</li></ul>
+          <div class="meta"><span class="pill live">1.1.9</span><span class="pill lic">GPL-3.0</span><span class="go">Open →</span></div>
         </div>
       </a>
 
@@ -139,7 +145,7 @@ footer a{color:var(--accent)}
 
       <div class="card soon" aria-disabled="true">
         <div class="film shot"><img src="assets/emg-sound-trainer.jpg" width="1200" height="522" loading="lazy" alt="EMG Sound Trainer: needle EMG sweep of a normal muscle at moderate force with several motor units, their firing rates below, and the analysis of one motor unit potential with its duration, amplitude and the normal reference for the muscle and age"></div>
-        <div class="body"><h3>EMG Sound Trainer</h3><p>Hear and see needle EMG: spontaneous activity, motor unit potentials and recruitment, synthesised in the browser and checked against the textbook. With quizzes and the time course after a nerve injury.</p>
+        <div class="body"><h3>EMG Sound Trainer</h3><p>Hear and see needle EMG: spontaneous activity, motor unit potentials and recruitment, synthesised in the browser and checked against published sources. With quizzes and the time course after a nerve injury.</p>
           <div class="meta"><span class="pill dev">In development</span><span class="go">Soon</span></div></div>
       </div>
 
