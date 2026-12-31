@@ -9,7 +9,7 @@ Each tool runs in the browser, with nothing to install.
 |---|---|---|
 | Stroke Territory Explorer | [`stroke-explorer/`](stroke-explorer/) | 1.1.9 |
 | Willis Flow Explorer | [`willis-flow-explorer/`](willis-flow-explorer/) | Beta |
-| Transcranial Doppler Explorer | [`transcranial-doppler-explorer/`](transcranial-doppler-explorer/) | In development |
+| Transcranial Doppler Explorer | [`transcranial-doppler-explorer/`](transcranial-doppler-explorer/) | Beta |
 | EMG Sound Trainer | – | In development |
 | Vertigo Explorer | – | In development |
 | TARDOC Neuro | – | In development |

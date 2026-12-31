@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
 <title>Transcranial Doppler Explorer</title>
-<!-- Transcranial Doppler Explorer 0.30.4 (in development) · © 2026 Senol Apaydin, MD · built with the help of AI · Licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · provided without warranty · teaching model, not for clinical decisions. The embedded background MRI (ICBM 2009c T2 template) stays under its own McGill copyright notice, given in the footer. -->
+<!-- Transcranial Doppler Explorer 0.30.4 (beta) · © 2026 Senol Apaydin, MD · built with the help of AI · Licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · provided without warranty · teaching model, not for clinical decisions. The embedded background MRI (ICBM 2009c T2 template) stays under its own McGill copyright notice, given in the footer. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -320,7 +320,7 @@ footer{margin:28px max(20px,env(safe-area-inset-left,0px)) 0}
 
 <div class="app">
   <header class="bar">
-    <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#0a0d0f"/><path d="M5 17 L9 17 L11 9 L14 21 L16 13 L18 17 L23 17" fill="none" stroke="#5ec6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TCD Explorer</b><span class="ver">0.30.4 in development</span></div>
+    <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#0a0d0f"/><path d="M5 17 L9 17 L11 9 L14 21 L16 13 L18 17 L23 17" fill="none" stroke="#5ec6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TCD Explorer</b><span class="ver">0.30.4 beta</span></div>
     <nav class="path" aria-label="Learning path"><button type="button" data-mode="protocol"><span class="n">1</span>Protocol<span class="pc" id="pcProto"></span></button><span class="sep" aria-hidden="true"></span><button type="button" data-mode="identify"><span class="n">2</span>Identify<span class="pc" id="pcId"></span></button><span class="sep" aria-hidden="true"></span><button type="button" data-mode="cases"><span class="n">3</span>Cases<span class="pc" id="pcCases"></span></button></nav>
     <div class="bar-r"><button type="button" class="sandbox" data-mode="explore">Explore</button><button type="button" id="helpBtn" class="help-btn" aria-label="How to use"><i>i</i><span class="ht">How to use</span></button></div>
   </header>
@@ -423,7 +423,7 @@ footer{margin:28px max(20px,env(safe-area-inset-left,0px)) 0}
   </main>
 
   <footer>
-    <p>© 2026 · <b>Created by Senol Apaydin, MD</b>, built with the help of AI · Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · Version 0.30.4 (in development) · 1 January 2027 · Provided without warranty.</p>
+    <p>© 2026 · <b>Created by Senol Apaydin, MD</b>, built with the help of AI · Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · Version 0.30.4 (beta) · 1 January 2027 · Provided without warranty.</p>
     <details class="news"><summary>What’s new</summary><ul>
       <li><b>0.30.4</b> · Basilar occlusion: one waveform (no flow at the end of diastole), now also in the PICAs; the choice «To and fro» is removed. Newer sources for basilar and vertebral occlusion and for to-and-fro flow in the report (Lee et al. 2023, Takekawa et al. 2022, Onkar et al. 2022, Psychogios et al. 2020).</li>
     </ul></details>
