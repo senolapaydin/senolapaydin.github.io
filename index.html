@@ -1,0 +1,181 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neuro Tools</title>
+<meta name="description" content="Free interactive teaching tools for clinical neuroanatomy by Senol Apaydin, MD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the reading-room look of the Stroke Territory Explorer, as a front desk — short masthead, then the tools as film-strip cards grouped by field, then the shared credit and licence. */
+:root{
+  --bg:#edf1f2; --surface:#fbfcfc; --ink:#111a1e; --muted:#55646b; --line:#d1dadd;
+  --accent:#0a6f80; --accent-ink:#ffffff; --soft:#dfe8ea;
+  --film:#07090a; --film-line:#252d32; --film-ink:#93a0a7; --glow:#60dcec; --occl:#ff6b3d;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1113; --surface:#141a1d; --ink:#e2e9ec; --muted:#93a1a8; --line:#253035;
+    --accent:#5ec6d4; --accent-ink:#04171b; --soft:#1a2327; --film-line:#2c353b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1113; --surface:#141a1d; --ink:#e2e9ec; --muted:#93a1a8; --line:#253035;
+  --accent:#5ec6d4; --accent-ink:#04171b; --soft:#1a2327; --film-line:#2c353b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 56px;display:flex;flex-direction:column;gap:40px}
+.eyebrow{font:500 11px/1.35 var(--f-mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0}
+.mast{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:28px}
+.mast h1{font:700 clamp(34px,5vw,58px)/.98 var(--f-display);letter-spacing:-.03em;margin:10px 0 14px;text-wrap:balance}
+.mast .lede{margin:0;color:var(--muted);max-width:58ch;font-size:17px}
+.who{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.who b{color:var(--ink);font-weight:600;font-size:15px}
+.who a{color:var(--accent)}
+.who .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font:500 11px/1 var(--f-mono);letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:6px 9px;color:var(--muted);background:var(--surface)}
+@media (max-width:760px){.mast{grid-template-columns:minmax(0,1fr)}}
+
+.group{display:flex;flex-direction:column;gap:14px}
+.group header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.group h2{font:700 22px/1.1 var(--f-display);letter-spacing:-.01em;margin:0}
+.group header p{margin:0;font-size:14px;color:var(--muted)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;min-width:0;transition:border-color .15s, transform .15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+a.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.film{background:var(--film);border-bottom:1px solid var(--film-line);aspect-ratio:16/7;max-width:100%;position:relative;display:flex;align-items:center;justify-content:center}
+.film svg{width:62%;height:auto;max-height:88%;display:block}
+.film .seq{position:absolute;top:8px;left:10px;font:500 10px/1 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--film-ink)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font:700 19px/1.15 var(--f-display);margin:0;letter-spacing:-.01em}
+.body p{margin:0;font-size:14.5px;color:var(--muted)}
+.meta{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 11.5px var(--f-mono);color:var(--muted)}
+.pill{border-radius:999px;padding:4px 8px;font:500 10.5px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid currentColor}
+.pill.live{color:var(--accent)}
+.pill.dev{color:var(--muted)}
+.pill.lic{color:var(--muted)}
+.meta .go{margin-left:auto}
+.go{color:var(--accent);font-weight:600}
+.card.soon .body{opacity:.82}
+.card.soon .go{color:var(--muted);font-weight:500}
+
+.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.feature .film{aspect-ratio:auto;min-height:220px;border-bottom:0;border-right:1px solid var(--film-line)}
+.feature .film svg{width:78%}
+.feature .body{padding:22px 24px}
+.feature .body h3{font-size:26px}
+.feature .body p{font-size:15.5px}
+.feature ul{margin:4px 0 0;padding-left:18px;font-size:14.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.feature.wide{grid-template-columns:minmax(0,1fr)}
+.feature.wide .film.shot{min-height:0;aspect-ratio:1593/653;border-right:0;border-bottom:1px solid var(--film-line)}
+.film.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.feature.wide .body p,.feature.wide ul{max-width:72ch}
+@media (max-width:760px){.feature{grid-template-columns:minmax(0,1fr)}.feature .film{border-right:0;border-bottom:1px solid var(--film-line);min-height:170px}}
+
+.note{font-size:13px;color:var(--muted);background:var(--soft);border-radius:10px;padding:12px 14px;max-width:80ch}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+footer p{margin:0;max-width:96ch}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion: reduce){a.card{transition:none}a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <p class="eyebrow">Interactive teaching models · neurology</p>
+      <h1>Neuro Tools</h1>
+      <p class="lede">Small, free tools for learning clinical neuroanatomy at the bedside and in the reading room. Each runs in the browser, with nothing to install.</p>
+    </div>
+    <div class="who">
+      <div><b>Senol Apaydin, MD</b> · <a href="https://forms.gle/Kkqwi2ty6nHeFRfY7" target="_blank" rel="noopener">Contact</a></div>
+      <span>Neurology · Switzerland</span>
+      <div class="tagrow"><span class="tag">free for teaching</span><span class="tag">no login</span><span class="tag">works offline as a file</span></div>
+    </div>
+  </header>
+
+  <section class="group" aria-labelledby="g-vasc">
+    <header><h2 id="g-vasc">Neurovascular</h2><p>Vessels, territories, flow and ultrasound</p></header>
+    <div class="grid">
+
+      <a class="card feature wide" href="stroke-explorer/">
+        <div class="film shot"><img src="stroke-explorer/preview.jpg" width="1593" height="653" alt="Stroke Territory Explorer: the left M1 segment occluded on the Circle of Willis schematic, and the left MCA territory highlighted on axial and coronal MRI slices"></div>
+        <div class="body">
+          <h3>Stroke Territory Explorer</h3>
+          <p>Occlude an artery on the Circle of Willis and its territory lights up on real MRI slices from a published 3D atlas of 1,298 stroke patients. Read the matching syndrome, or work backwards from the findings.</p>
+          <ul><li>26 territories and border zones, every statement sourced with page numbers</li><li>22 classic syndromes as presets, case mode, shareable views</li><li>ASPECTS regions on the two scoring levels, with the score for each MCA occlusion</li></ul>
+          <div class="meta"><span class="pill live">1.1.5</span><span class="pill lic">GPL-3.0</span><span class="go">Open →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="transcranial-doppler-explorer/">
+        <div class="film shot"><img src="transcranial-doppler-explorer/preview.jpg" width="1500" height="744" loading="lazy" alt="Transcranial Doppler Explorer: right temporal window with the beam on the M1 segment of the circle of Willis, the power M-mode by depth and the Doppler spectrum with peak, mean and end-diastolic velocity and pulsatility index"></div>
+        <div class="body"><h3>Transcranial Doppler Explorer</h3><p>Aim the probe, turn the depth and read the spectrum, from a model of the circle of Willis. Four windows, the standard protocol, an identify quiz and unknown cases.</p>
+          <div class="meta"><span class="pill live">Beta 0.27.2</span><span class="pill lic">CC BY-NC-ND 4.0</span><span class="go">Open →</span></div></div>
+      </a>
+
+      <a class="card" href="willis-flow-explorer/">
+        <div class="film shot"><img src="willis-flow-explorer/preview.jpg" width="1500" height="739" loading="lazy" alt="Willis Flow Explorer: normal circle of Willis in a 3D model of the neck and brain arteries, coloured by where the blood comes from: right internal carotid in blue, left internal carotid in pink, vertebrobasilar system in green"></div>
+        <div class="body"><h3>Willis Flow Explorer</h3><p>Blood flow from the aortic arch to the brain, computed from a physiological model and drawn like 4D flow MRI. Close a vessel and watch the collaterals take over.</p>
+          <div class="meta"><span class="pill live">Beta 0.34</span><span class="pill lic">CC BY-NC-ND 4.0</span><span class="go">Open →</span></div></div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g-nm">
+    <header><h2 id="g-nm">Neuromuscular</h2><p>Nerve and muscle: electrodiagnosis</p></header>
+    <div class="grid">
+
+      <div class="card soon" aria-disabled="true">
+        <div class="film shot"><img src="assets/emg-sound-trainer.jpg" width="1200" height="522" loading="lazy" alt="EMG Sound Trainer: needle EMG sweep of a normal muscle at moderate force with several motor units, their firing rates below, and the analysis of one motor unit potential with its duration, amplitude and the normal reference for the muscle and age"></div>
+        <div class="body"><h3>EMG Sound Trainer</h3><p>Hear and see needle EMG: spontaneous activity, motor unit potentials and recruitment, synthesised in the browser and checked against the textbook. With quizzes and the time course after a nerve injury.</p>
+          <div class="meta"><span class="pill dev">In development</span><span class="go">Soon</span></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g-oto">
+    <header><h2 id="g-oto">Neuro-otology</h2><p>Vertigo and dizziness: positioning tests and bedside examination</p></header>
+    <div class="grid">
+
+      <div class="card soon" aria-disabled="true">
+        <div class="film shot"><img src="assets/vertigo-explorer.jpg" width="1500" height="616" loading="lazy" alt="Vertigo Explorer: a patient lying in the right Dix-Hallpike position with the head turned 45° and extended 20°, a small inset of the right labyrinth, and Frenzel goggles showing an upbeating torsional nystagmus with arrows for the fast phase"></div>
+        <div class="body"><h3>Vertigo Explorer</h3><p>Watch the otoconia, the cupula and the eyes during the positioning tests and liberatory maneuvers, computed from a physical model. With the HINTS bedside examination and a pathway for the differential diagnosis of vertigo.</p>
+          <div class="meta"><span class="pill dev">In development</span><span class="go">Soon</span></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g-prax">
+    <header><h2 id="g-prax">Practice</h2><p>Billing in Swiss neurology</p></header>
+    <div class="grid">
+
+      <div class="card soon" aria-disabled="true">
+        <div class="film shot"><img src="assets/tardoc-neuro.jpg" width="1500" height="638" loading="lazy" alt="TARDOC Neuro: schematic drawing of the tool, on the left positions that can be added, on the right the session with their amounts and shares, at the bottom the running total and the rule check"></div>
+        <div class="body"><h3>TARDOC Neuro</h3><p>Which TARDOC positions go together in a neurology session, and how many tax points they add. Templates for common sessions and rule checks based on TARDOC 1.5, valid from 2027.</p>
+          <div class="meta"><span class="pill dev">In development</span><span class="go">Soon</span></div></div>
+      </div>
+
+    </div>
+  </section>
+
+    <footer>
+    <p><b>Created by Senol Apaydin, MD</b>, built with the help of AI · <a href="https://forms.gle/Kkqwi2ty6nHeFRfY7" target="_blank" rel="noopener">Contact</a> · Each tool is licensed as stated in its footer · this start page: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · provided without warranty</p>
+    <p>Educational models. Real anatomy varies between people. Not for clinical decisions.</p>
+  </footer>
+</div>
+</body>
+</html>
